@@ -1,4 +1,5 @@
 import { ExternalLink, Github, Folder } from "lucide-react";
+import { motion, type Easing } from "framer-motion";
 
 const Projects = () => {
   const projects = [
@@ -22,46 +23,88 @@ const Projects = () => {
     }
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const easeOut: Easing = [0.0, 0.0, 0.2, 1];
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.5, ease: easeOut }
+    }
+  };
+
   return (
     <section id="projects" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Section header */}
-        <div className="text-center mb-16">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
           <span className="text-primary font-mono text-sm">03. Projects</span>
           <h2 className="text-3xl md:text-4xl font-bold mt-2">Featured Work</h2>
-        </div>
+        </motion.div>
         
         {/* Projects grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           {projects.map((project, index) => (
-            <div 
+            <motion.div 
               key={index}
-              className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 flex flex-col"
+              variants={cardVariants}
+              whileHover={{ y: -10 }}
+              className="group relative p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300 flex flex-col"
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary">
+                <motion.div 
+                  className="p-3 rounded-lg bg-primary/10 text-primary"
+                  whileHover={{ rotate: 15 }}
+                >
                   <Folder className="w-6 h-6" />
-                </div>
+                </motion.div>
                 <div className="flex gap-3">
-                  <a 
+                  <motion.a 
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:text-primary transition-colors"
                     aria-label="View on GitHub"
+                    whileHover={{ scale: 1.2, y: -2 }}
+                    whileTap={{ scale: 0.9 }}
                   >
                     <Github className="w-5 h-5" />
-                  </a>
-                  <a 
+                  </motion.a>
+                  <motion.a 
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:text-primary transition-colors"
                     aria-label="External link"
+                    whileHover={{ scale: 1.2, y: -2 }}
+                    whileTap={{ scale: 0.9 }}
                   >
                     <ExternalLink className="w-5 h-5" />
-                  </a>
+                  </motion.a>
                 </div>
               </div>
               
@@ -76,30 +119,38 @@ const Projects = () => {
               {/* Tags */}
               <div className="flex flex-wrap gap-2 mt-auto">
                 {project.tags.map((tag) => (
-                  <span 
+                  <motion.span 
                     key={tag}
-                    className="text-xs font-mono text-primary/80 bg-primary/5 px-2 py-1 rounded"
+                    whileHover={{ scale: 1.1 }}
+                    className="text-xs font-mono text-primary/80 bg-primary/5 px-2 py-1 rounded hover:bg-primary/10 transition-colors cursor-default"
                   >
                     {tag}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
         
         {/* View more link */}
-        <div className="text-center mt-12">
-          <a 
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5 }}
+          className="text-center mt-12"
+        >
+          <motion.a 
             href="https://github.com/MohammedAhmed-01"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-primary hover:underline font-mono"
+            whileHover={{ x: 5 }}
           >
             View more on GitHub
             <ExternalLink className="w-4 h-4" />
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
 
 const Experience = () => {
   const experiences = [
@@ -46,28 +47,53 @@ const Experience = () => {
     <section id="experience" className="py-24 px-6 bg-card/30">
       <div className="max-w-4xl mx-auto">
         {/* Section header */}
-        <div className="text-center mb-16">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
           <span className="text-primary font-mono text-sm">02. Experience</span>
           <h2 className="text-3xl md:text-4xl font-bold mt-2">Where I've Worked</h2>
-        </div>
+        </motion.div>
         
         {/* Timeline */}
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/50 to-transparent md:-translate-x-px" />
+          <motion.div 
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/50 to-transparent md:-translate-x-px origin-top"
+          />
           
           {experiences.map((exp, index) => (
-            <div 
+            <motion.div 
               key={index}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: index * 0.2 }}
               className={`relative mb-12 md:mb-16 ${
                 index % 2 === 0 ? 'md:pr-[calc(50%+2rem)]' : 'md:pl-[calc(50%+2rem)]'
               }`}
             >
               {/* Timeline dot */}
-              <div className={`absolute top-0 w-4 h-4 rounded-full bg-primary shadow-lg shadow-primary/50 left-0 md:left-1/2 md:-translate-x-1/2 -translate-x-1.5`} />
+              <motion.div 
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3, delay: index * 0.2 + 0.3 }}
+                className="absolute top-0 w-4 h-4 rounded-full bg-primary shadow-lg shadow-primary/50 left-0 md:left-1/2 md:-translate-x-1/2 -translate-x-1.5"
+              />
               
               {/* Content card */}
-              <div className="ml-8 md:ml-0 p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300">
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                className="ml-8 md:ml-0 p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300"
+              >
                 <div className="flex flex-wrap items-center gap-3 mb-3">
                   <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                     <Calendar className="w-4 h-4 text-primary" />
@@ -84,14 +110,21 @@ const Experience = () => {
                 
                 <ul className="space-y-2">
                   {exp.highlights.map((highlight, i) => (
-                    <li key={i} className="flex gap-3 text-sm text-muted-foreground">
+                    <motion.li 
+                      key={i} 
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.1 }}
+                      className="flex gap-3 text-sm text-muted-foreground"
+                    >
                       <span className="text-primary mt-1.5">▹</span>
                       <span>{highlight}</span>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           ))}
         </div>
       </div>
