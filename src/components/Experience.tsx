@@ -1,0 +1,102 @@
+import { Briefcase, Calendar, MapPin } from "lucide-react";
+
+const Experience = () => {
+  const experiences = [
+    {
+      title: "Data Engineer Intern",
+      company: "Digital Egypt Pioneers Initiative (DEPI)",
+      location: "Cairo, Egypt",
+      period: "Dec 2025 -- Present",
+      highlights: [
+        "Designed and maintained ETL/ELT pipelines to support analytics platforms and enterprise reporting",
+        "Cleaned, transformed, and integrated data using Python (Pandas) and advanced SQL",
+        "Optimized relational database schemas to improve query performance and data accessibility",
+        "Applied best practices in data modeling, pipeline orchestration, and data quality assurance",
+        "Collaborated with engineering and analytics teams to deliver scalable, production-ready data solutions"
+      ]
+    },
+    {
+      title: "Data Engineering Intern",
+      company: "Coursera — IBM Data Engineering Professional Certificate",
+      location: "Online",
+      period: "Dec 2025 -- Present",
+      highlights: [
+        "Completed an industry-aligned data engineering program focused on practical, job-ready skills",
+        "Built ETL pipelines using Python and SQL for data ingestion, transformation, and loading",
+        "Worked with relational and NoSQL databases and modern data warehousing concepts",
+        "Implemented batch and streaming data pipelines using Apache Spark, Hadoop, Airflow, and Kafka",
+        "Earned the IBM Data Engineering Professional Certificate"
+      ]
+    },
+    {
+      title: "Business Intelligence Intern",
+      company: "Information Technology Institute (ITI)",
+      location: "Cairo, Egypt",
+      period: "Sep 2025 -- Oct 2025",
+      highlights: [
+        "Developed interactive dashboards using Power BI and Tableau to visualize key business KPIs",
+        "Wrote optimized SQL queries to support analytical reporting and performance analysis",
+        "Performed data validation, reconciliation, and transformation using Power Query, DAX, SSIS, and SSRS",
+        "Delivered actionable insights to stakeholders through structured BI workflows"
+      ]
+    }
+  ];
+
+  return (
+    <section id="experience" className="py-24 px-6 bg-card/30">
+      <div className="max-w-4xl mx-auto">
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <span className="text-primary font-mono text-sm">02. Experience</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2">Where I've Worked</h2>
+        </div>
+        
+        {/* Timeline */}
+        <div className="relative">
+          {/* Timeline line */}
+          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/50 to-transparent md:-translate-x-px" />
+          
+          {experiences.map((exp, index) => (
+            <div 
+              key={index}
+              className={`relative mb-12 md:mb-16 ${
+                index % 2 === 0 ? 'md:pr-[calc(50%+2rem)]' : 'md:pl-[calc(50%+2rem)]'
+              }`}
+            >
+              {/* Timeline dot */}
+              <div className={`absolute top-0 w-4 h-4 rounded-full bg-primary shadow-lg shadow-primary/50 left-0 md:left-1/2 md:-translate-x-1/2 -translate-x-1.5`} />
+              
+              {/* Content card */}
+              <div className="ml-8 md:ml-0 p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300">
+                <div className="flex flex-wrap items-center gap-3 mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Calendar className="w-4 h-4 text-primary" />
+                    {exp.period}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <MapPin className="w-4 h-4 text-primary" />
+                    {exp.location}
+                  </span>
+                </div>
+                
+                <h3 className="text-xl font-bold mb-1">{exp.title}</h3>
+                <p className="text-primary font-medium mb-4">{exp.company}</p>
+                
+                <ul className="space-y-2">
+                  {exp.highlights.map((highlight, i) => (
+                    <li key={i} className="flex gap-3 text-sm text-muted-foreground">
+                      <span className="text-primary mt-1.5">▹</span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Experience;
