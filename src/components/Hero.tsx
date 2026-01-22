@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, Phone, MapPin, ChevronDown, Download } from "lucide-react";
 import { motion } from "framer-motion";
+import mohammedPhoto from "@/assets/mohammed-photo.jpeg";
 
 const Hero = () => {
   return (
@@ -148,10 +149,11 @@ const Hero = () => {
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               >
-                {/* Placeholder - replace with actual photo */}
-                <div className="w-full h-full bg-gradient-to-br from-secondary to-card flex items-center justify-center">
-                  <span className="text-6xl md:text-7xl font-bold text-gradient">MS</span>
-                </div>
+              <img 
+                src={mohammedPhoto} 
+                alt="Mohammed Salah - Data Engineer"
+                className="w-full h-full object-cover"
+              />
               </motion.div>
               
               {/* Floating badge */}
