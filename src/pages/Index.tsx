@@ -9,13 +9,12 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import DataFlowDivider from "@/components/DataFlowDivider";
 import LiveMetrics from "@/components/LiveMetrics";
-import { SectionConnector } from "@/components/ScrollEffects";
 
 const ParticleField = lazy(() => import("@/components/ParticleField"));
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="min-h-screen bg-background relative overflow-x-hidden">
       {/* 3D Particle background */}
       <Suspense fallback={null}>
         <ParticleField />
@@ -30,16 +29,12 @@ const Index = () => {
           <Hero />
           <DataFlowDivider label="extract" />
           <About />
-          <SectionConnector />
           <DataFlowDivider label="transform" />
           <Experience />
-          <SectionConnector />
           <DataFlowDivider label="process" />
           <Projects />
-          <SectionConnector />
           <DataFlowDivider label="analyze" />
           <Skills />
-          <SectionConnector />
           <DataFlowDivider label="deploy" />
           <Contact />
         </main>
