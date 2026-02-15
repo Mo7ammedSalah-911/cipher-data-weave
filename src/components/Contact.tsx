@@ -3,8 +3,10 @@ import { motion } from "framer-motion";
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-24 px-6">
-      <div className="max-w-4xl mx-auto text-center">
+    <section id="contact" className="relative py-24 px-6">
+      <div className="absolute inset-0 circuit-pattern opacity-20" />
+      
+      <div className="relative max-w-4xl mx-auto text-center">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -12,8 +14,9 @@ const Contact = () => {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
         >
-          <span className="text-primary font-mono text-sm">05. Contact</span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-4">Get In Touch</h2>
+          <span className="section-label">05. Contact</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-2">Establish Connection</h2>
+          <p className="text-muted-foreground text-sm font-mono mb-4">// network.connect()</p>
           <p className="text-muted-foreground max-w-xl mx-auto mb-12">
             I'm currently looking for new opportunities. Whether you have a question or just want to say hi, 
             my inbox is always open!
@@ -32,7 +35,7 @@ const Contact = () => {
             href="mailto:mohammedsalahemam01@gmail.com"
             whileHover={{ scale: 1.02, y: -5 }}
             whileTap={{ scale: 0.98 }}
-            className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300 group flex items-center gap-4"
+            className="schema-card p-6 hover:border-primary/50 transition-all duration-300 group flex items-center gap-4"
           >
             <motion.div 
               className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
@@ -41,7 +44,7 @@ const Contact = () => {
               <Mail className="w-6 h-6" />
             </motion.div>
             <div className="text-left">
-              <p className="text-sm text-muted-foreground">Email</p>
+              <p className="text-sm text-muted-foreground font-mono">// smtp</p>
               <p className="font-medium">mohammedsalahemam01@gmail.com</p>
             </div>
           </motion.a>
@@ -50,7 +53,7 @@ const Contact = () => {
             href="tel:+201154274602"
             whileHover={{ scale: 1.02, y: -5 }}
             whileTap={{ scale: 0.98 }}
-            className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300 group flex items-center gap-4"
+            className="schema-card p-6 hover:border-primary/50 transition-all duration-300 group flex items-center gap-4"
           >
             <motion.div 
               className="p-3 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
@@ -59,7 +62,7 @@ const Contact = () => {
               <Phone className="w-6 h-6" />
             </motion.div>
             <div className="text-left">
-              <p className="text-sm text-muted-foreground">Phone</p>
+              <p className="text-sm text-muted-foreground font-mono">// direct</p>
               <p className="font-medium">+20 115 427 4602</p>
             </div>
           </motion.a>
@@ -77,7 +80,7 @@ const Contact = () => {
           className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold transition-all duration-300 shadow-lg shadow-primary/25"
         >
           <Send className="w-5 h-5" />
-          Say Hello
+          Initialize Connection
         </motion.a>
         
         {/* Social links */}

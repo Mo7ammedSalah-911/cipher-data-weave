@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Terminal } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Navigation = () => {
@@ -37,11 +37,15 @@ const Navigation = () => {
         {/* Logo */}
         <motion.a 
           href="#" 
-          className="font-bold text-xl"
-          whileHover={{ scale: 1.1 }}
+          className="font-bold text-xl flex items-center gap-2"
+          whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <span className="text-primary">M</span>S
+          <Terminal className="w-4 h-4 text-primary" />
+          <span className="font-mono text-sm">
+            <span className="text-primary">MS</span>
+            <span className="text-muted-foreground">.dev</span>
+          </span>
         </motion.a>
 
         {/* Desktop nav */}
@@ -57,7 +61,7 @@ const Navigation = () => {
                 href={item.href}
                 className="text-sm text-muted-foreground hover:text-primary transition-colors font-mono relative group"
               >
-                <span className="text-primary">0{index + 1}.</span> {item.label}
+                <span className="text-primary/50">0{index + 1}.</span> {item.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
               </a>
             </motion.li>
@@ -111,7 +115,7 @@ const Navigation = () => {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-lg text-muted-foreground hover:text-primary transition-colors font-mono"
                   >
-                    <span className="text-primary">0{index + 1}.</span> {item.label}
+                    <span className="text-primary/50">0{index + 1}.</span> {item.label}
                   </a>
                 </motion.li>
               ))}
