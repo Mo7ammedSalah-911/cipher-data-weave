@@ -21,18 +21,25 @@ const DataFlowDivider = ({ label }: DataFlowDividerProps) => {
         viewport={{ once: true }}
         transition={{ duration: 0.5, type: "spring", stiffness: 200 }}
       >
-        {/* Input dot */}
-        <div className="w-1.5 h-1.5 rounded-full" style={{ background: 'hsl(190 95% 55%)', boxShadow: '0 0 10px hsl(190 95% 55% / 0.5)' }} />
+        <motion.div
+          className="w-1.5 h-1.5 rounded-full"
+          style={{ background: 'hsl(190 95% 55%)', boxShadow: '0 0 10px hsl(190 95% 55% / 0.5)' }}
+          animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        />
 
-        {/* Label */}
-        <div className="px-5 py-2 rounded-lg glass-card border-primary/10">
+        <div className="px-5 py-2 rounded-lg glass-card" style={{ borderColor: 'hsl(190 95% 55% / 0.1)' }}>
           <span className="text-[10px] font-mono text-gradient tracking-[0.2em] uppercase">
             {label || "→ pipeline →"}
           </span>
         </div>
 
-        {/* Output dot */}
-        <div className="w-1.5 h-1.5 rounded-full" style={{ background: 'hsl(270 80% 65%)', boxShadow: '0 0 10px hsl(270 80% 65% / 0.5)' }} />
+        <motion.div
+          className="w-1.5 h-1.5 rounded-full"
+          style={{ background: 'hsl(270 80% 65%)', boxShadow: '0 0 10px hsl(270 80% 65% / 0.5)' }}
+          animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity, delay: 1 }}
+        />
       </motion.div>
 
       {/* Right line */}
