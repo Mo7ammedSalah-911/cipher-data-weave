@@ -2,12 +2,70 @@ import { Github, Linkedin, Mail, Phone, MapPin, ChevronDown, Download } from "lu
 import { motion } from "framer-motion";
 import mohammedPhoto from "@/assets/mohammed-photo.jpeg";
 
+const dataNodes = Array.from({ length: 18 }, (_, i) => ({
+  id: i,
+  x: Math.random() * 100,
+  y: Math.random() * 100,
+  size: Math.random() * 4 + 2,
+  duration: Math.random() * 8 + 6,
+  delay: Math.random() * 4,
+  opacity: Math.random() * 0.4 + 0.1,
+}));
+
+const connections = [
+  { from: 0, to: 3 }, { from: 1, to: 5 }, { from: 2, to: 7 },
+  { from: 4, to: 8 }, { from: 6, to: 10 }, { from: 9, to: 12 },
+  { from: 11, to: 14 }, { from: 13, to: 16 },
+];
+
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Grid background */}
       <div className="absolute inset-0 grid-pattern opacity-50" />
-      
+
+      {/* Floating data nodes */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <svg className="absolute inset-0 w-full h-full">
+          {connections.map((conn, i) => (
+            <motion.line
+              key={`conn-${i}`}
+              x1={`${dataNodes[conn.from].x}%`}
+              y1={`${dataNodes[conn.from].y}%`}
+              x2={`${dataNodes[conn.to].x}%`}
+              y2={`${dataNodes[conn.to].y}%`}
+              stroke="hsl(190 95% 55% / 0.08)"
+              strokeWidth="1"
+              animate={{ opacity: [0.05, 0.15, 0.05] }}
+              transition={{ duration: 4 + i, repeat: Infinity, ease: "easeInOut" }}
+            />
+          ))}
+        </svg>
+        {dataNodes.map((node) => (
+          <motion.div
+            key={node.id}
+            className="absolute rounded-full bg-primary"
+            style={{
+              left: `${node.x}%`,
+              top: `${node.y}%`,
+              width: node.size,
+              height: node.size,
+            }}
+            animate={{
+              y: [0, -30, 10, -20, 0],
+              x: [0, 15, -10, 5, 0],
+              opacity: [node.opacity, node.opacity + 0.2, node.opacity],
+            }}
+            transition={{
+              duration: node.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: node.delay,
+            }}
+          />
+        ))}
+      </div>
+
       {/* Animated gradient orbs */}
       <motion.div 
         className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
