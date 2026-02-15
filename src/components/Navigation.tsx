@@ -1,6 +1,49 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal, Zap } from "lucide-react";
+import { Menu, X, Terminal, Zap, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "./ThemeProvider";
+
+const ThemeToggle = () => {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+
+  return (
+    <motion.button
+      onClick={toggleTheme}
+      className="relative p-2 rounded-lg font-mono text-xs flex items-center gap-2 overflow-hidden"
+      style={{
+        border: `1px solid hsl(var(--border))`,
+        background: isDark ? "hsl(var(--secondary))" : "hsl(var(--secondary))",
+      }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={theme}
+          initial={{ y: -16, opacity: 0, rotate: -90 }}
+          animate={{ y: 0, opacity: 1, rotate: 0 }}
+          exit={{ y: 16, opacity: 0, rotate: 90 }}
+          transition={{ duration: 0.25 }}
+          className="flex items-center gap-1.5"
+        >
+          {isDark ? (
+            <>
+              <Sun className="w-3.5 h-3.5 text-primary" />
+              <span className="hidden sm:inline text-muted-foreground">Holo</span>
+            </>
+          ) : (
+            <>
+              <Moon className="w-3.5 h-3.5 text-primary" />
+              <span className="hidden sm:inline text-muted-foreground">Dark</span>
+            </>
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </motion.button>
+  );
+};
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -26,15 +69,16 @@ const Navigation = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? "border-b border-border/30"
-          : "bg-transparent"
+        isScrolled ? "border-b border-border/30" : "bg-transparent"
       }`}
-      style={isScrolled ? { background: 'hsl(230 25% 5% / 0.7)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' } : {}}
+      style={
+        isScrolled
+          ? { background: "var(--nav-bg)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }
+          : {}
+      }
     >
-      {/* Bottom glow line when scrolled */}
       {isScrolled && (
-        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, hsl(190 95% 55% / 0.2), hsl(270 80% 65% / 0.15), transparent)' }} />
+        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "var(--nav-glow)" }} />
       )}
 
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -44,7 +88,7 @@ const Navigation = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <div className="p-1.5 rounded-lg" style={{ background: 'linear-gradient(135deg, hsl(190 95% 55% / 0.2), hsl(270 80% 65% / 0.15))' }}>
+          <div className="p-1.5 rounded-lg" style={{ background: "hsl(var(--cyan) / 0.15)" }}>
             <Terminal className="w-3.5 h-3.5 text-primary" />
           </div>
           <span className="font-mono text-sm">
@@ -67,38 +111,43 @@ const Navigation = () => {
               >
                 <span className="text-primary/40 text-xs">0{index + 1}.</span>{" "}
                 {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full" style={{ background: 'var(--gradient-primary)' }} />
+                <span
+                  className="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full"
+                  style={{ background: "var(--gradient-primary)" }}
+                />
               </a>
             </motion.li>
           ))}
         </ul>
 
-        <motion.a
-          href="mailto:mohammedsalahemam01@gmail.com"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="hidden md:inline-flex items-center gap-2 px-4 py-2 text-sm font-mono rounded-lg transition-all duration-300"
-          style={{
-            border: '1px solid hsl(190 95% 55% / 0.3)',
-            background: 'hsl(190 95% 55% / 0.05)',
-            color: 'hsl(190 95% 55%)',
-          }}
-        >
-          <Zap className="w-3.5 h-3.5" />
-          Hire Me
-        </motion.a>
+        <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
+          <motion.a
+            href="mailto:mohammedsalahemam01@gmail.com"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-mono rounded-lg transition-all duration-300 border border-primary/30 text-primary"
+            style={{ background: "hsl(var(--cyan) / 0.05)" }}
+          >
+            <Zap className="w-3.5 h-3.5" />
+            Hire Me
+          </motion.a>
+        </div>
 
-        <motion.button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden p-2 text-foreground"
-          aria-label="Toggle menu"
-          whileTap={{ scale: 0.9 }}
-        >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </motion.button>
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
+          <motion.button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 text-foreground"
+            aria-label="Toggle menu"
+            whileTap={{ scale: 0.9 }}
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </motion.button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -109,7 +158,7 @@ const Navigation = () => {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
             className="md:hidden border-b border-border/30 overflow-hidden"
-            style={{ background: 'hsl(230 25% 5% / 0.95)', backdropFilter: 'blur(20px)' }}
+            style={{ background: "var(--mobile-menu-bg)", backdropFilter: "blur(20px)" }}
           >
             <ul className="flex flex-col items-center gap-6 py-8">
               {navItems.map((item, index) => (

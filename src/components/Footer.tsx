@@ -3,13 +3,13 @@ import { motion } from "framer-motion";
 const Footer = () => {
   return (
     <footer className="relative py-10 px-6 border-t border-border/15">
-      <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, hsl(190 95% 55% / 0.1), hsl(270 80% 65% / 0.08), transparent)' }} />
+      <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "var(--nav-glow)" }} />
 
       <div className="max-w-6xl mx-auto text-center">
         <p className="text-sm text-muted-foreground font-mono">
-          <span style={{ color: 'hsl(190 95% 55% / 0.25)' }}>{'/* '}</span>
+          <span className="text-primary/25">{'/* '}</span>
           Designed & Built by <span className="text-gradient">Mohammed Salah</span>
-          <span style={{ color: 'hsl(270 80% 65% / 0.25)' }}>{' */'}</span>
+          <span className="text-accent/25">{' */'}</span>
         </p>
         <p className="text-xs text-muted-foreground/50 mt-2 font-mono">
           © {new Date().getFullYear()} — All pipelines running{" "}

@@ -23,20 +23,20 @@ const Contact = () => {
         <RevealOnScroll delay={0.15}>
           <div className="grid sm:grid-cols-2 gap-4 mb-10">
             {[
-              { href: "mailto:mohammedsalahemam01@gmail.com", icon: Mail, label: "// smtp", value: "mohammedsalahemam01@gmail.com", accent: "hsl(190 95% 55%)" },
-              { href: "tel:+201154274602", icon: Phone, label: "// direct", value: "+20 115 427 4602", accent: "hsl(270 80% 65%)" },
+              { href: "mailto:mohammedsalahemam01@gmail.com", icon: Mail, label: "// smtp", value: "mohammedsalahemam01@gmail.com", accent: "cyan" },
+              { href: "tel:+201154274602", icon: Phone, label: "// direct", value: "+20 115 427 4602", accent: "purple" },
             ].map((item, i) => (
               <motion.a
                 key={i}
                 href={item.href}
-                whileHover={{ y: -4, boxShadow: `0 0 30px ${item.accent}12` }}
+                whileHover={{ y: -4, boxShadow: `0 0 30px hsl(var(--${item.accent}) / 0.1)` }}
                 whileTap={{ scale: 0.98 }}
                 className="glass-card-hover p-5 group flex items-center gap-4 relative overflow-hidden"
               >
-                <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, ${item.accent}44, transparent)` }} />
+                <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, hsl(var(--${item.accent}) / 0.4), transparent)` }} />
                 <motion.div
                   className="relative p-2.5 rounded-xl shrink-0"
-                  style={{ background: `${item.accent}12`, color: item.accent }}
+                  style={{ background: `hsl(var(--${item.accent}) / 0.1)`, color: `hsl(var(--${item.accent}))` }}
                 >
                   <item.icon className="w-5 h-5" />
                 </motion.div>
@@ -54,11 +54,10 @@ const Contact = () => {
             href="mailto:mohammedsalahemam01@gmail.com"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 relative overflow-hidden text-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 relative overflow-hidden text-sm text-primary-foreground"
             style={{
-              background: "linear-gradient(135deg, hsl(190 95% 55%), hsl(270 80% 65%))",
-              color: "hsl(230 25% 5%)",
-              boxShadow: "0 0 30px hsl(190 95% 55% / 0.2), 0 0 60px hsl(270 80% 65% / 0.08)",
+              background: "var(--gradient-primary)",
+              boxShadow: "0 0 30px hsl(var(--cyan) / 0.15), 0 0 60px hsl(var(--purple) / 0.06)",
             }}
           >
             <motion.div
