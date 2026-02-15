@@ -1,5 +1,6 @@
 import { motion, type Easing } from "framer-motion";
 import { Code2, Database, Cloud, BarChart3, Container, Cpu } from "lucide-react";
+import { RevealOnScroll } from "./ScrollEffects";
 
 const Skills = () => {
   const skillCategories = [
@@ -16,49 +17,44 @@ const Skills = () => {
 
   return (
     <section id="skills" className="relative py-28 px-6 overflow-hidden">
-      <div className="absolute inset-0 circuit-pattern opacity-15" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-[200px]" style={{ background: 'hsl(270 80% 65% / 0.04)' }} />
+      <div className="absolute inset-0 circuit-pattern opacity-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full blur-[250px]" style={{ background: 'hsl(270 80% 65% / 0.03)' }} />
 
       <div className="relative max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <span className="section-label">04. Skills</span>
-          <h2 className="text-3xl md:text-5xl font-bold mt-2 tracking-tight">
-            System <span className="text-gradient">Architecture</span>
-          </h2>
-          <p className="text-muted-foreground text-sm font-mono mt-3">// stack.list_modules()</p>
-        </motion.div>
+        <RevealOnScroll>
+          <div className="text-center mb-16">
+            <span className="section-label">04. Skills</span>
+            <h2 className="text-3xl md:text-5xl font-bold mt-2 tracking-tight">
+              System <span className="text-gradient">Architecture</span>
+            </h2>
+            <p className="text-muted-foreground text-sm font-mono mt-3">// stack.list_modules()</p>
+          </div>
+        </RevealOnScroll>
 
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.08 } } }}
+          variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.06 } } }}
           className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
         >
           {skillCategories.map((category) => (
             <motion.div
               key={category.title}
               variants={{ hidden: { opacity: 0, y: 30, scale: 0.95 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: easeOut } } }}
-              whileHover={{ y: -8, scale: 1.02 }}
+              whileHover={{ y: -8, scale: 1.02, boxShadow: `0 0 40px ${category.accent}10` }}
               className="glass-card-hover p-6 group relative overflow-hidden"
             >
-              {/* Top accent line */}
-              <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, ${category.accent}55, transparent)` }} />
-              
-              {/* Hover glow */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl" style={{ background: `radial-gradient(circle at 50% 0%, ${category.accent}08, transparent 70%)` }} />
+              {/* Top accent */}
+              <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, ${category.accent}44, transparent)` }} />
+              {/* Hover radial glow */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-xl" style={{ background: `radial-gradient(circle at 50% 0%, ${category.accent}08, transparent 60%)` }} />
 
               <div className="relative">
                 <div className="flex items-center gap-3 mb-4">
                   <motion.div
                     className="p-2.5 rounded-xl transition-all duration-500"
-                    style={{ background: `${category.accent}15`, color: category.accent }}
+                    style={{ background: `${category.accent}12`, color: category.accent }}
                     whileHover={{ rotate: 360 }}
                     transition={{ duration: 0.6 }}
                   >
@@ -74,10 +70,10 @@ const Skills = () => {
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
-                      transition={{ delay: i * 0.05 }}
-                      whileHover={{ scale: 1.08, borderColor: `${category.accent}44` }}
-                      className="text-xs text-muted-foreground px-3 py-1.5 rounded-lg hover:text-foreground transition-all duration-300 cursor-default font-mono border border-border/50"
-                      style={{ background: 'hsl(230 25% 10% / 0.5)' }}
+                      transition={{ delay: i * 0.04 }}
+                      whileHover={{ scale: 1.08, borderColor: `${category.accent}44`, background: `${category.accent}12` }}
+                      className="text-xs text-muted-foreground px-3 py-1.5 rounded-lg hover:text-foreground transition-all duration-300 cursor-default font-mono border border-border/40"
+                      style={{ background: 'hsl(230 25% 10% / 0.4)' }}
                     >
                       {skill}
                     </motion.span>
