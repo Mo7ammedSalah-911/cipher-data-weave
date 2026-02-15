@@ -2,6 +2,28 @@ import { Github, Linkedin, Mail, Phone, MapPin, ChevronDown, Download } from "lu
 import { motion } from "framer-motion";
 import mohammedPhoto from "@/assets/mohammed-photo.jpeg";
 
+const TypeWriter = ({ text, delay = 0 }: { text: string; delay?: number }) => {
+  return (
+    <span className="inline-flex">
+      {text.split("").map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.05, delay: delay + i * 0.08 }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
+      ))}
+      <motion.span
+        className="inline-block w-[2px] h-[1em] bg-primary ml-1 align-middle"
+        animate={{ opacity: [1, 0, 1] }}
+        transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
+      />
+    </span>
+  );
+};
+
 const dataNodes = Array.from({ length: 18 }, (_, i) => ({
   id: i,
   x: Math.random() * 100,
@@ -109,7 +131,7 @@ const Hero = () => {
               Mohammed <span className="text-gradient glow-text">Salah</span>
             </motion.h1>
             
-            {/* Title */}
+            {/* Title with typing effect */}
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -117,7 +139,7 @@ const Hero = () => {
               className="text-xl md:text-2xl text-muted-foreground mb-6 font-mono"
             >
               <span className="text-primary">&lt;</span>
-              Data Engineer
+              <TypeWriter text="Data Engineer" delay={0.8} />
               <span className="text-primary"> /&gt;</span>
             </motion.p>
             
