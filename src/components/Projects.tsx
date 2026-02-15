@@ -1,59 +1,43 @@
-import { ExternalLink, Github, GitBranch } from "lucide-react";
+import { ExternalLink, GitBranch, ArrowUpRight } from "lucide-react";
 import { motion, type Easing } from "framer-motion";
 
 const Projects = () => {
   const projects = [
     {
       title: "Customer Churn Analysis — Telecom Industry",
-      description: "Built an end-to-end customer churn analysis pipeline using Python. Performed data cleaning, exploratory data analysis, feature engineering, and statistical validation. Applied hypothesis testing (t-test, Chi-Square, ANOVA) and Principal Component Analysis (PCA). Identified key churn drivers and translated insights into customer retention strategies.",
+      description: "Built an end-to-end customer churn analysis pipeline using Python. Performed data cleaning, exploratory data analysis, feature engineering, and statistical validation.",
       tags: ["Python", "Pandas", "Statistical Analysis", "PCA", "EDA"],
       github: "https://github.com/MohammedAhmed-01/Customer-Churn-Analysis-Telecom-Industry",
-      type: "ETL Pipeline"
+      type: "ETL Pipeline",
+      accent: "hsl(190 95% 55%)",
     },
     {
       title: "Hospital Healthcare Analytics Dashboard",
-      description: "Designed a professional Power BI dashboard to analyze hospital operations and financial performance. Developed KPIs for patient flow, appointments, services, and departmental performance. Implemented DAX measures and interactive filters to support operational decision-making.",
+      description: "Designed a professional Power BI dashboard to analyze hospital operations and financial performance. Developed KPIs for patient flow and departmental performance.",
       tags: ["Power BI", "DAX", "Healthcare Analytics", "KPI Design"],
       github: "https://github.com/MohammedAhmed-01/Hospital-Healthcare-Analytics-Dashboard",
-      type: "BI Dashboard"
+      type: "BI Dashboard",
+      accent: "hsl(270 80% 65%)",
     },
     {
       title: "Used Car Price Prediction — ML Regression",
-      description: "Built a machine learning regression pipeline in Python to predict used car prices. Performed data preprocessing, feature engineering, and exploratory analysis on real-world datasets. Trained and evaluated Linear Regression and Decision Tree models using RMSE and R².",
+      description: "Built a machine learning regression pipeline in Python to predict used car prices. Trained and evaluated Linear Regression and Decision Tree models.",
       tags: ["Python", "Machine Learning", "Scikit-learn", "Regression"],
       github: "https://github.com/MohammedAhmed-01/Used-Car-Price-Prediction-Machine-Learning-Regression-Project",
-      type: "ML Pipeline"
+      type: "ML Pipeline",
+      accent: "hsl(220 90% 60%)",
     }
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15
-      }
-    }
-  };
-
   const easeOut: Easing = [0.0, 0.0, 0.2, 1];
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.5, ease: easeOut }
-    }
-  };
-
   return (
-    <section id="projects" className="relative py-24 px-6">
-      <div className="absolute inset-0 data-dots-pattern opacity-30" />
-      
+    <section id="projects" className="relative py-28 px-6 overflow-hidden">
+      <div className="absolute inset-0 hex-pattern opacity-20" />
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full blur-[150px]" style={{ background: 'hsl(270 80% 65% / 0.04)' }} />
+
       <div className="relative max-w-6xl mx-auto">
-        {/* Section header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -61,105 +45,101 @@ const Projects = () => {
           className="text-center mb-16"
         >
           <span className="section-label">03. Projects</span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2">Data Workflows</h2>
-          <p className="text-muted-foreground text-sm font-mono mt-2">// repos.list_pipelines()</p>
+          <h2 className="text-3xl md:text-5xl font-bold mt-2 tracking-tight">
+            Data <span className="text-gradient">Workflows</span>
+          </h2>
+          <p className="text-muted-foreground text-sm font-mono mt-3">// repos.list_pipelines()</p>
         </motion.div>
-        
-        {/* Projects grid */}
-        <motion.div 
-          variants={containerVariants}
+
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
+          variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.12 } } }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {projects.map((project, index) => (
-            <motion.div 
+            <motion.div
               key={index}
-              variants={cardVariants}
+              variants={{ hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } } }}
               whileHover={{ y: -10 }}
-              className="group schema-card p-6 hover:border-primary/30 transition-all duration-300 flex flex-col"
+              className="group glass-card-hover p-6 flex flex-col relative overflow-hidden"
             >
-              {/* Header */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <motion.div 
-                    className="p-2 rounded-lg bg-primary/10 text-primary"
-                    whileHover={{ rotate: 15 }}
-                  >
-                    <GitBranch className="w-5 h-5" />
-                  </motion.div>
-                  <span className="text-[10px] font-mono text-primary/60 bg-primary/5 px-2 py-0.5 rounded uppercase tracking-wider border border-primary/20">
-                    {project.type}
-                  </span>
-                </div>
-                <div className="flex gap-3">
-                  <motion.a 
+              {/* Accent bar */}
+              <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, ${project.accent}66, transparent)` }} />
+              
+              {/* Hover glow */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-xl" style={{ background: `radial-gradient(ellipse at 50% 0%, ${project.accent}0a, transparent 60%)` }} />
+
+              <div className="relative">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <motion.div
+                      className="p-2 rounded-lg"
+                      style={{ background: `${project.accent}15` }}
+                      whileHover={{ rotate: 15 }}
+                    >
+                      <GitBranch className="w-5 h-5" style={{ color: project.accent }} />
+                    </motion.div>
+                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-full uppercase tracking-widest border"
+                      style={{ color: project.accent, borderColor: `${project.accent}33`, background: `${project.accent}0a` }}>
+                      {project.type}
+                    </span>
+                  </div>
+                  <motion.a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+                    style={{ background: 'hsl(230 25% 12% / 0.5)' }}
+                    whileHover={{ scale: 1.1, y: -2 }}
+                    whileTap={{ scale: 0.9 }}
                     aria-label="View on GitHub"
-                    whileHover={{ scale: 1.2, y: -2 }}
-                    whileTap={{ scale: 0.9 }}
                   >
-                    <Github className="w-5 h-5" />
-                  </motion.a>
-                  <motion.a 
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                    aria-label="External link"
-                    whileHover={{ scale: 1.2, y: -2 }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <ExternalLink className="w-5 h-5" />
+                    <ArrowUpRight className="w-4 h-4" />
                   </motion.a>
                 </div>
-              </div>
-              
-              {/* Content */}
-              <h3 className="text-lg font-bold mb-3 group-hover:text-primary transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-grow">
-                {project.description}
-              </p>
-              
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 mt-auto">
-                {project.tags.map((tag) => (
-                  <motion.span 
-                    key={tag}
-                    whileHover={{ scale: 1.1 }}
-                    className="text-xs font-mono text-primary/80 bg-primary/5 px-2 py-1 rounded hover:bg-primary/10 transition-colors cursor-default border border-primary/10"
-                  >
-                    {tag}
-                  </motion.span>
-                ))}
+
+                <h3 className="text-lg font-bold mb-3 group-hover:text-foreground transition-colors leading-tight">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-grow">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {project.tags.map((tag) => (
+                    <motion.span
+                      key={tag}
+                      whileHover={{ scale: 1.08 }}
+                      className="text-[11px] font-mono text-muted-foreground px-2.5 py-1 rounded-lg transition-all duration-300 cursor-default border border-border/50 hover:text-foreground"
+                      style={{ background: 'hsl(230 25% 10% / 0.5)' }}
+                    >
+                      {tag}
+                    </motion.span>
+                  ))}
+                </div>
               </div>
             </motion.div>
           ))}
         </motion.div>
-        
-        {/* View more link */}
-        <motion.div 
+
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5 }}
           className="text-center mt-12"
         >
-          <motion.a 
+          <motion.a
             href="https://github.com/MohammedAhmed-01"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary hover:underline font-mono"
+            className="inline-flex items-center gap-2 text-sm font-mono text-gradient hover:opacity-80 transition-opacity"
             whileHover={{ x: 5 }}
           >
             View more on GitHub
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink className="w-4 h-4 text-primary" />
           </motion.a>
         </motion.div>
       </div>

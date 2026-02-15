@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal } from "lucide-react";
+import { Menu, X, Terminal, Zap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Navigation = () => {
@@ -7,9 +7,7 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -26,49 +24,55 @@ const Navigation = () => {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border"
+          ? "border-b border-border/30"
           : "bg-transparent"
       }`}
+      style={isScrolled ? { background: 'hsl(230 25% 5% / 0.7)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' } : {}}
     >
+      {/* Bottom glow line when scrolled */}
+      {isScrolled && (
+        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, hsl(190 95% 55% / 0.2), hsl(270 80% 65% / 0.15), transparent)' }} />
+      )}
+
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <motion.a 
-          href="#" 
+        <motion.a
+          href="#"
           className="font-bold text-xl flex items-center gap-2"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <Terminal className="w-4 h-4 text-primary" />
+          <div className="p-1.5 rounded-lg" style={{ background: 'linear-gradient(135deg, hsl(190 95% 55% / 0.2), hsl(270 80% 65% / 0.15))' }}>
+            <Terminal className="w-3.5 h-3.5 text-primary" />
+          </div>
           <span className="font-mono text-sm">
-            <span className="text-primary">MS</span>
+            <span className="text-gradient">MS</span>
             <span className="text-muted-foreground">.dev</span>
           </span>
         </motion.a>
 
-        {/* Desktop nav */}
         <ul className="hidden md:flex items-center gap-8">
           {navItems.map((item, index) => (
-            <motion.li 
+            <motion.li
               key={item.label}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.08 }}
             >
               <a
                 href={item.href}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors font-mono relative group"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors font-mono relative group"
               >
-                <span className="text-primary/50">0{index + 1}.</span> {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
+                <span className="text-primary/40 text-xs">0{index + 1}.</span>{" "}
+                {item.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full" style={{ background: 'var(--gradient-primary)' }} />
               </a>
             </motion.li>
           ))}
         </ul>
 
-        {/* Resume button */}
         <motion.a
           href="mailto:mohammedsalahemam01@gmail.com"
           initial={{ opacity: 0 }}
@@ -76,12 +80,17 @@ const Navigation = () => {
           transition={{ delay: 0.5 }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="hidden md:inline-flex px-4 py-2 text-sm font-mono border border-primary text-primary rounded hover:bg-primary/10 transition-colors"
+          className="hidden md:inline-flex items-center gap-2 px-4 py-2 text-sm font-mono rounded-lg transition-all duration-300"
+          style={{
+            border: '1px solid hsl(190 95% 55% / 0.3)',
+            background: 'hsl(190 95% 55% / 0.05)',
+            color: 'hsl(190 95% 55%)',
+          }}
         >
+          <Zap className="w-3.5 h-3.5" />
           Hire Me
         </motion.a>
 
-        {/* Mobile menu button */}
         <motion.button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden p-2 text-foreground"
@@ -92,45 +101,33 @@ const Navigation = () => {
         </motion.button>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-background/95 backdrop-blur-lg border-b border-border overflow-hidden"
+            className="md:hidden border-b border-border/30 overflow-hidden"
+            style={{ background: 'hsl(230 25% 5% / 0.95)', backdropFilter: 'blur(20px)' }}
           >
             <ul className="flex flex-col items-center gap-6 py-8">
               {navItems.map((item, index) => (
-                <motion.li 
+                <motion.li
                   key={item.label}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ delay: index * 0.08 }}
                 >
                   <a
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-lg text-muted-foreground hover:text-primary transition-colors font-mono"
+                    className="text-lg text-muted-foreground hover:text-foreground transition-colors font-mono"
                   >
-                    <span className="text-primary/50">0{index + 1}.</span> {item.label}
+                    <span className="text-primary/40">0{index + 1}.</span> {item.label}
                   </a>
                 </motion.li>
               ))}
-              <motion.li
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-              >
-                <a
-                  href="mailto:mohammedsalahemam01@gmail.com"
-                  className="px-6 py-3 text-sm font-mono border border-primary text-primary rounded hover:bg-primary/10 transition-colors"
-                >
-                  Hire Me
-                </a>
-              </motion.li>
             </ul>
           </motion.div>
         )}
