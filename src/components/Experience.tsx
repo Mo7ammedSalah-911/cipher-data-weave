@@ -1,4 +1,4 @@
-import { Calendar, MapPin } from "lucide-react";
+import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Experience = () => {
@@ -8,6 +8,7 @@ const Experience = () => {
       company: "Digital Egypt Pioneers Initiative (DEPI)",
       location: "Cairo, Egypt",
       period: "Dec 2025 -- Present",
+      stage: "Production",
       highlights: [
         "Designed and maintained ETL/ELT pipelines to support analytics platforms and enterprise reporting",
         "Cleaned, transformed, and integrated data using Python (Pandas) and advanced SQL",
@@ -21,6 +22,7 @@ const Experience = () => {
       company: "Coursera — IBM Data Engineering Professional Certificate",
       location: "Online",
       period: "Dec 2025 -- Present",
+      stage: "Processing",
       highlights: [
         "Completed an industry-aligned data engineering program focused on practical, job-ready skills",
         "Built ETL pipelines using Python and SQL for data ingestion, transformation, and loading",
@@ -34,6 +36,7 @@ const Experience = () => {
       company: "Information Technology Institute (ITI)",
       location: "Cairo, Egypt",
       period: "Sep 2025 -- Oct 2025",
+      stage: "Analytics",
       highlights: [
         "Developed interactive dashboards using Power BI and Tableau to visualize key business KPIs",
         "Wrote optimized SQL queries to support analytical reporting and performance analysis",
@@ -44,8 +47,10 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-24 px-6 bg-card/30">
-      <div className="max-w-4xl mx-auto">
+    <section id="experience" className="relative py-24 px-6">
+      <div className="absolute inset-0 data-dots-pattern opacity-40" />
+      
+      <div className="relative max-w-4xl mx-auto">
         {/* Section header */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -54,20 +59,24 @@ const Experience = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="text-primary font-mono text-sm">02. Experience</span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2">Where I've Worked</h2>
+          <span className="section-label">02. Experience</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2">Pipeline Stages</h2>
+          <p className="text-muted-foreground text-sm font-mono mt-2">// workflow.execution_history()</p>
         </motion.div>
         
-        {/* Timeline */}
+        {/* Pipeline timeline */}
         <div className="relative">
-          {/* Timeline line */}
+          {/* Pipeline line */}
           <motion.div 
             initial={{ scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-primary/50 to-transparent md:-translate-x-px origin-top"
-          />
+            className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px origin-top md:-translate-x-px"
+          >
+            <div className="absolute inset-0 bg-gradient-to-b from-primary via-primary/50 to-transparent" />
+            <div className="absolute inset-0 data-flow-vertical" />
+          </motion.div>
           
           {experiences.map((exp, index) => (
             <motion.div 
@@ -80,20 +89,34 @@ const Experience = () => {
                 index % 2 === 0 ? 'md:pr-[calc(50%+2rem)]' : 'md:pl-[calc(50%+2rem)]'
               }`}
             >
-              {/* Timeline dot */}
+              {/* Pipeline node */}
               <motion.div 
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: index * 0.2 + 0.3 }}
-                className="absolute top-0 w-4 h-4 rounded-full bg-primary shadow-lg shadow-primary/50 left-0 md:left-1/2 md:-translate-x-1/2 -translate-x-1.5"
-              />
+                className="absolute top-0 left-6 md:left-1/2 md:-translate-x-1/2 -translate-x-1/2"
+              >
+                <div className="w-4 h-4 rounded-full bg-primary shadow-[0_0_12px_hsl(190_95%_55%/0.6)]" />
+                <div className="absolute inset-0 w-4 h-4 rounded-full bg-primary/30 animate-ping" />
+              </motion.div>
               
               {/* Content card */}
               <motion.div 
                 whileHover={{ scale: 1.02 }}
-                className="ml-8 md:ml-0 p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300"
+                className="ml-14 md:ml-0 schema-card p-6 hover:border-primary/30 transition-all duration-300"
               >
+                {/* Stage tag */}
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-[10px] font-mono text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-wider border border-primary/20">
+                    {exp.stage}
+                  </span>
+                  <ArrowRight className="w-3 h-3 text-primary/40" />
+                  <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                    stage {index + 1}/{experiences.length}
+                  </span>
+                </div>
+
                 <div className="flex flex-wrap items-center gap-3 mb-3">
                   <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                     <Calendar className="w-4 h-4 text-primary" />
@@ -118,7 +141,7 @@ const Experience = () => {
                       transition={{ delay: i * 0.1 }}
                       className="flex gap-3 text-sm text-muted-foreground"
                     >
-                      <span className="text-primary mt-1.5">▹</span>
+                      <span className="text-primary mt-1">▸</span>
                       <span>{highlight}</span>
                     </motion.li>
                   ))}

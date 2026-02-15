@@ -1,34 +1,49 @@
 import { motion, type Easing } from "framer-motion";
+import { Code2, Database, Cloud, BarChart3, Settings, Cpu, Container } from "lucide-react";
 
 const Skills = () => {
   const skillCategories = [
     {
       title: "Programming",
-      skills: ["Python", "Pandas", "NumPy", "SQL", "DAX"]
+      icon: Code2,
+      skills: ["Python", "Pandas", "NumPy", "SQL", "DAX"],
+      color: "from-primary/20 to-primary/5"
     },
     {
       title: "Data Engineering",
-      skills: ["ETL/ELT Pipelines", "Data Cleaning", "Pipeline Orchestration", "Data Quality", "Data Modeling"]
+      icon: Database,
+      skills: ["ETL/ELT Pipelines", "Data Cleaning", "Pipeline Orchestration", "Data Quality", "Data Modeling"],
+      color: "from-primary/20 to-primary/5"
     },
     {
       title: "Big Data",
-      skills: ["Apache Spark", "Hadoop", "Kafka", "Airflow"]
+      icon: Cpu,
+      skills: ["Apache Spark", "Hadoop", "Kafka", "Airflow"],
+      color: "from-primary/20 to-primary/5"
     },
     {
       title: "Cloud Platforms",
-      skills: ["AWS", "Azure", "GCP"]
+      icon: Cloud,
+      skills: ["AWS", "Azure", "GCP"],
+      color: "from-primary/20 to-primary/5"
     },
     {
       title: "BI & Analytics",
-      skills: ["Power BI", "Tableau", "KPI Dashboards", "Data Visualization"]
+      icon: BarChart3,
+      skills: ["Power BI", "Tableau", "KPI Dashboards", "Data Visualization"],
+      color: "from-primary/20 to-primary/5"
     },
     {
       title: "Databases",
-      skills: ["Relational Databases", "Schema Design", "Performance Optimization", "NoSQL"]
+      icon: Database,
+      skills: ["Relational Databases", "Schema Design", "Performance Optimization", "NoSQL"],
+      color: "from-primary/20 to-primary/5"
     },
     {
       title: "Tools & DevOps",
-      skills: ["Git", "Docker", "Kubernetes", "Excel", "SSIS", "SSRS"]
+      icon: Container,
+      skills: ["Git", "Docker", "Kubernetes", "Excel", "SSIS", "SSRS"],
+      color: "from-primary/20 to-primary/5"
     }
   ];
 
@@ -54,8 +69,10 @@ const Skills = () => {
   };
 
   return (
-    <section id="skills" className="py-24 px-6 bg-card/30">
-      <div className="max-w-6xl mx-auto">
+    <section id="skills" className="relative py-24 px-6">
+      <div className="absolute inset-0 circuit-pattern opacity-20" />
+      
+      <div className="relative max-w-6xl mx-auto">
         {/* Section header */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -64,11 +81,12 @@ const Skills = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="text-primary font-mono text-sm">04. Skills</span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2">Technical Expertise</h2>
+          <span className="section-label">04. Skills</span>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2">System Architecture</h2>
+          <p className="text-muted-foreground text-sm font-mono mt-2">// stack.list_modules()</p>
         </motion.div>
         
-        {/* Skills grid */}
+        {/* Skills grid as architecture modules */}
         <motion.div 
           variants={containerVariants}
           initial="hidden"
@@ -81,9 +99,16 @@ const Skills = () => {
               key={category.title}
               variants={cardVariants}
               whileHover={{ scale: 1.03, y: -5 }}
-              className="p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300"
+              className="schema-card p-6 hover:border-primary/30 transition-all duration-300 group"
             >
-              <h3 className="text-lg font-bold mb-4 text-primary">{category.title}</h3>
+              {/* Module header */}
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <category.icon className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-bold font-mono text-primary uppercase tracking-wider">{category.title}</h3>
+              </div>
+              
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIndex) => (
                   <motion.span 
@@ -93,7 +118,7 @@ const Skills = () => {
                     viewport={{ once: true }}
                     transition={{ delay: skillIndex * 0.05 }}
                     whileHover={{ scale: 1.1, backgroundColor: "hsl(var(--primary) / 0.2)" }}
-                    className="text-sm text-muted-foreground bg-secondary px-3 py-1.5 rounded-md hover:text-foreground transition-colors cursor-default"
+                    className="text-xs text-muted-foreground bg-secondary px-3 py-1.5 rounded-md hover:text-foreground transition-colors cursor-default font-mono border border-transparent hover:border-primary/20"
                   >
                     {skill}
                   </motion.span>
