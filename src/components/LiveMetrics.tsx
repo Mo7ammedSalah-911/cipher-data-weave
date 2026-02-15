@@ -45,10 +45,10 @@ const LiveMetrics = () => {
   const uptime = 99.97;
 
   const metrics = [
-    { icon: Cpu, label: "CPU", value: `${cpu.toFixed(1)}%`, color: "hsl(190 95% 55%)", barColor: "hsl(190 95% 55% / 0.6)" },
-    { icon: TrendingUp, label: "Throughput", value: `${throughput.toFixed(1)} GB/s`, color: "hsl(270 80% 65%)", barColor: "hsl(270 80% 65% / 0.6)" },
-    { icon: Activity, label: "Latency", value: `${latency.toFixed(0)} ms`, color: "hsl(220 90% 60%)", barColor: "hsl(220 90% 60% / 0.6)" },
-    { icon: Wifi, label: "Uptime", value: `${uptime}%`, color: "hsl(160 70% 50%)", barColor: "hsl(160 70% 50% / 0.6)" },
+    { icon: Cpu, label: "CPU", value: `${cpu.toFixed(1)}%`, accent: "cyan" },
+    { icon: TrendingUp, label: "Throughput", value: `${throughput.toFixed(1)} GB/s`, accent: "purple" },
+    { icon: Activity, label: "Latency", value: `${latency.toFixed(0)} ms`, accent: "blue" },
+    { icon: Wifi, label: "Uptime", value: `${uptime}%`, accent: "green" },
   ];
 
   return (
@@ -65,14 +65,14 @@ const LiveMetrics = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 1.7 + i * 0.15 }}
           className="glass-card px-2.5 py-1.5 flex items-center gap-2 w-[160px]"
-          style={{ borderColor: `${m.color}22` }}
+          style={{ borderColor: `hsl(var(--${m.accent}) / 0.2)` }}
         >
-          <m.icon className="w-3 h-3 shrink-0" style={{ color: m.color }} />
+          <m.icon className="w-3 h-3 shrink-0" style={{ color: `hsl(var(--${m.accent}))` }} />
           <div className="flex-1 min-w-0">
             <p className="text-[8px] font-mono text-muted-foreground uppercase tracking-wider leading-none">{m.label}</p>
-            <p className="text-[11px] font-mono font-medium leading-tight" style={{ color: m.color }}>{m.value}</p>
+            <p className="text-[11px] font-mono font-medium leading-tight" style={{ color: `hsl(var(--${m.accent}))` }}>{m.value}</p>
           </div>
-          <MiniGraph color={m.barColor} height={16} />
+          <MiniGraph color={`hsl(var(--${m.accent}) / 0.6)`} height={16} />
         </motion.div>
       ))}
 
@@ -81,12 +81,12 @@ const LiveMetrics = () => {
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 2.3 }}
         className="glass-card px-2.5 py-1.5"
-        style={{ borderColor: "hsl(160 70% 50% / 0.15)" }}
+        style={{ borderColor: "hsl(var(--green) / 0.15)" }}
       >
         <div className="flex items-center gap-1.5">
           <motion.div
             className="w-1.5 h-1.5 rounded-full"
-            style={{ background: "hsl(160 70% 50%)" }}
+            style={{ background: "hsl(var(--green))" }}
             animate={{ opacity: [1, 0.3, 1], scale: [1, 1.3, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
           />

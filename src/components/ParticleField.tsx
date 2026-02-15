@@ -1,12 +1,27 @@
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 const PARTICLE_COUNT = 600;
 
-function Particles() {
+function useThemeColors() {
+  const [isDark, setIsDark] = useState(document.documentElement.classList.contains("dark") || !document.documentElement.classList.contains("light"));
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsDark(!document.documentElement.classList.contains("light"));
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  return isDark;
+}
+
+function Particles({ isDark }: { isDark: boolean }) {
   const meshRef = useRef<THREE.Points>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
+  const matRef = useRef<THREE.PointsMaterial>(null);
 
   const [positions, velocities, colors] = useMemo(() => {
     const pos = new Float32Array(PARTICLE_COUNT * 3);
@@ -23,19 +38,19 @@ function Particles() {
       vel[i3 + 1] = (Math.random() - 0.5) * 0.002;
       vel[i3 + 2] = (Math.random() - 0.5) * 0.001;
 
-      // Cyan to purple gradient
       const t = Math.random();
       if (t < 0.4) {
-        col[i3] = 0.2; col[i3 + 1] = 0.85; col[i3 + 2] = 1.0; // cyan
+        col[i3] = 0.2; col[i3 + 1] = 0.85; col[i3 + 2] = 1.0;
       } else if (t < 0.7) {
-        col[i3] = 0.55; col[i3 + 1] = 0.35; col[i3 + 2] = 1.0; // purple
+        col[i3] = 0.55; col[i3 + 1] = 0.35; col[i3 + 2] = 1.0;
       } else {
-        col[i3] = 0.3; col[i3 + 1] = 0.5; col[i3 + 2] = 1.0; // blue
+        col[i3] = 0.3; col[i3 + 1] = 0.5; col[i3 + 2] = 1.0;
       }
     }
     return [pos, vel, col];
   }, []);
 
+  // Smoothly transition opacity when theme changes
   useFrame(({ clock }) => {
     if (!meshRef.current) return;
     const geo = meshRef.current.geometry;
@@ -49,7 +64,6 @@ function Particles() {
       arr[i3 + 1] += velocities[i3 + 1] + Math.cos(time * 0.2 + i) * 0.001;
       arr[i3 + 2] += velocities[i3 + 2];
 
-      // Wrap around bounds
       if (arr[i3] > 10) arr[i3] = -10;
       if (arr[i3] < -10) arr[i3] = 10;
       if (arr[i3 + 1] > 10) arr[i3 + 1] = -10;
@@ -59,12 +73,16 @@ function Particles() {
     }
     posAttr.needsUpdate = true;
 
-    // Subtle rotation following mouse
     meshRef.current.rotation.y = mouseRef.current.x * 0.05;
     meshRef.current.rotation.x = mouseRef.current.y * 0.05;
+
+    // Smoothly transition opacity
+    if (matRef.current) {
+      const target = isDark ? 0.7 : 0.35;
+      matRef.current.opacity += (target - matRef.current.opacity) * 0.05;
+    }
   });
 
-  // Track mouse
   useMemo(() => {
     const handleMouse = (e: MouseEvent) => {
       mouseRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -77,38 +95,28 @@ function Particles() {
   return (
     <points ref={meshRef}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={PARTICLE_COUNT}
-          array={positions}
-          itemSize={3}
-        />
-        <bufferAttribute
-          attach="attributes-color"
-          count={PARTICLE_COUNT}
-          array={colors}
-          itemSize={3}
-        />
+        <bufferAttribute attach="attributes-position" count={PARTICLE_COUNT} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-color" count={PARTICLE_COUNT} array={colors} itemSize={3} />
       </bufferGeometry>
       <pointsMaterial
+        ref={matRef}
         size={0.04}
         vertexColors
         transparent
-        opacity={0.7}
+        opacity={isDark ? 0.7 : 0.35}
         sizeAttenuation
-        blending={THREE.AdditiveBlending}
+        blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
         depthWrite={false}
       />
     </points>
   );
 }
 
-// Animated connection lines between random points
-function ConnectionLines() {
+function ConnectionLines({ isDark }: { isDark: boolean }) {
   const lineRef = useRef<THREE.LineSegments>(null);
 
   const linePositions = useMemo(() => {
-    const arr = new Float32Array(60 * 3); // 30 line segments
+    const arr = new Float32Array(60 * 3);
     for (let i = 0; i < 60; i++) {
       arr[i * 3] = (Math.random() - 0.5) * 16;
       arr[i * 3 + 1] = (Math.random() - 0.5) * 16;
@@ -120,30 +128,28 @@ function ConnectionLines() {
   useFrame(({ clock }) => {
     if (!lineRef.current) return;
     const mat = lineRef.current.material as THREE.LineBasicMaterial;
-    mat.opacity = 0.08 + Math.sin(clock.getElapsedTime() * 0.5) * 0.04;
+    const baseOpacity = isDark ? 0.1 : 0.06;
+    mat.opacity = baseOpacity + Math.sin(clock.getElapsedTime() * 0.5) * 0.04;
   });
 
   return (
     <lineSegments ref={lineRef}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={60}
-          array={linePositions}
-          itemSize={3}
-        />
+        <bufferAttribute attach="attributes-position" count={60} array={linePositions} itemSize={3} />
       </bufferGeometry>
       <lineBasicMaterial
-        color="#38bdf8"
+        color={isDark ? "#38bdf8" : "#0891b2"}
         transparent
-        opacity={0.1}
-        blending={THREE.AdditiveBlending}
+        opacity={isDark ? 0.1 : 0.06}
+        blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
       />
     </lineSegments>
   );
 }
 
 const ParticleField = () => {
+  const isDark = useThemeColors();
+
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
       <Canvas
@@ -152,8 +158,8 @@ const ParticleField = () => {
         gl={{ antialias: false, alpha: true }}
         style={{ background: "transparent" }}
       >
-        <Particles />
-        <ConnectionLines />
+        <Particles isDark={isDark} />
+        <ConnectionLines isDark={isDark} />
         <ambientLight intensity={0.1} />
       </Canvas>
     </div>

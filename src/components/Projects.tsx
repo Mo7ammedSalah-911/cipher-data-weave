@@ -10,7 +10,7 @@ const Projects = () => {
       tags: ["Python", "Pandas", "Statistical Analysis", "PCA", "EDA"],
       github: "https://github.com/MohammedAhmed-01/Customer-Churn-Analysis-Telecom-Industry",
       type: "ETL Pipeline",
-      accent: "hsl(190 95% 55%)",
+      accent: "cyan",
     },
     {
       title: "Hospital Healthcare Analytics Dashboard",
@@ -18,7 +18,7 @@ const Projects = () => {
       tags: ["Power BI", "DAX", "Healthcare Analytics", "KPI Design"],
       github: "https://github.com/MohammedAhmed-01/Hospital-Healthcare-Analytics-Dashboard",
       type: "BI Dashboard",
-      accent: "hsl(270 80% 65%)",
+      accent: "purple",
     },
     {
       title: "Used Car Price Prediction — ML Regression",
@@ -26,7 +26,7 @@ const Projects = () => {
       tags: ["Python", "Machine Learning", "Scikit-learn", "Regression"],
       github: "https://github.com/MohammedAhmed-01/Used-Car-Price-Prediction-Machine-Learning-Regression-Project",
       type: "ML Pipeline",
-      accent: "hsl(220 90% 60%)",
+      accent: "blue",
     },
   ];
 
@@ -58,21 +58,21 @@ const Projects = () => {
             <motion.div
               key={index}
               variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } } }}
-              whileHover={{ y: -8, boxShadow: `0 0 40px ${project.accent}10` }}
+              whileHover={{ y: -8, boxShadow: `0 0 40px hsl(var(--${project.accent}) / 0.08)` }}
               className="group glass-card-hover p-5 flex flex-col relative overflow-hidden"
             >
-              <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, ${project.accent}55, transparent)` }} />
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-xl pointer-events-none" style={{ background: `radial-gradient(ellipse at 50% 0%, ${project.accent}08, transparent 50%)` }} />
+              <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, hsl(var(--${project.accent}) / 0.5), transparent)` }} />
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-xl pointer-events-none" style={{ background: `radial-gradient(ellipse at 50% 0%, hsl(var(--${project.accent}) / 0.05), transparent 50%)` }} />
 
               <div className="relative flex flex-col flex-1">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg" style={{ background: `${project.accent}12` }}>
-                      <GitBranch className="w-4 h-4" style={{ color: project.accent }} />
+                    <div className="p-1.5 rounded-lg" style={{ background: `hsl(var(--${project.accent}) / 0.1)` }}>
+                      <GitBranch className="w-4 h-4" style={{ color: `hsl(var(--${project.accent}))` }} />
                     </div>
                     <span
                       className="text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-widest border"
-                      style={{ color: project.accent, borderColor: `${project.accent}33`, background: `${project.accent}08` }}
+                      style={{ color: `hsl(var(--${project.accent}))`, borderColor: `hsl(var(--${project.accent}) / 0.25)`, background: `hsl(var(--${project.accent}) / 0.06)` }}
                     >
                       {project.type}
                     </span>
@@ -102,7 +102,7 @@ const Projects = () => {
                     <span
                       key={tag}
                       className="text-[11px] font-mono text-muted-foreground px-2 py-1 rounded-lg cursor-default border border-border/40 hover:text-foreground transition-colors"
-                      style={{ background: "hsl(230 25% 10% / 0.4)" }}
+                      style={{ background: "hsl(var(--muted) / 0.5)" }}
                     >
                       {tag}
                     </span>
