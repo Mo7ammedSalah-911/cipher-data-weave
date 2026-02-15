@@ -27,20 +27,18 @@ const Projects = () => {
       github: "https://github.com/MohammedAhmed-01/Used-Car-Price-Prediction-Machine-Learning-Regression-Project",
       type: "ML Pipeline",
       accent: "hsl(220 90% 60%)",
-    }
+    },
   ];
 
   const easeOut: Easing = [0.0, 0.0, 0.2, 1];
 
   return (
-    <section id="projects" className="relative py-28 px-6 overflow-hidden">
+    <section id="projects" className="relative py-24 px-6 overflow-hidden">
       <div className="absolute inset-0 hex-pattern opacity-15" />
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full blur-[180px]" style={{ background: 'hsl(270 80% 65% / 0.04)' }} />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full blur-[150px]" style={{ background: 'hsl(190 95% 55% / 0.03)' }} />
 
-      <div className="relative max-w-6xl mx-auto">
+      <div className="relative max-w-5xl mx-auto">
         <RevealOnScroll>
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <span className="section-label">03. Projects</span>
             <h2 className="text-3xl md:text-5xl font-bold mt-2 tracking-tight">
               Data <span className="text-gradient">Workflows</span>
@@ -54,32 +52,28 @@ const Projects = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
         >
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              variants={{ hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } } }}
-              whileHover={{ y: -10, boxShadow: `0 0 50px ${project.accent}10` }}
-              className="group glass-card-hover p-6 flex flex-col relative overflow-hidden"
+              variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } } }}
+              whileHover={{ y: -8, boxShadow: `0 0 40px ${project.accent}10` }}
+              className="group glass-card-hover p-5 flex flex-col relative overflow-hidden"
             >
-              {/* Accent bar */}
               <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, ${project.accent}55, transparent)` }} />
-              {/* Hover glow */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-xl" style={{ background: `radial-gradient(ellipse at 50% 0%, ${project.accent}08, transparent 50%)` }} />
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-xl pointer-events-none" style={{ background: `radial-gradient(ellipse at 50% 0%, ${project.accent}08, transparent 50%)` }} />
 
-              <div className="relative">
-                <div className="flex items-start justify-between mb-4">
+              <div className="relative flex flex-col flex-1">
+                <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <motion.div
-                      className="p-2 rounded-lg"
-                      style={{ background: `${project.accent}12` }}
-                      whileHover={{ rotate: 15 }}
+                    <div className="p-1.5 rounded-lg" style={{ background: `${project.accent}12` }}>
+                      <GitBranch className="w-4 h-4" style={{ color: project.accent }} />
+                    </div>
+                    <span
+                      className="text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-widest border"
+                      style={{ color: project.accent, borderColor: `${project.accent}33`, background: `${project.accent}08` }}
                     >
-                      <GitBranch className="w-5 h-5" style={{ color: project.accent }} />
-                    </motion.div>
-                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-full uppercase tracking-widest border"
-                      style={{ color: project.accent, borderColor: `${project.accent}33`, background: `${project.accent}08` }}>
                       {project.type}
                     </span>
                   </div>
@@ -87,8 +81,8 @@ const Projects = () => {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg text-muted-foreground hover:text-foreground transition-all duration-300 glass-card"
-                    whileHover={{ scale: 1.1, y: -2, boxShadow: `0 0 15px ${project.accent}20` }}
+                    className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground transition-all duration-300 glass-card shrink-0"
+                    whileHover={{ scale: 1.1, y: -2 }}
                     whileTap={{ scale: 0.9 }}
                     aria-label="View on GitHub"
                   >
@@ -96,23 +90,22 @@ const Projects = () => {
                   </motion.a>
                 </div>
 
-                <h3 className="text-lg font-bold mb-3 group-hover:text-foreground transition-colors leading-tight">
+                <h3 className="text-base sm:text-lg font-bold mb-2 group-hover:text-foreground transition-colors leading-tight">
                   {project.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-grow">
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mt-auto">
+                <div className="flex flex-wrap gap-1.5 mt-auto">
                   {project.tags.map((tag) => (
-                    <motion.span
+                    <span
                       key={tag}
-                      whileHover={{ scale: 1.08, borderColor: `${project.accent}44` }}
-                      className="text-[11px] font-mono text-muted-foreground px-2.5 py-1 rounded-lg transition-all duration-300 cursor-default border border-border/40 hover:text-foreground"
-                      style={{ background: 'hsl(230 25% 10% / 0.4)' }}
+                      className="text-[11px] font-mono text-muted-foreground px-2 py-1 rounded-lg cursor-default border border-border/40 hover:text-foreground transition-colors"
+                      style={{ background: "hsl(230 25% 10% / 0.4)" }}
                     >
                       {tag}
-                    </motion.span>
+                    </span>
                   ))}
                 </div>
               </div>
@@ -125,7 +118,7 @@ const Projects = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
-          className="text-center mt-12"
+          className="text-center mt-10"
         >
           <motion.a
             href="https://github.com/MohammedAhmed-01"
