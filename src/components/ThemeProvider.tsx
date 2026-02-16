@@ -1,33 +1,46 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-type Theme = "dark" | "light";
+type Theme = "dark" | "light" | "space";
 
 interface ThemeContextType {
   theme: Theme;
-  toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
+  cycleTheme: () => void;
 }
 
-const ThemeContext = createContext<ThemeContextType>({ theme: "dark", toggleTheme: () => {} });
+const ThemeContext = createContext<ThemeContextType>({
+  theme: "dark",
+  setTheme: () => {},
+  cycleTheme: () => {},
+});
 
 export const useTheme = () => useContext(ThemeContext);
 
+const THEMES: Theme[] = ["dark", "light", "space"];
+
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
+  const [theme, setThemeState] = useState<Theme>(() => {
     const saved = localStorage.getItem("portfolio-theme");
-    return (saved === "light" || saved === "dark") ? saved : "dark";
+    return THEMES.includes(saved as Theme) ? (saved as Theme) : "dark";
   });
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove("dark", "light");
+    root.classList.remove("dark", "light", "space");
     root.classList.add(theme);
     localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  const setTheme = (t: Theme) => setThemeState(t);
+  const cycleTheme = () => {
+    setThemeState((prev) => {
+      const idx = THEMES.indexOf(prev);
+      return THEMES[(idx + 1) % THEMES.length];
+    });
+  };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, cycleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
