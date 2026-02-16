@@ -4,21 +4,33 @@ import * as THREE from "three";
 
 const PARTICLE_COUNT = 600;
 
-function useThemeColors() {
-  const [isDark, setIsDark] = useState(document.documentElement.classList.contains("dark") || !document.documentElement.classList.contains("light"));
+type ThemeMode = "dark" | "light" | "space";
+
+function useThemeMode(): ThemeMode {
+  const [mode, setMode] = useState<ThemeMode>(() => {
+    const el = document.documentElement;
+    if (el.classList.contains("space")) return "space";
+    if (el.classList.contains("light")) return "light";
+    return "dark";
+  });
 
   useEffect(() => {
     const observer = new MutationObserver(() => {
-      setIsDark(!document.documentElement.classList.contains("light"));
+      const el = document.documentElement;
+      if (el.classList.contains("space")) setMode("space");
+      else if (el.classList.contains("light")) setMode("light");
+      else setMode("dark");
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     return () => observer.disconnect();
   }, []);
 
-  return isDark;
+  return mode;
 }
 
-function Particles({ isDark }: { isDark: boolean }) {
+function Particles({ themeMode }: { themeMode: ThemeMode }) {
+  const isDark = themeMode !== "light";
+  const isSpace = themeMode === "space";
   const meshRef = useRef<THREE.Points>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const matRef = useRef<THREE.PointsMaterial>(null);
@@ -78,7 +90,7 @@ function Particles({ isDark }: { isDark: boolean }) {
 
     // Smoothly transition opacity
     if (matRef.current) {
-      const target = isDark ? 0.7 : 0.35;
+      const target = isSpace ? 0.85 : isDark ? 0.7 : 0.35;
       matRef.current.opacity += (target - matRef.current.opacity) * 0.05;
     }
   });
@@ -92,6 +104,8 @@ function Particles({ isDark }: { isDark: boolean }) {
     return () => window.removeEventListener("mousemove", handleMouse);
   }, []);
 
+  const particleSize = isSpace ? 0.06 : 0.04;
+
   return (
     <points ref={meshRef}>
       <bufferGeometry>
@@ -100,10 +114,10 @@ function Particles({ isDark }: { isDark: boolean }) {
       </bufferGeometry>
       <pointsMaterial
         ref={matRef}
-        size={0.04}
+        size={particleSize}
         vertexColors
         transparent
-        opacity={isDark ? 0.7 : 0.35}
+        opacity={isSpace ? 0.85 : isDark ? 0.7 : 0.35}
         sizeAttenuation
         blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
         depthWrite={false}
@@ -112,7 +126,9 @@ function Particles({ isDark }: { isDark: boolean }) {
   );
 }
 
-function ConnectionLines({ isDark }: { isDark: boolean }) {
+function ConnectionLines({ themeMode }: { themeMode: ThemeMode }) {
+  const isDark = themeMode !== "light";
+  const isSpace = themeMode === "space";
   const lineRef = useRef<THREE.LineSegments>(null);
 
   const linePositions = useMemo(() => {
@@ -128,9 +144,11 @@ function ConnectionLines({ isDark }: { isDark: boolean }) {
   useFrame(({ clock }) => {
     if (!lineRef.current) return;
     const mat = lineRef.current.material as THREE.LineBasicMaterial;
-    const baseOpacity = isDark ? 0.1 : 0.06;
+    const baseOpacity = isSpace ? 0.15 : isDark ? 0.1 : 0.06;
     mat.opacity = baseOpacity + Math.sin(clock.getElapsedTime() * 0.5) * 0.04;
   });
+
+  const lineColor = isSpace ? "#818cf8" : isDark ? "#38bdf8" : "#0891b2";
 
   return (
     <lineSegments ref={lineRef}>
@@ -138,9 +156,9 @@ function ConnectionLines({ isDark }: { isDark: boolean }) {
         <bufferAttribute attach="attributes-position" count={60} array={linePositions} itemSize={3} />
       </bufferGeometry>
       <lineBasicMaterial
-        color={isDark ? "#38bdf8" : "#0891b2"}
+        color={lineColor}
         transparent
-        opacity={isDark ? 0.1 : 0.06}
+        opacity={isSpace ? 0.15 : isDark ? 0.1 : 0.06}
         blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
       />
     </lineSegments>
@@ -148,7 +166,7 @@ function ConnectionLines({ isDark }: { isDark: boolean }) {
 }
 
 const ParticleField = () => {
-  const isDark = useThemeColors();
+  const themeMode = useThemeMode();
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
@@ -158,8 +176,8 @@ const ParticleField = () => {
         gl={{ antialias: false, alpha: true }}
         style={{ background: "transparent" }}
       >
-        <Particles isDark={isDark} />
-        <ConnectionLines isDark={isDark} />
+        <Particles themeMode={themeMode} />
+        <ConnectionLines themeMode={themeMode} />
         <ambientLight intensity={0.1} />
       </Canvas>
     </div>

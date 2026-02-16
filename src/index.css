@@ -161,6 +161,84 @@
     --line-color: #0891b2;
     --line-opacity: 0.06;
   }
+
+  /* ═══════════════════════════════════════════
+     SPACE THEME — Data Universe
+     ═══════════════════════════════════════════ */
+  .space {
+    --background: 250 30% 4%;
+    --foreground: 220 30% 92%;
+
+    --card: 250 28% 8%;
+    --card-foreground: 220 30% 92%;
+
+    --popover: 250 28% 8%;
+    --popover-foreground: 220 30% 92%;
+
+    --primary: 210 100% 65%;
+    --primary-foreground: 250 30% 4%;
+
+    --secondary: 260 25% 12%;
+    --secondary-foreground: 220 30% 92%;
+
+    --muted: 260 20% 10%;
+    --muted-foreground: 240 15% 50%;
+
+    --accent: 280 75% 60%;
+    --accent-foreground: 250 30% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 30% 98%;
+
+    --border: 260 20% 14%;
+    --input: 260 20% 14%;
+    --ring: 210 100% 65%;
+
+    --radius: 0.75rem;
+
+    /* Extended palette */
+    --purple: 280 75% 60%;
+    --purple-glow: 290 80% 70%;
+    --cyan: 210 100% 65%;
+    --cyan-glow: 200 95% 72%;
+    --blue: 230 85% 62%;
+    --green: 150 70% 50%;
+
+    /* Gradient tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 65%) 0%, hsl(280 75% 60%) 50%, hsl(320 70% 55%) 100%);
+    --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(280 75% 60% / 0.2) 0%, hsl(210 100% 65% / 0.1) 30%, hsl(320 70% 55% / 0.05) 60%, transparent 80%);
+    --gradient-card: linear-gradient(135deg, hsl(250 28% 10% / 0.8) 0%, hsl(260 25% 7% / 0.6) 100%);
+
+    /* Glass card */
+    --glass-bg: linear-gradient(135deg, hsl(250 28% 10% / 0.6) 0%, hsl(260 25% 7% / 0.4) 100%);
+    --glass-border: hsl(260 20% 16% / 0.5);
+    --glass-hover-border: hsl(210 100% 65% / 0.3);
+    --glass-hover-shadow: 0 0 30px hsl(210 100% 65% / 0.1), 0 0 60px hsl(280 75% 60% / 0.05), inset 0 0 30px hsl(210 100% 65% / 0.03);
+
+    /* Nav */
+    --nav-bg: hsl(250 30% 4% / 0.75);
+    --nav-glow: linear-gradient(90deg, transparent, hsl(210 100% 65% / 0.2), hsl(280 75% 60% / 0.15), hsl(320 70% 55% / 0.1), transparent);
+    --mobile-menu-bg: hsl(250 30% 4% / 0.95);
+
+    /* Patterns */
+    --pattern-line: hsl(210 100% 65% / 0.02);
+    --pattern-dot: hsl(280 75% 60% / 0.04);
+    --pattern-circuit: hsl(210 100% 65% / 0.015);
+
+    /* Scrollbar */
+    --scrollbar-track: hsl(250 30% 4%);
+    --scrollbar-thumb: hsl(260 20% 18%);
+    --scrollbar-hover: hsl(210 100% 65% / 0.5);
+
+    /* Data flow */
+    --flow-cyan: hsl(210 100% 65% / 0.4);
+    --flow-purple: hsl(280 75% 60% / 0.4);
+
+    /* Particle colors */
+    --particle-opacity: 0.8;
+    --line-color: #6366f1;
+    --line-opacity: 0.12;
+  }
 }
 
 @layer base {

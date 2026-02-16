@@ -1,23 +1,30 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal, Zap, Sun, Moon } from "lucide-react";
+import { Menu, X, Terminal, Zap, Sun, Moon, Orbit } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
+const themeConfig = {
+  dark: { icon: Sun, label: "Holo", next: "light" as const },
+  light: { icon: Orbit, label: "Space", next: "space" as const },
+  space: { icon: Moon, label: "Dark", next: "dark" as const },
+};
+
 const ThemeToggle = () => {
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { theme, cycleTheme } = useTheme();
+  const config = themeConfig[theme];
+  const Icon = config.icon;
 
   return (
     <motion.button
-      onClick={toggleTheme}
+      onClick={cycleTheme}
       className="relative p-2 rounded-lg font-mono text-xs flex items-center gap-2 overflow-hidden"
       style={{
         border: `1px solid hsl(var(--border))`,
-        background: isDark ? "hsl(var(--secondary))" : "hsl(var(--secondary))",
+        background: "hsl(var(--secondary))",
       }}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+      aria-label={`Switch to ${config.label} theme`}
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -28,17 +35,8 @@ const ThemeToggle = () => {
           transition={{ duration: 0.25 }}
           className="flex items-center gap-1.5"
         >
-          {isDark ? (
-            <>
-              <Sun className="w-3.5 h-3.5 text-primary" />
-              <span className="hidden sm:inline text-muted-foreground">Holo</span>
-            </>
-          ) : (
-            <>
-              <Moon className="w-3.5 h-3.5 text-primary" />
-              <span className="hidden sm:inline text-muted-foreground">Dark</span>
-            </>
-          )}
+          <Icon className="w-3.5 h-3.5 text-primary" />
+          <span className="hidden sm:inline text-muted-foreground">{config.label}</span>
         </motion.div>
       </AnimatePresence>
     </motion.button>
