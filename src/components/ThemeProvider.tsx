@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-type Theme = "dark" | "light" | "space";
+type Theme = "dark" | "light" | "space" | "reactor";
 
 interface ThemeContextType {
   theme: Theme;
@@ -16,7 +16,7 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export const useTheme = () => useContext(ThemeContext);
 
-const THEMES: Theme[] = ["dark", "light", "space"];
+const THEMES: Theme[] = ["dark", "light", "space", "reactor"];
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
@@ -26,7 +26,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove("dark", "light", "space");
+    root.classList.remove("dark", "light", "space", "reactor");
     root.classList.add(theme);
     localStorage.setItem("portfolio-theme", theme);
   }, [theme]);

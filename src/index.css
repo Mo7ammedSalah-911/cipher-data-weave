@@ -196,7 +196,6 @@
 
     --radius: 0.75rem;
 
-    /* Extended palette */
     --purple: 280 75% 60%;
     --purple-glow: 290 80% 70%;
     --cyan: 210 100% 65%;
@@ -204,40 +203,103 @@
     --blue: 230 85% 62%;
     --green: 150 70% 50%;
 
-    /* Gradient tokens */
     --gradient-primary: linear-gradient(135deg, hsl(210 100% 65%) 0%, hsl(280 75% 60%) 50%, hsl(320 70% 55%) 100%);
     --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(280 75% 60% / 0.2) 0%, hsl(210 100% 65% / 0.1) 30%, hsl(320 70% 55% / 0.05) 60%, transparent 80%);
     --gradient-card: linear-gradient(135deg, hsl(250 28% 10% / 0.8) 0%, hsl(260 25% 7% / 0.6) 100%);
 
-    /* Glass card */
     --glass-bg: linear-gradient(135deg, hsl(250 28% 10% / 0.6) 0%, hsl(260 25% 7% / 0.4) 100%);
     --glass-border: hsl(260 20% 16% / 0.5);
     --glass-hover-border: hsl(210 100% 65% / 0.3);
     --glass-hover-shadow: 0 0 30px hsl(210 100% 65% / 0.1), 0 0 60px hsl(280 75% 60% / 0.05), inset 0 0 30px hsl(210 100% 65% / 0.03);
 
-    /* Nav */
     --nav-bg: hsl(250 30% 4% / 0.75);
     --nav-glow: linear-gradient(90deg, transparent, hsl(210 100% 65% / 0.2), hsl(280 75% 60% / 0.15), hsl(320 70% 55% / 0.1), transparent);
     --mobile-menu-bg: hsl(250 30% 4% / 0.95);
 
-    /* Patterns */
     --pattern-line: hsl(210 100% 65% / 0.02);
     --pattern-dot: hsl(280 75% 60% / 0.04);
     --pattern-circuit: hsl(210 100% 65% / 0.015);
 
-    /* Scrollbar */
     --scrollbar-track: hsl(250 30% 4%);
     --scrollbar-thumb: hsl(260 20% 18%);
     --scrollbar-hover: hsl(210 100% 65% / 0.5);
 
-    /* Data flow */
     --flow-cyan: hsl(210 100% 65% / 0.4);
     --flow-purple: hsl(280 75% 60% / 0.4);
 
-    /* Particle colors */
     --particle-opacity: 0.8;
     --line-color: #6366f1;
     --line-opacity: 0.12;
+  }
+
+  /* ═══════════════════════════════════════════
+     REACTOR THEME — Energy Core Reactor
+     ═══════════════════════════════════════════ */
+  .reactor {
+    --background: 220 30% 4%;
+    --foreground: 200 30% 94%;
+
+    --card: 220 28% 7%;
+    --card-foreground: 200 30% 94%;
+
+    --popover: 220 28% 7%;
+    --popover-foreground: 200 30% 94%;
+
+    --primary: 190 100% 50%;
+    --primary-foreground: 220 30% 4%;
+
+    --secondary: 220 25% 11%;
+    --secondary-foreground: 200 30% 94%;
+
+    --muted: 220 22% 9%;
+    --muted-foreground: 210 15% 48%;
+
+    --accent: 270 85% 62%;
+    --accent-foreground: 220 30% 4%;
+
+    --destructive: 0 85% 58%;
+    --destructive-foreground: 200 30% 98%;
+
+    --border: 220 22% 14%;
+    --input: 220 22% 14%;
+    --ring: 190 100% 50%;
+
+    --radius: 0.75rem;
+
+    --purple: 270 85% 62%;
+    --purple-glow: 280 90% 72%;
+    --cyan: 190 100% 50%;
+    --cyan-glow: 185 100% 65%;
+    --blue: 210 95% 58%;
+    --green: 155 75% 48%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(190 100% 50%) 0%, hsl(210 95% 58%) 40%, hsl(270 85% 62%) 100%);
+    --gradient-hero: radial-gradient(ellipse at 50% 40%, hsl(190 100% 50% / 0.18) 0%, hsl(210 95% 58% / 0.1) 30%, hsl(270 85% 62% / 0.06) 60%, transparent 80%);
+    --gradient-card: linear-gradient(135deg, hsl(220 28% 9% / 0.85) 0%, hsl(220 28% 6% / 0.65) 100%);
+
+    --glass-bg: linear-gradient(135deg, hsl(220 28% 9% / 0.65) 0%, hsl(220 28% 6% / 0.45) 100%);
+    --glass-border: hsl(190 100% 50% / 0.12);
+    --glass-hover-border: hsl(190 100% 50% / 0.35);
+    --glass-hover-shadow: 0 0 25px hsl(190 100% 50% / 0.12), 0 0 50px hsl(270 85% 62% / 0.06), inset 0 0 20px hsl(190 100% 50% / 0.04);
+
+    --nav-bg: hsl(220 30% 4% / 0.8);
+    --nav-glow: linear-gradient(90deg, transparent, hsl(190 100% 50% / 0.25), hsl(210 95% 58% / 0.18), hsl(270 85% 62% / 0.1), transparent);
+    --mobile-menu-bg: hsl(220 30% 4% / 0.95);
+
+    --pattern-line: hsl(190 100% 50% / 0.025);
+    --pattern-dot: hsl(270 85% 62% / 0.04);
+    --pattern-circuit: hsl(190 100% 50% / 0.018);
+
+    --scrollbar-track: hsl(220 30% 4%);
+    --scrollbar-thumb: hsl(220 22% 16%);
+    --scrollbar-hover: hsl(190 100% 50% / 0.5);
+
+    --flow-cyan: hsl(190 100% 50% / 0.45);
+    --flow-purple: hsl(270 85% 62% / 0.35);
+
+    --particle-opacity: 0.85;
+    --line-color: #06b6d4;
+    --line-opacity: 0.14;
   }
 }
 
