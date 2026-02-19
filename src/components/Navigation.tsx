@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal, Zap, Sun, Moon, Orbit } from "lucide-react";
+import { Menu, X, Terminal, Zap, Sun, Moon, Orbit, Atom } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
 const themeConfig = {
   dark: { icon: Sun, label: "Holo", next: "light" as const },
   light: { icon: Orbit, label: "Space", next: "space" as const },
-  space: { icon: Moon, label: "Dark", next: "dark" as const },
+  space: { icon: Atom, label: "Reactor", next: "reactor" as const },
+  reactor: { icon: Moon, label: "Dark", next: "dark" as const },
 };
 
 const ThemeToggle = () => {
