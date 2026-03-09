@@ -1,19 +1,13 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal, Zap, Sun, Moon, Orbit, Atom } from "lucide-react";
+import { Menu, X, Terminal, Zap, Atom, Orbit } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
-const themeConfig = {
-  dark: { icon: Sun, label: "Holo", next: "light" as const },
-  light: { icon: Orbit, label: "Space", next: "space" as const },
-  space: { icon: Atom, label: "Reactor", next: "reactor" as const },
-  reactor: { icon: Moon, label: "Dark", next: "dark" as const },
-};
-
 const ThemeToggle = () => {
   const { theme, cycleTheme } = useTheme();
-  const config = themeConfig[theme];
-  const Icon = config.icon;
+  const isReactor = theme === "reactor";
+  const Icon = isReactor ? Orbit : Atom;
+  const label = isReactor ? "Space" : "Reactor";
 
   return (
     <motion.button
@@ -25,7 +19,7 @@ const ThemeToggle = () => {
       }}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      aria-label={`Switch to ${config.label} theme`}
+      aria-label={`Switch to ${label} theme`}
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -37,7 +31,7 @@ const ThemeToggle = () => {
           className="flex items-center gap-1.5"
         >
           <Icon className="w-3.5 h-3.5 text-primary" />
-          <span className="hidden sm:inline text-muted-foreground">{config.label}</span>
+          <span className="hidden sm:inline text-muted-foreground">{label}</span>
         </motion.div>
       </AnimatePresence>
     </motion.button>
