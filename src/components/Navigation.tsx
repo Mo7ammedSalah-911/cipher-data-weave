@@ -1,25 +1,27 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal, Zap, Atom, Orbit } from "lucide-react";
+import { Menu, X, Terminal, Zap, Atom, Orbit, Sun, Brain } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
+const THEME_META: Record<string, { icon: typeof Atom; next: string }> = {
+  reactor: { icon: Atom, next: "Space" },
+  space: { icon: Orbit, next: "Aurora" },
+  aurora: { icon: Sun, next: "Brain" },
+  brain: { icon: Brain, next: "Reactor" },
+};
+
 const ThemeToggle = () => {
   const { theme, cycleTheme } = useTheme();
-  const isReactor = theme === "reactor";
-  const Icon = isReactor ? Orbit : Atom;
-  const label = isReactor ? "Space" : "Reactor";
+  const meta = THEME_META[theme];
+  const Icon = meta.icon;
 
   return (
     <motion.button
       onClick={cycleTheme}
-      className="relative p-2 rounded-lg font-mono text-xs flex items-center gap-2 overflow-hidden"
-      style={{
-        border: `1px solid hsl(var(--border))`,
-        background: "hsl(var(--secondary))",
-      }}
+      className="relative p-2 rounded-lg font-mono text-xs flex items-center gap-2 overflow-hidden border border-border bg-secondary"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      aria-label={`Switch to ${label} theme`}
+      aria-label={`Switch to ${meta.next} theme`}
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -31,7 +33,7 @@ const ThemeToggle = () => {
           className="flex items-center gap-1.5"
         >
           <Icon className="w-3.5 h-3.5 text-primary" />
-          <span className="hidden sm:inline text-muted-foreground">{label}</span>
+          <span className="hidden sm:inline text-muted-foreground">{meta.next}</span>
         </motion.div>
       </AnimatePresence>
     </motion.button>
