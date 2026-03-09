@@ -6,160 +6,74 @@
 
 @layer base {
   /* ═══════════════════════════════════════════
-     DARK THEME — Data Command Center
+     REACTOR THEME — Energy Core Reactor (Default)
      ═══════════════════════════════════════════ */
   :root,
-  .dark {
-    --background: 230 25% 5%;
-    --foreground: 210 40% 96%;
+  .reactor {
+    --background: 220 30% 4%;
+    --foreground: 200 30% 94%;
 
-    --card: 230 25% 8%;
-    --card-foreground: 210 40% 96%;
+    --card: 220 28% 7%;
+    --card-foreground: 200 30% 94%;
 
-    --popover: 230 25% 8%;
-    --popover-foreground: 210 40% 96%;
+    --popover: 220 28% 7%;
+    --popover-foreground: 200 30% 94%;
 
-    --primary: 190 95% 55%;
-    --primary-foreground: 230 25% 5%;
+    --primary: 190 100% 50%;
+    --primary-foreground: 220 30% 4%;
 
-    --secondary: 230 20% 13%;
-    --secondary-foreground: 210 40% 96%;
+    --secondary: 220 25% 11%;
+    --secondary-foreground: 200 30% 94%;
 
-    --muted: 230 20% 11%;
-    --muted-foreground: 220 15% 50%;
+    --muted: 220 22% 9%;
+    --muted-foreground: 210 15% 48%;
 
-    --accent: 270 80% 65%;
-    --accent-foreground: 230 25% 5%;
+    --accent: 270 85% 62%;
+    --accent-foreground: 220 30% 4%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 85% 58%;
+    --destructive-foreground: 200 30% 98%;
 
-    --border: 230 20% 15%;
-    --input: 230 20% 15%;
-    --ring: 190 95% 55%;
-
-    --radius: 0.75rem;
-
-    /* Extended palette */
-    --purple: 270 80% 65%;
-    --purple-glow: 270 80% 65%;
-    --cyan: 190 95% 55%;
-    --cyan-glow: 190 95% 70%;
-    --blue: 220 90% 60%;
-    --green: 160 70% 50%;
-
-    /* Gradient tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(190 95% 55%) 0%, hsl(270 80% 65%) 100%);
-    --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(270 80% 65% / 0.15) 0%, hsl(190 95% 55% / 0.08) 40%, transparent 70%);
-    --gradient-card: linear-gradient(135deg, hsl(230 25% 10% / 0.8) 0%, hsl(230 25% 8% / 0.6) 100%);
-
-    /* Glass card */
-    --glass-bg: linear-gradient(135deg, hsl(230 25% 10% / 0.6) 0%, hsl(230 25% 8% / 0.4) 100%);
-    --glass-border: hsl(230 20% 15% / 0.5);
-    --glass-hover-border: hsl(190 95% 55% / 0.3);
-    --glass-hover-shadow: 0 0 30px hsl(190 95% 55% / 0.08), inset 0 0 30px hsl(190 95% 55% / 0.03);
-
-    /* Nav */
-    --nav-bg: hsl(230 25% 5% / 0.7);
-    --nav-glow: linear-gradient(90deg, transparent, hsl(190 95% 55% / 0.2), hsl(270 80% 65% / 0.15), transparent);
-    --mobile-menu-bg: hsl(230 25% 5% / 0.95);
-
-    /* Patterns */
-    --pattern-line: hsl(190 95% 55% / 0.03);
-    --pattern-dot: hsl(270 80% 65% / 0.05);
-    --pattern-circuit: hsl(190 95% 55% / 0.02);
-
-    /* Scrollbar */
-    --scrollbar-track: hsl(230 25% 5%);
-    --scrollbar-thumb: hsl(230 20% 18%);
-    --scrollbar-hover: hsl(190 95% 55% / 0.5);
-
-    /* Data flow */
-    --flow-cyan: hsl(190 95% 55% / 0.4);
-    --flow-purple: hsl(270 80% 65% / 0.4);
-
-    /* Particle colors (used in JS) */
-    --particle-opacity: 0.7;
-    --line-color: #38bdf8;
-    --line-opacity: 0.1;
-  }
-
-  /* ═══════════════════════════════════════════
-     LIGHT THEME — Holographic Interface
-     ═══════════════════════════════════════════ */
-  .light {
-    --background: 220 20% 97%;
-    --foreground: 230 25% 12%;
-
-    --card: 220 20% 94%;
-    --card-foreground: 230 25% 12%;
-
-    --popover: 220 20% 94%;
-    --popover-foreground: 230 25% 12%;
-
-    --primary: 200 90% 42%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 15% 90%;
-    --secondary-foreground: 230 25% 15%;
-
-    --muted: 220 15% 92%;
-    --muted-foreground: 220 10% 45%;
-
-    --accent: 270 65% 58%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 80% 55%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 200 90% 42%;
+    --border: 220 22% 14%;
+    --input: 220 22% 14%;
+    --ring: 190 100% 50%;
 
     --radius: 0.75rem;
 
-    /* Extended palette */
-    --purple: 270 65% 58%;
-    --purple-glow: 270 70% 65%;
-    --cyan: 200 90% 42%;
-    --cyan-glow: 200 90% 55%;
-    --blue: 220 80% 55%;
-    --green: 160 60% 42%;
+    --purple: 270 85% 62%;
+    --purple-glow: 280 90% 72%;
+    --cyan: 190 100% 50%;
+    --cyan-glow: 185 100% 65%;
+    --blue: 210 95% 58%;
+    --green: 155 75% 48%;
 
-    /* Gradient tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(200 90% 42%) 0%, hsl(270 65% 58%) 100%);
-    --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(270 65% 58% / 0.08) 0%, hsl(200 90% 42% / 0.05) 40%, transparent 70%);
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 100% / 0.7) 0%, hsl(220 20% 96% / 0.5) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(190 100% 50%) 0%, hsl(210 95% 58%) 40%, hsl(270 85% 62%) 100%);
+    --gradient-hero: radial-gradient(ellipse at 50% 40%, hsl(190 100% 50% / 0.18) 0%, hsl(210 95% 58% / 0.1) 30%, hsl(270 85% 62% / 0.06) 60%, transparent 80%);
+    --gradient-card: linear-gradient(135deg, hsl(220 28% 9% / 0.85) 0%, hsl(220 28% 6% / 0.65) 100%);
 
-    /* Glass card */
-    --glass-bg: linear-gradient(135deg, hsl(0 0% 100% / 0.65) 0%, hsl(220 20% 98% / 0.45) 100%);
-    --glass-border: hsl(220 20% 85% / 0.6);
-    --glass-hover-border: hsl(200 90% 42% / 0.35);
-    --glass-hover-shadow: 0 0 30px hsl(200 90% 42% / 0.08), 0 8px 32px hsl(270 65% 58% / 0.06);
+    --glass-bg: linear-gradient(135deg, hsl(220 28% 9% / 0.65) 0%, hsl(220 28% 6% / 0.45) 100%);
+    --glass-border: hsl(190 100% 50% / 0.12);
+    --glass-hover-border: hsl(190 100% 50% / 0.35);
+    --glass-hover-shadow: 0 0 25px hsl(190 100% 50% / 0.12), 0 0 50px hsl(270 85% 62% / 0.06), inset 0 0 20px hsl(190 100% 50% / 0.04);
 
-    /* Nav */
-    --nav-bg: hsl(220 20% 97% / 0.75);
-    --nav-glow: linear-gradient(90deg, transparent, hsl(200 90% 42% / 0.15), hsl(270 65% 58% / 0.1), transparent);
-    --mobile-menu-bg: hsl(220 20% 97% / 0.95);
+    --nav-bg: hsl(220 30% 4% / 0.8);
+    --nav-glow: linear-gradient(90deg, transparent, hsl(190 100% 50% / 0.25), hsl(210 95% 58% / 0.18), hsl(270 85% 62% / 0.1), transparent);
+    --mobile-menu-bg: hsl(220 30% 4% / 0.95);
 
-    /* Patterns */
-    --pattern-line: hsl(200 90% 42% / 0.04);
-    --pattern-dot: hsl(270 65% 58% / 0.04);
-    --pattern-circuit: hsl(200 90% 42% / 0.03);
+    --pattern-line: hsl(190 100% 50% / 0.025);
+    --pattern-dot: hsl(270 85% 62% / 0.04);
+    --pattern-circuit: hsl(190 100% 50% / 0.018);
 
-    /* Scrollbar */
-    --scrollbar-track: hsl(220 20% 95%);
-    --scrollbar-thumb: hsl(220 15% 82%);
-    --scrollbar-hover: hsl(200 90% 42% / 0.5);
+    --scrollbar-track: hsl(220 30% 4%);
+    --scrollbar-thumb: hsl(220 22% 16%);
+    --scrollbar-hover: hsl(190 100% 50% / 0.5);
 
-    /* Data flow */
-    --flow-cyan: hsl(200 90% 42% / 0.35);
-    --flow-purple: hsl(270 65% 58% / 0.3);
+    --flow-cyan: hsl(190 100% 50% / 0.45);
+    --flow-purple: hsl(270 85% 62% / 0.35);
 
-    /* Particle colors */
-    --particle-opacity: 0.35;
-    --line-color: #0891b2;
-    --line-opacity: 0.06;
+    --particle-opacity: 0.85;
+    --line-color: #06b6d4;
+    --line-opacity: 0.14;
   }
 
   /* ═══════════════════════════════════════════
@@ -230,76 +144,6 @@
     --particle-opacity: 0.8;
     --line-color: #6366f1;
     --line-opacity: 0.12;
-  }
-
-  /* ═══════════════════════════════════════════
-     REACTOR THEME — Energy Core Reactor
-     ═══════════════════════════════════════════ */
-  .reactor {
-    --background: 220 30% 4%;
-    --foreground: 200 30% 94%;
-
-    --card: 220 28% 7%;
-    --card-foreground: 200 30% 94%;
-
-    --popover: 220 28% 7%;
-    --popover-foreground: 200 30% 94%;
-
-    --primary: 190 100% 50%;
-    --primary-foreground: 220 30% 4%;
-
-    --secondary: 220 25% 11%;
-    --secondary-foreground: 200 30% 94%;
-
-    --muted: 220 22% 9%;
-    --muted-foreground: 210 15% 48%;
-
-    --accent: 270 85% 62%;
-    --accent-foreground: 220 30% 4%;
-
-    --destructive: 0 85% 58%;
-    --destructive-foreground: 200 30% 98%;
-
-    --border: 220 22% 14%;
-    --input: 220 22% 14%;
-    --ring: 190 100% 50%;
-
-    --radius: 0.75rem;
-
-    --purple: 270 85% 62%;
-    --purple-glow: 280 90% 72%;
-    --cyan: 190 100% 50%;
-    --cyan-glow: 185 100% 65%;
-    --blue: 210 95% 58%;
-    --green: 155 75% 48%;
-
-    --gradient-primary: linear-gradient(135deg, hsl(190 100% 50%) 0%, hsl(210 95% 58%) 40%, hsl(270 85% 62%) 100%);
-    --gradient-hero: radial-gradient(ellipse at 50% 40%, hsl(190 100% 50% / 0.18) 0%, hsl(210 95% 58% / 0.1) 30%, hsl(270 85% 62% / 0.06) 60%, transparent 80%);
-    --gradient-card: linear-gradient(135deg, hsl(220 28% 9% / 0.85) 0%, hsl(220 28% 6% / 0.65) 100%);
-
-    --glass-bg: linear-gradient(135deg, hsl(220 28% 9% / 0.65) 0%, hsl(220 28% 6% / 0.45) 100%);
-    --glass-border: hsl(190 100% 50% / 0.12);
-    --glass-hover-border: hsl(190 100% 50% / 0.35);
-    --glass-hover-shadow: 0 0 25px hsl(190 100% 50% / 0.12), 0 0 50px hsl(270 85% 62% / 0.06), inset 0 0 20px hsl(190 100% 50% / 0.04);
-
-    --nav-bg: hsl(220 30% 4% / 0.8);
-    --nav-glow: linear-gradient(90deg, transparent, hsl(190 100% 50% / 0.25), hsl(210 95% 58% / 0.18), hsl(270 85% 62% / 0.1), transparent);
-    --mobile-menu-bg: hsl(220 30% 4% / 0.95);
-
-    --pattern-line: hsl(190 100% 50% / 0.025);
-    --pattern-dot: hsl(270 85% 62% / 0.04);
-    --pattern-circuit: hsl(190 100% 50% / 0.018);
-
-    --scrollbar-track: hsl(220 30% 4%);
-    --scrollbar-thumb: hsl(220 22% 16%);
-    --scrollbar-hover: hsl(190 100% 50% / 0.5);
-
-    --flow-cyan: hsl(190 100% 50% / 0.45);
-    --flow-purple: hsl(270 85% 62% / 0.35);
-
-    --particle-opacity: 0.85;
-    --line-color: #06b6d4;
-    --line-opacity: 0.14;
   }
 }
 
@@ -475,6 +319,19 @@
 @keyframes orbitSlow {
   from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
   to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+/* Energy pulse ring animation (reactor theme) */
+@keyframes energyPulse {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 0.2; }
+  100% { transform: scale(0.8); opacity: 0.6; }
+}
+
+@keyframes nebulaFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  33% { transform: translate(20px, -15px) scale(1.05); opacity: 0.4; }
+  66% { transform: translate(-10px, 10px) scale(0.95); opacity: 0.25; }
 }
 
 /* Scrollbar */
