@@ -117,7 +117,7 @@ const Navigation = () => {
           ))}
         </ul>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <ThemeToggle />
           <motion.a
             href="mailto:mohammedsalahemam01@gmail.com"
@@ -126,15 +126,15 @@ const Navigation = () => {
             transition={{ delay: 0.5 }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-mono rounded-lg transition-all duration-300 border border-primary/30 text-primary"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-lg transition-all duration-300 border border-primary/30 text-primary"
             style={{ background: "hsl(var(--cyan) / 0.05)" }}
           >
-            <Zap className="w-3.5 h-3.5" />
+            <Zap className="w-3 h-3" />
             Hire Me
           </motion.a>
         </div>
 
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <ThemeToggle />
           <motion.button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
