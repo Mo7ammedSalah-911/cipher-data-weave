@@ -78,10 +78,10 @@ const Navigation = () => {
         <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "var(--nav-glow)" }} />
       )}
 
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
         <motion.a
           href="#"
-          className="font-bold text-xl flex items-center gap-2"
+          className="font-bold text-xl flex items-center gap-2 shrink-0"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -94,7 +94,7 @@ const Navigation = () => {
           </span>
         </motion.a>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-1 xl:gap-3">
           {navItems.map((item, index) => (
             <motion.li
               key={item.label}
@@ -104,12 +104,12 @@ const Navigation = () => {
             >
               <a
                 href={item.href}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors font-mono relative group"
+                className="text-xs xl:text-sm text-muted-foreground hover:text-foreground transition-colors font-mono relative group px-2 py-1.5 rounded-md hover:bg-secondary/50"
               >
-                <span className="text-primary/40 text-xs">0{index + 1}.</span>{" "}
+                <span className="text-primary/40 text-[10px] xl:text-xs mr-0.5">0{index + 1}.</span>
                 {item.label}
                 <span
-                  className="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full"
+                  className="absolute -bottom-0.5 left-2 right-2 h-px transition-all duration-300 opacity-0 group-hover:opacity-100"
                   style={{ background: "var(--gradient-primary)" }}
                 />
               </a>
