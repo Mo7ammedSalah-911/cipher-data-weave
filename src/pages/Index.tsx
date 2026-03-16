@@ -39,8 +39,9 @@ const Index = () => {
           <Skills />
           <DataFlowDivider label="optimize" />
           <Services />
+          <DataFlowDivider label="certify" />
+          <Certifications />
           <DataFlowDivider label="deploy" />
-          <Contact />
           <Contact />
         </main>
         <Footer />
