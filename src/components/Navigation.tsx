@@ -78,10 +78,10 @@ const Navigation = () => {
         <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "var(--nav-glow)" }} />
       )}
 
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
         <motion.a
           href="#"
-          className="font-bold text-xl flex items-center gap-2"
+          className="font-bold text-xl flex items-center gap-2 shrink-0"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -94,7 +94,7 @@ const Navigation = () => {
           </span>
         </motion.a>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-1 xl:gap-3">
           {navItems.map((item, index) => (
             <motion.li
               key={item.label}
@@ -104,12 +104,12 @@ const Navigation = () => {
             >
               <a
                 href={item.href}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors font-mono relative group"
+                className="text-xs xl:text-sm text-muted-foreground hover:text-foreground transition-colors font-mono relative group px-2 py-1.5 rounded-md hover:bg-secondary/50"
               >
-                <span className="text-primary/40 text-xs">0{index + 1}.</span>{" "}
+                <span className="text-primary/40 text-[10px] xl:text-xs mr-0.5">0{index + 1}.</span>
                 {item.label}
                 <span
-                  className="absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full"
+                  className="absolute -bottom-0.5 left-2 right-2 h-px transition-all duration-300 opacity-0 group-hover:opacity-100"
                   style={{ background: "var(--gradient-primary)" }}
                 />
               </a>
@@ -117,7 +117,7 @@ const Navigation = () => {
           ))}
         </ul>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <ThemeToggle />
           <motion.a
             href="mailto:mohammedsalahemam01@gmail.com"
@@ -126,15 +126,15 @@ const Navigation = () => {
             transition={{ delay: 0.5 }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-mono rounded-lg transition-all duration-300 border border-primary/30 text-primary"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-lg transition-all duration-300 border border-primary/30 text-primary"
             style={{ background: "hsl(var(--cyan) / 0.05)" }}
           >
-            <Zap className="w-3.5 h-3.5" />
+            <Zap className="w-3 h-3" />
             Hire Me
           </motion.a>
         </div>
 
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <ThemeToggle />
           <motion.button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -154,7 +154,7 @@ const Navigation = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden border-b border-border/30 overflow-hidden"
+            className="lg:hidden border-b border-border/30 overflow-hidden"
             style={{ background: "var(--mobile-menu-bg)", backdropFilter: "blur(20px)" }}
           >
             <ul className="flex flex-col items-center gap-6 py-8">
