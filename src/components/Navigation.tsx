@@ -154,7 +154,7 @@ const Navigation = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden border-b border-border/30 overflow-hidden"
+            className="lg:hidden border-b border-border/30 overflow-hidden"
             style={{ background: "var(--mobile-menu-bg)", backdropFilter: "blur(20px)" }}
           >
             <ul className="flex flex-col items-center gap-6 py-8">
