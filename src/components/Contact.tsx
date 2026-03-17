@@ -9,7 +9,7 @@ const Contact = () => {
 
       <div className="relative max-w-3xl mx-auto text-center">
         <RevealOnScroll>
-          <span className="section-label">05. Contact</span>
+          <span className="section-label">07. Contact</span>
           <h2 className="text-3xl md:text-5xl font-bold mt-2 mb-2 tracking-tight">
             Establish <span className="text-gradient">Connection</span>
           </h2>
