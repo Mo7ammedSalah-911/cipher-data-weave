@@ -142,7 +142,7 @@ const Hero = () => {
               transition={{ delay: 0.5 }}
               className="text-sm text-muted-foreground/70 mb-6 font-mono"
             >
-              Architecting scalable pipelines &amp; real-time data systems
+              Building scalable data pipelines &amp; delivering data-driven insights
             </motion.p>
 
             <motion.div
