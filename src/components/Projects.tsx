@@ -14,8 +14,8 @@ const Projects = () => {
     },
     {
       title: "Hospital Healthcare Analytics Dashboard",
-      description: "Designed a professional Power BI dashboard to analyze hospital operations and financial performance. Developed KPIs for patient flow and departmental performance.",
-      tags: ["Power BI", "DAX", "Healthcare Analytics", "KPI Design"],
+      description: "Designed an interactive Power BI dashboard analyzing hospital operations and financials. Transformed raw healthcare data using Power Query, built DAX measures for KPIs, and delivered actionable insights on patient flow and departmental performance.",
+      tags: ["Power BI", "DAX", "Power Query", "KPI Design", "Data Modeling"],
       github: "https://github.com/MohammedAhmed-01/Hospital-Healthcare-Analytics-Dashboard",
       type: "BI Dashboard",
       accent: "purple",
