@@ -117,7 +117,7 @@ const Navigation = () => {
           ))}
         </ul>
 
-        <div className="hidden lg:flex items-center gap-2 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 shrink-0 ml-6">
           <ThemeToggle />
           <motion.a
             href="mailto:mohammedsalahemam01@gmail.com"
