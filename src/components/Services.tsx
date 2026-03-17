@@ -125,15 +125,7 @@ const services: Service[] = [
   icon: BrainCircuit,
   accent: "blue"
 },
-{
-  category: "Machine Learning",
-  title: "Data Visualization",
-  description:
-  "Present data clearly through charts, reports, and visual storytelling using BI tools and Python visualizations.",
-  tools: ["Power BI", "Tableau", "Matplotlib"],
-  icon: LineChart,
-  accent: "blue"
-}];
+];
 
 
 const easeOut: Easing = [0.0, 0.0, 0.2, 1];
