@@ -35,9 +35,9 @@ const About = () => {
                   <span className="text-xs font-mono text-muted-foreground ml-2">​</span>
                 </div>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-                  I'm a <span className="text-foreground font-medium">Data Engineer</span> with hands-on experience
-                  designing and implementing ETL/ELT pipelines, data models, and analytics workflows using
-                  <span className="text-primary"> Python</span> and <span className="text-primary">SQL</span>.
+                  I'm a <span className="text-foreground font-medium">Data Engineer & Data Analyst</span> specializing in
+                  designing end-to-end data solutions — from building scalable ETL/ELT pipelines and data models to
+                  delivering actionable analytics using <span className="text-primary">Python</span> and <span className="text-primary">SQL</span>.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mt-4">
                   Trained through the <span className="text-foreground">Digital Egypt Pioneers Initiative (DEPI)</span>,
@@ -45,8 +45,9 @@ const About = () => {
                   <span className="text-foreground"> IBM Data Engineering Professional Certificate</span>.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mt-4">
-                  I focus on building scalable data architectures, ensuring data quality, and
-                  delivering business-driven insights that make a real impact.
+                  My workflow follows the full data lifecycle: <span className="text-foreground">Collect → Clean → Transform → Analyze → Visualize</span>.
+                  I focus on building reliable data architectures, ensuring data quality, and turning complex datasets into
+                  business-driven insights that drive real impact.
                 </p>
               </div>
 

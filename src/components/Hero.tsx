@@ -131,7 +131,7 @@ const Hero = () => {
             >
               <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-mono">
                 <span className="text-primary">&lt;</span>
-                <TypeWriter text="Data Engineer" delay={0.8} />
+                <TypeWriter text="Data Engineer & Data Analyst" delay={0.8} />
                 <span className="text-primary"> /&gt;</span>
               </p>
             </motion.div>
@@ -142,7 +142,7 @@ const Hero = () => {
               transition={{ delay: 0.5 }}
               className="text-sm text-muted-foreground/70 mb-6 font-mono"
             >
-              Architecting scalable pipelines &amp; real-time data systems
+              Building scalable data pipelines &amp; delivering data-driven insights
             </motion.p>
 
             <motion.div
@@ -288,7 +288,7 @@ const Hero = () => {
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <span className="text-xs font-mono text-gradient">Data Engineer</span>
+                <span className="text-xs font-mono text-gradient">Data Engineer & Analyst</span>
               </motion.div>
 
               <motion.div

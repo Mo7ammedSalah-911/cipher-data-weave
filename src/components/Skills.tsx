@@ -4,13 +4,13 @@ import { RevealOnScroll } from "./ScrollEffects";
 
 const Skills = () => {
   const skillCategories = [
-    { title: "Programming", icon: Code2, skills: ["Python", "Pandas", "NumPy", "SQL", "DAX"], accent: "cyan" },
-    { title: "Data Engineering", icon: Database, skills: ["ETL/ELT Pipelines", "Data Cleaning", "Pipeline Orchestration", "Data Quality", "Data Modeling"], accent: "purple" },
-    { title: "Big Data", icon: Cpu, skills: ["Apache Spark", "Hadoop", "Kafka", "Airflow"], accent: "blue" },
-    { title: "Cloud Platforms", icon: Cloud, skills: ["AWS", "Azure", "GCP"], accent: "cyan" },
-    { title: "BI & Analytics", icon: BarChart3, skills: ["Power BI", "Tableau", "KPI Dashboards", "Data Visualization"], accent: "purple" },
-    { title: "Databases", icon: Database, skills: ["Relational Databases", "Schema Design", "Performance Optimization", "NoSQL"], accent: "blue" },
-    { title: "Tools & DevOps", icon: Container, skills: ["Git", "Docker", "Kubernetes", "Excel", "SSIS", "SSRS"], accent: "cyan" },
+    { title: "Programming", icon: Code2, skills: ["Python", "SQL", "DAX"], accent: "cyan" },
+    { title: "Data Engineering", icon: Database, skills: ["ETL/ELT Pipelines", "Data Modeling", "Pipeline Orchestration", "Data Quality", "Data Integration"], accent: "purple" },
+    { title: "Data Analysis", icon: BarChart3, skills: ["Pandas", "NumPy", "Exploratory Analysis", "Statistical Analysis", "Data Cleaning"], accent: "blue" },
+    { title: "Business Intelligence", icon: BarChart3, skills: ["Power BI", "Tableau", "Excel", "KPI Dashboards", "Data Visualization"], accent: "cyan" },
+    { title: "Databases", icon: Database, skills: ["Relational Databases", "Schema Design", "Performance Optimization", "NoSQL"], accent: "purple" },
+    { title: "Big Data & Cloud", icon: Cloud, skills: ["Apache Spark", "Hadoop", "Kafka", "Airflow", "AWS", "Azure", "GCP"], accent: "blue" },
+    { title: "Tools & DevOps", icon: Container, skills: ["Git", "Docker", "Kubernetes", "SSIS", "SSRS"], accent: "cyan" },
   ];
 
   const easeOut: Easing = [0.0, 0.0, 0.2, 1];
