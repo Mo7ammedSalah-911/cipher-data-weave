@@ -131,7 +131,7 @@ const Hero = () => {
             >
               <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-mono">
                 <span className="text-primary">&lt;</span>
-                <TypeWriter text="Data Engineer" delay={0.8} />
+                <TypeWriter text="Data Engineer & Data Analyst" delay={0.8} />
                 <span className="text-primary"> /&gt;</span>
               </p>
             </motion.div>
