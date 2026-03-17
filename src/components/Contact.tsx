@@ -15,8 +15,8 @@ const Contact = () => {
           </h2>
           <p className="text-muted-foreground text-sm font-mono mb-4">// network.connect()</p>
           <p className="text-muted-foreground max-w-xl mx-auto mb-10 text-sm sm:text-base">
-            I'm currently looking for new opportunities. Whether you have a question or just want to say hi,
-            my inbox is always open!
+            Looking for a Data Engineer or Data Analyst to build pipelines, design dashboards, or deliver insights?
+            Let's connect — I'm open to new opportunities and collaborations.
           </p>
         </RevealOnScroll>
 

@@ -22,8 +22,8 @@ const Projects = () => {
     },
     {
       title: "Used Car Price Prediction — ML Regression",
-      description: "Built a machine learning regression pipeline in Python to predict used car prices. Trained and evaluated Linear Regression and Decision Tree models.",
-      tags: ["Python", "Machine Learning", "Scikit-learn", "Regression"],
+      description: "Built a data pipeline for used car price prediction — cleaned and transformed raw listings data, engineered features from structured datasets, and trained regression models to deliver pricing insights.",
+      tags: ["Python", "Pandas", "Scikit-learn", "Data Cleaning", "SQL"],
       github: "https://github.com/MohammedAhmed-01/Used-Car-Price-Prediction-Machine-Learning-Regression-Project",
       type: "ML Pipeline",
       accent: "blue",

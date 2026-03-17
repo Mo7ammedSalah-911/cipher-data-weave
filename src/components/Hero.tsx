@@ -288,7 +288,7 @@ const Hero = () => {
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <span className="text-xs font-mono text-gradient">Data Engineer</span>
+                <span className="text-xs font-mono text-gradient">Data Engineer & Analyst</span>
               </motion.div>
 
               <motion.div
