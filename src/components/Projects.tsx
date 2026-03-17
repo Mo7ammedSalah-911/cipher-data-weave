@@ -6,8 +6,8 @@ const Projects = () => {
   const projects = [
     {
       title: "Customer Churn Analysis — Telecom Industry",
-      description: "Built an end-to-end customer churn analysis pipeline using Python. Performed data cleaning, exploratory data analysis, feature engineering, and statistical validation.",
-      tags: ["Python", "Pandas", "Statistical Analysis", "PCA", "EDA"],
+      description: "Built a complete data pipeline for telecom churn analysis — ingested raw customer data, cleaned and transformed it using Python & Pandas, engineered predictive features, and delivered statistical insights to identify key churn drivers.",
+      tags: ["Python", "Pandas", "ETL", "Statistical Analysis", "EDA"],
       github: "https://github.com/MohammedAhmed-01/Customer-Churn-Analysis-Telecom-Industry",
       type: "ETL Pipeline",
       accent: "cyan",
