@@ -222,92 +222,53 @@ const Services = () => {
 
 };
 
-const ServiceCard = ({ service }: {service: Service;}) => {
+const ServiceCard = ({ service }: { service: Service }) => {
   const Icon = service.icon;
 
-  return;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  const accentMap = {
+    cyan: "hsl(var(--primary))",
+    purple: "hsl(270 80% 65%)",
+    blue: "hsl(220 80% 60%)",
+  };
+  const accent = accentMap[service.accent];
+
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 24 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: easeOut } },
+      }}
+      className="group relative rounded-xl border border-border/50 bg-card/60 backdrop-blur-sm p-5 hover:border-primary/40 transition-colors duration-300"
+    >
+      <div className="flex items-start gap-4">
+        <div
+          className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg"
+          style={{ background: `${accent}15` }}
+        >
+          <Icon className="w-5 h-5" style={{ color: accent }} />
+        </div>
+        <div className="min-w-0">
+          <h3 className="text-sm font-semibold text-foreground mb-1 flex items-center gap-2">
+            {service.title}
+            <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+          </h3>
+          <p className="text-xs text-muted-foreground leading-relaxed mb-3">
+            {service.description}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {service.tools.map((tool) => (
+              <span
+                key={tool}
+                className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-secondary/60 text-muted-foreground"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
 };
 
 export default Services;
