@@ -126,13 +126,13 @@ const services: Service[] = [
     accent: "blue",
   },
   {
-    category: "Machine Learning",
+    category: "Dashboards & Business Intelligence",
     title: "Data Visualization",
     description:
       "Present data clearly through charts, reports, and visual storytelling using BI tools and Python visualizations.",
     tools: ["Power BI", "Tableau", "Matplotlib"],
     icon: LineChart,
-    accent: "blue",
+    accent: "purple",
   },
 ];
 
