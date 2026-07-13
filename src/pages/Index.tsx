@@ -13,6 +13,7 @@ import DataFlowDivider from "@/components/DataFlowDivider";
 import LiveMetrics from "@/components/LiveMetrics";
 
 const ParticleField = lazy(() => import("@/components/ParticleField"));
+const PremiumOverlay = lazy(() => import("@/components/PremiumOverlay"));
 
 const Index = () => {
   return (
