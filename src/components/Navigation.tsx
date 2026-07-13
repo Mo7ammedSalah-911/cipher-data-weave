@@ -49,7 +49,7 @@ const Navigation = () => {
           </a>
 
           {/* Desktop nav — cols 4–10 */}
-          <ul className="hidden lg:flex col-span-6 items-center justify-center gap-x-8 xl:gap-x-10">
+          <ul className="hidden lg:flex col-span-6 items-center justify-center gap-x-5 xl:gap-x-7">
             {navItems.map((item, index) => (
               <li key={item.label}>
                 <a
