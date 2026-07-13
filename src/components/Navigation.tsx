@@ -76,8 +76,9 @@ const Navigation = () => {
               className="group inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] uppercase text-foreground"
             >
               <span className="relative">
-                Available for work
+                Available
                 <span
+
                   aria-hidden
                   className="absolute left-0 right-0 -bottom-1 h-px origin-left scale-x-100 bg-foreground transition-transform duration-500"
                 />
