@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal, Zap, Atom, Orbit, Sun, Brain } from "lucide-react";
+import { Menu, X, Terminal, Zap, Atom, Orbit, Sun, Brain, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
@@ -7,7 +7,8 @@ const THEME_META: Record<string, { icon: typeof Atom; next: string }> = {
   reactor: { icon: Atom, next: "Space" },
   space: { icon: Orbit, next: "Aurora" },
   aurora: { icon: Sun, next: "Brain" },
-  brain: { icon: Brain, next: "Reactor" },
+  brain: { icon: Brain, next: "Premium" },
+  premium: { icon: Sparkles, next: "Reactor" },
 };
 
 const ThemeToggle = () => {
