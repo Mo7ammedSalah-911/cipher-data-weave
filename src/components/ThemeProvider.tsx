@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-type Theme = "reactor" | "space" | "aurora" | "brain";
+type Theme = "reactor" | "space" | "aurora" | "brain" | "premium";
 
 interface ThemeContextType {
   theme: Theme;
@@ -16,7 +16,7 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export const useTheme = () => useContext(ThemeContext);
 
-const THEMES: Theme[] = ["reactor", "space", "aurora", "brain"];
+const THEMES: Theme[] = ["reactor", "space", "aurora", "brain", "premium"];
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
