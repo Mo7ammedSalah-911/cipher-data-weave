@@ -23,6 +23,10 @@ const Index = () => {
         <ParticleField />
       </Suspense>
 
+      <Suspense fallback={null}>
+        <PremiumOverlay />
+      </Suspense>
+
       {/* Live metrics sidebar */}
       <LiveMetrics />
 
