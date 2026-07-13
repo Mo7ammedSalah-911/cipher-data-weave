@@ -13,6 +13,7 @@ import DataFlowDivider from "@/components/DataFlowDivider";
 import LiveMetrics from "@/components/LiveMetrics";
 
 const ParticleField = lazy(() => import("@/components/ParticleField"));
+const PremiumOverlay = lazy(() => import("@/components/PremiumOverlay"));
 
 const Index = () => {
   return (
@@ -20,6 +21,10 @@ const Index = () => {
       {/* 3D Particle background */}
       <Suspense fallback={null}>
         <ParticleField />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <PremiumOverlay />
       </Suspense>
 
       {/* Live metrics sidebar */}
