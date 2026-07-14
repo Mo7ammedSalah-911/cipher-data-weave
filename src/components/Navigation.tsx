@@ -75,16 +75,11 @@ const Navigation = () => {
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-4 flex items-center justify-between">
         <motion.a
           href="#"
-          className="font-display shrink-0 mr-6 leading-none"
+          className="font-display shrink-0 mr-8 leading-none"
           whileHover={{ opacity: 0.75 }}
           transition={{ duration: 0.2 }}
         >
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-extrabold tracking-tight">Mohammed<span className="text-primary">.</span>Salah</span>
-          </div>
-          <span className="hidden sm:block text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground mt-0.5">
-            Data Engineer — Analytics
-          </span>
+          <span className="text-xl font-extrabold tracking-tight">M<span className="text-primary">.</span>Salah</span>
         </motion.a>
 
         <ul className="hidden lg:flex items-center justify-center flex-1 gap-1 xl:gap-2 min-w-0">
