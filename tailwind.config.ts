@@ -14,8 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Space Grotesk', 'Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['var(--font-body)', 'Inter', 'sans-serif'],
+        display: ['var(--font-display)', 'Inter Tight', 'sans-serif'],
+        serif: ['Fraunces', 'serif'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
