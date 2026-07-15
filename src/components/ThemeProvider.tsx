@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Theme = "swiss" | "editorial" | "craft";
+export type Theme = "swiss" | "editorial" | "kinetic";
 
 interface ThemeContextType {
   theme: Theme;
@@ -9,20 +9,20 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "editorial",
+  theme: "kinetic",
   setTheme: () => {},
   cycleTheme: () => {},
 });
 
 export const useTheme = () => useContext(ThemeContext);
 
-const THEMES: Theme[] = ["editorial", "swiss", "craft"];
-const LEGACY = ["reactor", "space", "aurora", "brain", "premium"];
+const THEMES: Theme[] = ["kinetic", "swiss", "editorial"];
+const LEGACY = ["reactor", "space", "aurora", "brain", "premium", "craft"];
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     const saved = localStorage.getItem("portfolio-theme");
-    return THEMES.includes(saved as Theme) ? (saved as Theme) : "editorial";
+    return THEMES.includes(saved as Theme) ? (saved as Theme) : "kinetic";
   });
 
   useEffect(() => {
@@ -33,12 +33,8 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   }, [theme]);
 
   const setTheme = (t: Theme) => setThemeState(t);
-  const cycleTheme = () => {
-    setThemeState((prev) => {
-      const idx = THEMES.indexOf(prev);
-      return THEMES[(idx + 1) % THEMES.length];
-    });
-  };
+  const cycleTheme = () =>
+    setThemeState((prev) => THEMES[(THEMES.indexOf(prev) + 1) % THEMES.length]);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, cycleTheme }}>
