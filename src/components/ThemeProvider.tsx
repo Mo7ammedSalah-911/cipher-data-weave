@@ -1,11 +1,47 @@
-// Stub retained for backward compatibility with any lingering imports.
-// The Swiss/Editorial/Atelier system is single-theme; no runtime theming.
-import type { ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export const useTheme = () => ({
-  theme: "editorial" as const,
-  setTheme: (_: string) => {},
+type Theme = "reactor" | "space" | "aurora" | "brain" | "premium";
+
+interface ThemeContextType {
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+  cycleTheme: () => void;
+}
+
+const ThemeContext = createContext<ThemeContextType>({
+  theme: "reactor",
+  setTheme: () => {},
   cycleTheme: () => {},
 });
 
-export const ThemeProvider = ({ children }: { children: ReactNode }) => <>{children}</>;
+export const useTheme = () => useContext(ThemeContext);
+
+const THEMES: Theme[] = ["reactor", "space", "aurora", "brain", "premium"];
+
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [theme, setThemeState] = useState<Theme>(() => {
+    const saved = localStorage.getItem("portfolio-theme");
+    return THEMES.includes(saved as Theme) ? (saved as Theme) : "reactor";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove(...THEMES);
+    root.classList.add(theme);
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  const setTheme = (t: Theme) => setThemeState(t);
+  const cycleTheme = () => {
+    setThemeState((prev) => {
+      const idx = THEMES.indexOf(prev);
+      return THEMES[(idx + 1) % THEMES.length];
+    });
+  };
+
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme, cycleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
