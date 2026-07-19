@@ -9,13 +9,14 @@ const Contact = () => {
 
       <div className="relative max-w-3xl mx-auto text-center">
         <RevealOnScroll>
-          <span className="section-label">07 — Contact</span>
-          <h2 className="text-3xl md:text-5xl font-bold mt-2 mb-4 tracking-tight">
-            Let's build something <span className="text-gradient">measurable</span>.
+          <span className="section-label">07. Contact</span>
+          <h2 className="text-3xl md:text-5xl font-bold mt-2 mb-2 tracking-tight">
+            Establish <span className="text-gradient">Connection</span>
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto mb-10 text-sm sm:text-base leading-relaxed">
-            Open to data engineering and analytics work — pipelines, warehousing, BI, and reporting.
-            The fastest way to reach me is email; I usually respond within a day.
+          <p className="text-muted-foreground text-sm font-mono mb-4">// network.connect()</p>
+          <p className="text-muted-foreground max-w-xl mx-auto mb-10 text-sm sm:text-base">
+            Looking for a Data Engineer or Data Analyst to build pipelines, design dashboards, or deliver insights?
+            Let's connect — I'm open to new opportunities and collaborations.
           </p>
         </RevealOnScroll>
 

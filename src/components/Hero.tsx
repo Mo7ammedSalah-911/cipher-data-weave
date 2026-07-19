@@ -140,9 +140,9 @@ const Hero = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-sm text-muted-foreground/80 mb-6 max-w-md leading-relaxed"
+              className="text-sm text-muted-foreground/70 mb-6 font-mono"
             >
-              I design pipelines and analytics that turn raw, messy data into decisions companies can actually act on.
+              Building scalable data pipelines &amp; delivering data-driven insights
             </motion.p>
 
             <motion.div
