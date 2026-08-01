@@ -1,110 +1,113 @@
-import { Database, Workflow, BarChart3, Server } from "lucide-react";
 import { motion } from "framer-motion";
-import { RevealOnScroll } from "./ScrollEffects";
+import { Section, SectionHeading, Reveal } from "./Editorial";
+
+const capabilities = [
+  { num: "01", title: "Data Pipelines", description: "ETL/ELT design & implementation", tag: "Ingestion" },
+  { num: "02", title: "Orchestration", description: "Airflow, Spark & Kafka", tag: "Processing" },
+  { num: "03", title: "Analytics", description: "Power BI & Tableau dashboards", tag: "Visualization" },
+];
+
+const lifecycle = ["Collect", "Clean", "Transform", "Analyze", "Visualize"];
 
 const About = () => {
-  const highlights = [
-    { icon: Database, title: "Data Pipelines", description: "ETL/ELT design & implementation", tag: "ingestion", accent: "cyan" },
-    { icon: Workflow, title: "Orchestration", description: "Airflow, Spark & Kafka", tag: "processing", accent: "purple" },
-    { icon: BarChart3, title: "Analytics", description: "Power BI & Tableau dashboards", tag: "visualization", accent: "blue" },
-  ];
-
   return (
-    <section id="about" className="relative py-24 px-6 overflow-hidden">
-      <div className="absolute inset-0 circuit-pattern opacity-15" />
+    <Section id="about">
+      <SectionHeading
+        num="01"
+        label="About"
+        note="Profile"
+        title={
+          <>
+            System <span className="italic-accent">overview</span>
+          </>
+        }
+      />
 
-      <div className="relative max-w-5xl mx-auto">
-        <RevealOnScroll>
-          <div className="text-center mb-12">
-            <span className="section-label">01. About</span>
-            <h2 className="text-3xl md:text-5xl font-bold mt-2 tracking-tight">
-              System <span className="text-gradient">Overview</span>
-            </h2>
-            <p className="text-muted-foreground text-sm font-mono mt-3">// architect.profile.load()</p>
-          </div>
-        </RevealOnScroll>
+      <div className="grid lg:grid-cols-12 gap-y-12 lg:gap-x-12">
+        {/* Left: standfirst */}
+        <div className="lg:col-span-7">
+          <Reveal>
+            <p className="font-serif text-2xl sm:text-3xl leading-[1.25] text-pretty">
+              I'm a <span className="italic-accent">Data Engineer &amp; Data Analyst</span> specializing in
+              designing end-to-end data solutions — from scalable ETL/ELT pipelines and data models
+              to the analytics that make them useful.
+            </p>
+          </Reveal>
 
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
-          <RevealOnScroll direction="left">
-            <div className="space-y-4">
-              <div className="glass-card p-5 sm:p-6 relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "var(--gradient-primary)", opacity: 0.4 }} />
-                <div className="flex items-center gap-3 mb-4 pb-3 border-b border-border/30">
-                  <div className="terminal-dots" />
-                  <div className="w-2.5 h-2.5 rounded-full" style={{ background: "hsl(var(--green) / 0.6)" }} />
-                  <span className="text-xs font-mono text-muted-foreground ml-2">​</span>
-                </div>
-                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-                  I'm a <span className="text-foreground font-medium">Data Engineer & Data Analyst</span> specializing in
-                  designing end-to-end data solutions — from building scalable ETL/ELT pipelines and data models to
-                  delivering actionable analytics using <span className="text-primary">Python</span> and <span className="text-primary">SQL</span>.
-                </p>
-                <p className="text-muted-foreground leading-relaxed mt-4">
-                  Trained through the <span className="text-foreground">Digital Egypt Pioneers Initiative (DEPI)</span>,
-                  <span className="text-foreground"> Information Technology Institute (ITI)</span>, and the
-                  <span className="text-foreground"> IBM Data Engineering Professional Certificate</span>.
-                </p>
-                <p className="text-muted-foreground leading-relaxed mt-4">
-                  My workflow follows the full data lifecycle: <span className="text-foreground">Collect → Clean → Transform → Analyze → Visualize</span>.
-                  I focus on building reliable data architectures, ensuring data quality, and turning complex datasets into
-                  business-driven insights that drive real impact.
-                </p>
-              </div>
-
-              <motion.div
-                whileHover={{ boxShadow: "0 0 25px hsl(var(--purple) / 0.1)" }}
-                className="glass-card-hover p-4 flex items-start gap-3"
-              >
-                <div className="p-2 rounded-lg shrink-0" style={{ background: "hsl(var(--purple) / 0.1)" }}>
-                  <Server className="w-5 h-5 text-accent" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1 font-mono">Currently pursuing</p>
-                  <p className="font-semibold">B.Sc. in Data Science</p>
-                  <p className="text-sm text-muted-foreground">Helwan National University • Expected Jun 2027</p>
-                </div>
-              </motion.div>
+          <Reveal delay={0.08}>
+            <div className="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-6 text-[15px] leading-relaxed text-muted-foreground">
+              <p className="text-pretty">
+                Trained through the <span className="text-foreground">Digital Egypt Pioneers Initiative (DEPI)</span>, the{" "}
+                <span className="text-foreground">Information Technology Institute (ITI)</span>, and the{" "}
+                <span className="text-foreground">IBM Data Engineering Professional Certificate</span>.
+              </p>
+              <p className="text-pretty">
+                I focus on reliable data architectures, rigorous data quality, and turning complex
+                datasets into business-driven insights with measurable impact — built primarily in{" "}
+                <span className="text-foreground">Python</span> and <span className="text-foreground">SQL</span>.
+              </p>
             </div>
-          </RevealOnScroll>
+          </Reveal>
 
-          <div className="space-y-4">
-            {highlights.map((item, index) => (
-              <RevealOnScroll key={item.title} direction="right" delay={index * 0.1}>
-                <motion.div
-                  whileHover={{ x: 6, boxShadow: `0 0 30px hsl(var(--${item.accent}) / 0.1)` }}
-                  className="glass-card-hover p-5 group cursor-pointer relative overflow-hidden"
+          {/* lifecycle as a typographic run */}
+          <Reveal delay={0.14}>
+            <div className="mt-12 rule-t pt-5">
+              <div className="label mb-4">Workflow — full data lifecycle</div>
+              <ol className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+                {lifecycle.map((step, i) => (
+                  <li key={step} className="flex items-baseline gap-3">
+                    <span className="font-serif text-xl sm:text-2xl">{step}</span>
+                    {i < lifecycle.length - 1 && (
+                      <span className="text-muted-foreground/40 text-sm">/</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Right: capability register + education */}
+        <div className="lg:col-span-5">
+          <Reveal delay={0.1}>
+            <div className="label pb-3 rule-b">Core capabilities</div>
+            <ul>
+              {capabilities.map((c, i) => (
+                <motion.li
+                  key={c.title}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.08 }}
+                  className="group rule-b py-5 flex items-baseline gap-5 transition-colors hover:bg-surface/60"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(90deg, hsl(var(--${item.accent}) / 0.4), transparent)`, opacity: 0.6 }} />
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-xl pointer-events-none" style={{ background: `radial-gradient(circle at 0% 0%, hsl(var(--${item.accent}) / 0.05), transparent 60%)` }} />
-                  <div className="relative flex items-start gap-4">
-                    <motion.div
-                      className="p-2.5 rounded-xl shrink-0"
-                      style={{ background: `hsl(var(--${item.accent}) / 0.1)`, color: `hsl(var(--${item.accent}))` }}
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.6 }}
-                    >
-                      <item.icon className="w-5 h-5" />
-                    </motion.div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between mb-1 gap-2">
-                        <h3 className="font-semibold text-base sm:text-lg">{item.title}</h3>
-                        <span
-                          className="text-[10px] font-mono px-2 py-0.5 rounded-full border uppercase tracking-widest shrink-0"
-                          style={{ color: `hsl(var(--${item.accent}))`, borderColor: `hsl(var(--${item.accent}) / 0.2)`, background: `hsl(var(--${item.accent}) / 0.06)` }}
-                        >
-                          {item.tag}
-                        </span>
-                      </div>
-                      <p className="text-muted-foreground text-sm">{item.description}</p>
+                  <span className="index-num shrink-0">{c.num}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="font-serif text-2xl leading-none group-hover:text-primary transition-colors">
+                        {c.title}
+                      </h3>
+                      <span className="label shrink-0">{c.tag}</span>
                     </div>
+                    <p className="text-sm text-muted-foreground mt-2">{c.description}</p>
                   </div>
-                </motion.div>
-              </RevealOnScroll>
-            ))}
-          </div>
+                </motion.li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <div className="mt-8 panel p-6">
+              <div className="label mb-3">Currently pursuing</div>
+              <p className="font-serif text-2xl leading-tight">B.Sc. in Data Science</p>
+              <p className="text-sm text-muted-foreground mt-2">
+                Helwan National University · Expected Jun 2027
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
-    </section>
+    </Section>
   );
 };
 

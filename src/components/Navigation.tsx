@@ -1,151 +1,156 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Terminal, Zap, Atom, Orbit, Sun, Brain, Sparkles } from "lucide-react";
+import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
 
-const THEME_META: Record<string, { icon: typeof Atom; next: string }> = {
-  reactor: { icon: Atom, next: "Space" },
-  space: { icon: Orbit, next: "Aurora" },
-  aurora: { icon: Sun, next: "Brain" },
-  brain: { icon: Brain, next: "Premium" },
-  premium: { icon: Sparkles, next: "Reactor" },
-};
+const navItems = [
+  { label: "About", href: "#about", num: "01" },
+  { label: "Experience", href: "#experience", num: "02" },
+  { label: "Projects", href: "#projects", num: "03" },
+  { label: "Skills", href: "#skills", num: "04" },
+  { label: "Services", href: "#services", num: "05" },
+  { label: "Certifications", href: "#certifications", num: "06" },
+  { label: "Contact", href: "#contact", num: "07" },
+];
 
 const ThemeToggle = () => {
-  const { theme, cycleTheme } = useTheme();
-  const meta = THEME_META[theme];
-  const Icon = meta.icon;
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
-    <motion.button
-      onClick={cycleTheme}
-      className="relative p-2 rounded-lg font-mono text-xs flex items-center gap-2 overflow-hidden border border-border bg-secondary"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      aria-label={`Switch to ${meta.next} theme`}
+    <button
+      onClick={toggleTheme}
+      aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+      className="group flex items-center gap-2 h-8 px-2.5 border border-border hover:border-primary/60 transition-colors"
     >
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={theme}
-          initial={{ y: -16, opacity: 0, rotate: -90 }}
-          animate={{ y: 0, opacity: 1, rotate: 0 }}
-          exit={{ y: 16, opacity: 0, rotate: 90 }}
-          transition={{ duration: 0.25 }}
-          className="flex items-center gap-1.5"
-        >
-          <Icon className="w-3.5 h-3.5 text-primary" />
-          <span className="hidden sm:inline text-muted-foreground">{meta.next}</span>
-        </motion.div>
-      </AnimatePresence>
-    </motion.button>
+      <span className="relative w-3.5 h-3.5">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={theme}
+            initial={{ opacity: 0, rotate: -60 }}
+            animate={{ opacity: 1, rotate: 0 }}
+            exit={{ opacity: 0, rotate: 60 }}
+            transition={{ duration: 0.22 }}
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            {isDark ? <Moon className="w-3.5 h-3.5 text-primary" /> : <Sun className="w-3.5 h-3.5 text-primary" />}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <span className="label hidden xl:inline group-hover:text-foreground transition-colors">
+        {isDark ? "Dark" : "Light"}
+      </span>
+    </button>
   );
 };
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [active, setActive] = useState<string>("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = [
-    { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
-    { label: "Services", href: "#services" },
-    { label: "Certifications", href: "#certifications" },
-    { label: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    navItems.forEach((i) => {
+      const el = document.querySelector(i.href);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled ? "border-b border-border/30" : "bg-transparent"
-      }`}
-      style={
-        isScrolled
-          ? { background: "var(--nav-bg)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }
-          : {}
-      }
+    <motion.header
+      initial={{ y: -60, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed top-0 inset-x-0 z-50"
     >
-      {isScrolled && (
-        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "var(--nav-glow)" }} />
-      )}
+      <div
+        className="transition-all duration-500"
+        style={{
+          background: isScrolled ? "hsl(var(--background) / 0.86)" : "transparent",
+          backdropFilter: isScrolled ? "blur(14px) saturate(120%)" : "none",
+          WebkitBackdropFilter: isScrolled ? "blur(14px) saturate(120%)" : "none",
+          borderBottom: `1px solid ${isScrolled ? "var(--rule)" : "transparent"}`,
+        }}
+      >
+        <nav className="shell flex items-center justify-between h-16">
+          {/* Wordmark */}
+          <a href="#" className="flex items-baseline gap-2 shrink-0 group">
+            <span className="font-serif text-xl leading-none">Mohammed Salah</span>
+            <span className="label hidden sm:inline group-hover:text-primary transition-colors">— Data</span>
+          </a>
 
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12 py-3.5 flex items-center justify-between">
-        <motion.a
-          href="#"
-          className="font-bold text-xl flex items-center gap-2 shrink-0 mr-6"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <div className="p-1.5 rounded-lg" style={{ background: "hsl(var(--cyan) / 0.15)" }}>
-            <Terminal className="w-3.5 h-3.5 text-primary" />
-          </div>
-          <span className="font-mono text-sm">
-            <span className="text-gradient">MS</span>
-            <span className="text-muted-foreground">.dev</span>
-          </span>
-        </motion.a>
+          {/* Desktop nav */}
+          <ul className="hidden lg:flex items-center gap-7 xl:gap-9">
+            {navItems.map((item) => {
+              const isActive = active === item.href;
+              return (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="group relative flex items-baseline gap-1.5 py-1"
+                  >
+                    <span
+                      className="font-mono text-[9px] tracking-[0.18em] transition-colors"
+                      style={{ color: isActive ? "hsl(var(--primary))" : "hsl(var(--muted-foreground) / 0.55)" }}
+                    >
+                      {item.num}
+                    </span>
+                    <span
+                      className="text-[13px] tracking-wide transition-colors"
+                      style={{ color: isActive ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))" }}
+                    >
+                      {item.label}
+                    </span>
+                    <span
+                      className="absolute left-0 -bottom-0.5 h-px bg-primary transition-all duration-500 ease-out"
+                      style={{ width: isActive ? "100%" : "0%" }}
+                    />
+                    <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 bg-foreground/40 transition-transform duration-400 ease-out group-hover:scale-x-100" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
 
-        <ul className="hidden lg:flex items-center justify-center flex-1 gap-1 xl:gap-2 2xl:gap-4 min-w-0">
-          {navItems.map((item, index) => (
-            <motion.li
-              key={item.label}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.08 }}
+          {/* Right cluster */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <ThemeToggle />
+            <a
+              href="mailto:mohammedsalahemam01@gmail.com"
+              className="h-8 px-4 inline-flex items-center border border-foreground/80 hover:bg-foreground hover:text-background transition-colors label !text-foreground hover:!text-background"
             >
-              <a
-                href={item.href}
-                className="text-[11px] xl:text-xs 2xl:text-sm text-muted-foreground hover:text-foreground transition-colors font-mono relative group px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-md hover:bg-secondary/50 whitespace-nowrap"
-              >
-                <span className="text-primary/40 text-[9px] xl:text-[10px] 2xl:text-xs mr-0.5">0{index + 1}.</span>
-                {item.label}
-                <span
-                  className="absolute -bottom-0.5 left-2 right-2 h-px transition-all duration-300 opacity-0 group-hover:opacity-100"
-                  style={{ background: "var(--gradient-primary)" }}
-                />
-              </a>
-            </motion.li>
-          ))}
-        </ul>
+              Available
+            </a>
+          </div>
 
-        <div className="hidden lg:flex items-center gap-3 shrink-0 ml-6">
-          <ThemeToggle />
-          <motion.a
-            href="mailto:mohammedsalahemam01@gmail.com"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-lg transition-all duration-300 border border-primary/30 text-primary"
-            style={{ background: "hsl(var(--cyan) / 0.05)" }}
-          >
-            <Zap className="w-3 h-3" />
-            Hire Me
-          </motion.a>
-        </div>
-
-        <div className="flex lg:hidden items-center gap-2">
-          <ThemeToggle />
-          <motion.button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 text-foreground"
-            aria-label="Toggle menu"
-            whileTap={{ scale: 0.9 }}
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </motion.button>
-        </div>
+          {/* Mobile */}
+          <div className="flex lg:hidden items-center gap-2">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsMobileMenuOpen((v) => !v)}
+              aria-label="Toggle menu"
+              className="h-8 w-8 flex items-center justify-center border border-border"
+            >
+              {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </nav>
       </div>
 
       <AnimatePresence>
@@ -154,32 +159,39 @@ const Navigation = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="lg:hidden border-b border-border/30 overflow-hidden"
-            style={{ background: "var(--mobile-menu-bg)", backdropFilter: "blur(20px)" }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden overflow-hidden bg-background/97 backdrop-blur-xl border-b"
+            style={{ borderColor: "var(--rule)" }}
           >
-            <ul className="flex flex-col items-center gap-6 py-8">
-              {navItems.map((item, index) => (
+            <ul className="shell py-4">
+              {navItems.map((item, i) => (
                 <motion.li
                   key={item.label}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.08 }}
+                  transition={{ delay: 0.04 * i }}
+                  className="rule-b last:border-b-0"
                 >
                   <a
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-lg text-muted-foreground hover:text-foreground transition-colors font-mono"
+                    className="flex items-baseline gap-3 py-3.5"
                   >
-                    <span className="text-primary/40">0{index + 1}.</span> {item.label}
+                    <span className="index-num">{item.num}</span>
+                    <span className="font-serif text-2xl">{item.label}</span>
                   </a>
                 </motion.li>
               ))}
+              <li className="pt-4">
+                <a href="mailto:mohammedsalahemam01@gmail.com" className="btn-solid w-full justify-center">
+                  Available for work
+                </a>
+              </li>
             </ul>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </motion.header>
   );
 };
 
