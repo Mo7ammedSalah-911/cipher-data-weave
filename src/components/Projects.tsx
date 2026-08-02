@@ -16,33 +16,24 @@ type Project = {
 const projects: Project[] = [
   {
     num: "01",
-    title: "Customer Churn Analysis — Telecom Industry",
+    title: "DataDose — Clinical Decision Intelligence Platform",
     description:
-      "Built a complete data pipeline for telecom churn analysis — ingested raw customer data, cleaned and transformed it using Python & Pandas, engineered predictive features, and delivered statistical insights to identify key churn drivers.",
-    tags: ["Python", "Pandas", "ETL", "Statistical Analysis", "EDA"],
-    github: "https://github.com/MohammedAhmed-01/Customer-Churn-Analysis-Telecom-Industry",
-    type: "ETL Pipeline",
+      "Built a real-time prescription analytics pipeline with Kafka, PySpark on Databricks, and Snowflake. Designed a dimensional warehouse with SCD Type 2, patient tokenization, and Neo4j clinical knowledge integration, surfaced through Power BI dashboards tracking drug interactions, prescription trends, and operational KPIs.",
+    tags: ["Kafka", "PySpark", "Databricks", "Snowflake", "Neo4j", "Power BI", "SCD Type 2"],
+    github: "https://datadoseinfo.lovable.app/",
+    type: "Streaming Platform",
   },
   {
     num: "02",
-    title: "Hospital Healthcare Analytics Dashboard",
+    title: "Egypt Real Estate 2026 — End-to-End Analytics",
     description:
-      "Designed an interactive Power BI dashboard analyzing hospital operations and financials. Transformed raw healthcare data using Power Query, built DAX measures for KPIs, and delivered actionable insights on patient flow and departmental performance.",
-    tags: ["Power BI", "DAX", "Power Query", "KPI Design", "Data Modeling"],
-    github: "https://github.com/MohammedAhmed-01/Hospital-Healthcare-Analytics-Dashboard",
-    type: "BI Dashboard",
+      "Analyzed 39,713 property listings end to end — engineered price per sqm, amenity count, and furnishing indicators, trained Random Forest, XGBoost, and Logistic Regression pipelines, applied TF-IDF, LDA, and sentiment analysis to listing text, and modeled a star-schema Power BI dataset with DAX time intelligence plus Tableau geospatial and rental-yield views.",
+    tags: ["Python", "SQL", "Power BI", "Tableau", "XGBoost", "NLP", "Star Schema"],
+    github: "https://github.com/MohammedAhmed-01/Egypt_Real_Estate_Data_Analysis_2026/tree/main",
+    type: "Analytics + ML",
   },
   {
     num: "03",
-    title: "Used Car Price Prediction — ML Regression",
-    description:
-      "Built a data pipeline for used car price prediction — cleaned and transformed raw listings data, engineered features from structured datasets, and trained regression models to deliver pricing insights.",
-    tags: ["Python", "Pandas", "Scikit-learn", "Data Cleaning", "SQL"],
-    github: "https://github.com/MohammedAhmed-01/Used-Car-Price-Prediction-Machine-Learning-Regression-Project",
-    type: "ML Pipeline",
-  },
-  {
-    num: "04",
     title: "Global COVID-19 Pandemic Analysis — ViraLens",
     description:
       "Built an end-to-end COVID-19 analytics pipeline using real-world pandemic data from Our World in Data. Cleaned and transformed large-scale time-series datasets, handled complex missing values with context-aware strategies, engineered analytical features, and developed interactive Power BI & Streamlit dashboards for global trend analysis.",
@@ -51,7 +42,35 @@ const projects: Project[] = [
     type: "Data Analytics",
     hasDetails: true,
   },
+  {
+    num: "04",
+    title: "Customer Churn Analysis — Telecom Industry",
+    description:
+      "Built a complete data pipeline for telecom churn analysis — ingested raw customer data, cleaned and transformed it using Python & Pandas, engineered predictive features, and delivered statistical insights to identify key churn drivers.",
+    tags: ["Python", "Pandas", "Scikit-learn", "ETL", "EDA"],
+    github: "https://github.com/MohammedAhmed-01/Customer-Churn-Analysis-Telecom-Industry",
+    type: "ETL Pipeline",
+  },
+  {
+    num: "05",
+    title: "Hospital Healthcare Analytics Dashboard",
+    description:
+      "Designed an interactive Power BI dashboard analyzing hospital operations and financials. Transformed raw healthcare data using Power Query, built DAX measures for KPIs, and delivered actionable insights on patient flow and departmental performance.",
+    tags: ["Power BI", "DAX", "Power Query", "KPI Design", "Data Modeling"],
+    github: "https://github.com/MohammedAhmed-01/Hospital-Healthcare-Analytics-Dashboard",
+    type: "BI Dashboard",
+  },
+  {
+    num: "06",
+    title: "Used Car Price Prediction — ML Regression",
+    description:
+      "Built a data pipeline for used car price prediction — cleaned and transformed raw listings data, engineered features from structured datasets, and trained regression models to deliver pricing insights.",
+    tags: ["Python", "Pandas", "Scikit-learn", "Data Cleaning", "SQL"],
+    github: "https://github.com/MohammedAhmed-01/Used-Car-Price-Prediction-Machine-Learning-Regression-Project",
+    type: "ML Pipeline",
+  },
 ];
+
 
 const pipeline = [
   "Raw Data",
