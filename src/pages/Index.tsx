@@ -8,13 +8,16 @@ import Services from "@/components/Services";
 import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { ScrollProgress } from "@/components/Interactions";
 
 const Index = () => {
   return (
     <div className="relative min-h-screen bg-background overflow-x-hidden">
       <div className="grain" aria-hidden="true" />
+      <ScrollProgress />
 
       <Navigation />
+
 
       <main className="relative z-[2]">
         <Hero />
