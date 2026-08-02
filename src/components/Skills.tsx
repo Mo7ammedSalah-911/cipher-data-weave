@@ -2,14 +2,16 @@ import { motion } from "framer-motion";
 import { Section, SectionHeading } from "./Editorial";
 
 const skillCategories = [
-  { num: "01", title: "Programming", skills: ["Python", "SQL", "DAX"] },
-  { num: "02", title: "Data Engineering", skills: ["ETL/ELT Pipelines", "Data Modeling", "Pipeline Orchestration", "Data Quality", "Data Integration"] },
-  { num: "03", title: "Data Analysis", skills: ["Pandas", "NumPy", "Exploratory Analysis", "Statistical Analysis", "Data Cleaning"] },
-  { num: "04", title: "Business Intelligence", skills: ["Power BI", "Tableau", "Excel", "KPI Dashboards", "Data Visualization"] },
-  { num: "05", title: "Databases", skills: ["Relational Databases", "Schema Design", "Performance Optimization", "NoSQL"] },
-  { num: "06", title: "Big Data & Cloud", skills: ["Apache Spark", "Hadoop", "Kafka", "Airflow", "AWS", "Azure", "GCP"] },
-  { num: "07", title: "Tools & DevOps", skills: ["Git", "Docker", "Kubernetes", "SSIS", "SSRS"] },
+  { num: "01", title: "Programming", skills: ["Python", "SQL", "R", "DAX"] },
+  { num: "02", title: "Python Libraries", skills: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Scikit-learn", "XGBoost"] },
+  { num: "03", title: "Big Data & Engineering", skills: ["Hadoop", "Spark", "Flink", "Kafka", "Hive", "HBase", "Airflow", "Flume", "ZooKeeper", "Elasticsearch"] },
+  { num: "04", title: "Visualization & BI", skills: ["Power BI", "Tableau", "Streamlit", "Excel", "KPI Dashboards"] },
+  { num: "05", title: "ETL & Integration", skills: ["SSIS", "SSRS", "Power Query", "Snowflake", "Databricks", "Neo4j"] },
+  { num: "06", title: "Databases & Modeling", skills: ["Relational Databases", "NoSQL", "Schema Design", "Data Warehousing", "SCD Type 2"] },
+  { num: "07", title: "ML & Analytics", skills: ["Regression", "Classification", "Clustering", "NLP", "Time-Series Forecasting"] },
+  { num: "08", title: "Tools", skills: ["Git", "GitHub", "Jupyter Notebook", "VS Code", "Docker"] },
 ];
+
 
 const Skills = () => {
   return (
