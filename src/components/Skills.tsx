@@ -19,7 +19,7 @@ const Skills = () => {
       <SectionHeading
         num="04"
         label="Skills"
-        note="07 modules"
+        note="08 modules"
         title={
           <>
             System <span className="italic-accent">architecture</span>
