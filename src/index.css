@@ -11,51 +11,52 @@
      ═══════════════════════════════════════════════════════════ */
   :root,
   .dark {
-    --background: 240 4% 4%;          /* #0B0B0C */
-    --foreground: 36 25% 94%;         /* #F4F1EC */
+    --background: 220 12% 5%;         /* cool graphite ink */
+    --foreground: 36 22% 93%;
 
-    --surface: 240 4% 7%;             /* raised panel */
-    --surface-2: 240 4% 10%;          /* inset / hover */
+    --surface: 220 10% 8%;
+    --surface-2: 220 10% 11%;
 
-    --card: 240 4% 7%;
-    --card-foreground: 36 25% 94%;
+    --card: 220 10% 8%;
+    --card-foreground: 36 22% 93%;
 
-    --popover: 240 4% 6%;
-    --popover-foreground: 36 25% 94%;
+    --popover: 220 10% 7%;
+    --popover-foreground: 36 22% 93%;
 
-    --primary: 18 64% 52%;            /* signal orange #C4562A brightened */
-    --primary-foreground: 240 4% 4%;
+    --primary: 22 72% 55%;            /* refined amber-copper signal */
+    --primary-foreground: 220 12% 5%;
 
-    --secondary: 240 4% 10%;
-    --secondary-foreground: 36 20% 88%;
+    --secondary: 220 10% 11%;
+    --secondary-foreground: 36 18% 88%;
 
-    --muted: 240 4% 9%;
-    --muted-foreground: 40 6% 58%;
+    --muted: 220 10% 10%;
+    --muted-foreground: 30 5% 60%;
 
-    --accent: 18 64% 52%;
-    --accent-foreground: 240 4% 4%;
+    --accent: 22 72% 55%;
+    --accent-foreground: 220 12% 5%;
 
     --destructive: 4 62% 48%;
-    --destructive-foreground: 36 25% 94%;
+    --destructive-foreground: 36 22% 93%;
 
-    --border: 40 6% 16%;
-    --border-strong: 40 6% 24%;
-    --input: 40 6% 18%;
-    --ring: 18 64% 52%;
+    --border: 220 8% 17%;
+    --border-strong: 220 8% 26%;
+    --input: 220 8% 19%;
+    --ring: 22 72% 55%;
 
     --radius: 2px;
 
-    --rule: hsl(40 6% 100% / 0.07);
-    --rule-strong: hsl(40 6% 100% / 0.14);
-    --grain-opacity: 0.035;
+    --rule: hsl(220 10% 100% / 0.08);
+    --rule-strong: hsl(220 10% 100% / 0.16);
+    --grain-opacity: 0.03;
     --shadow-panel: 0 1px 0 hsl(0 0% 100% / 0.03) inset;
 
-    --scrollbar-track: hsl(240 4% 4%);
-    --scrollbar-thumb: hsl(240 4% 16%);
-    --scrollbar-hover: hsl(18 64% 52% / 0.6);
+    --scrollbar-track: hsl(220 12% 5%);
+    --scrollbar-thumb: hsl(220 10% 17%);
+    --scrollbar-hover: hsl(22 72% 55% / 0.6);
 
     color-scheme: dark;
   }
+
 
   /* ═══════════════════════════════════════════════════════════
      PREMIUM LIGHT — Paper & Signal
