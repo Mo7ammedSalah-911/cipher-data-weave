@@ -11,51 +11,57 @@
      ═══════════════════════════════════════════════════════════ */
   :root,
   .dark {
-    --background: 220 12% 5%;         /* cool graphite ink */
-    --foreground: 36 22% 93%;
+    --background: 222 26% 6%;         /* deep midnight ink */
+    --foreground: 38 30% 94%;
 
-    --surface: 220 10% 8%;
-    --surface-2: 220 10% 11%;
+    --surface: 222 22% 9%;
+    --surface-2: 222 20% 13%;
 
-    --card: 220 10% 8%;
-    --card-foreground: 36 22% 93%;
+    --card: 222 22% 9%;
+    --card-foreground: 38 30% 94%;
 
-    --popover: 220 10% 7%;
-    --popover-foreground: 36 22% 93%;
+    --popover: 222 24% 8%;
+    --popover-foreground: 38 30% 94%;
 
-    --primary: 22 72% 55%;            /* refined amber-copper signal */
-    --primary-foreground: 220 12% 5%;
+    --primary: 26 88% 58%;            /* rich copper-amber signal */
+    --primary-foreground: 222 26% 6%;
+    --primary-glow: 38 92% 66%;
 
-    --secondary: 220 10% 11%;
-    --secondary-foreground: 36 18% 88%;
+    --secondary: 222 20% 13%;
+    --secondary-foreground: 38 22% 90%;
 
-    --muted: 220 10% 10%;
-    --muted-foreground: 30 5% 60%;
+    --muted: 222 18% 12%;
+    --muted-foreground: 34 10% 64%;
 
-    --accent: 22 72% 55%;
-    --accent-foreground: 220 12% 5%;
+    --accent: 172 62% 46%;            /* refined teal counterpoint */
+    --accent-foreground: 222 26% 6%;
 
-    --destructive: 4 62% 48%;
-    --destructive-foreground: 36 22% 93%;
+    --destructive: 4 66% 50%;
+    --destructive-foreground: 38 30% 94%;
 
-    --border: 220 8% 17%;
-    --border-strong: 220 8% 26%;
-    --input: 220 8% 19%;
-    --ring: 22 72% 55%;
+    --border: 222 14% 18%;
+    --border-strong: 222 14% 28%;
+    --input: 222 14% 20%;
+    --ring: 26 88% 58%;
 
     --radius: 2px;
 
-    --rule: hsl(220 10% 100% / 0.08);
-    --rule-strong: hsl(220 10% 100% / 0.16);
-    --grain-opacity: 0.03;
-    --shadow-panel: 0 1px 0 hsl(0 0% 100% / 0.03) inset;
+    --rule: hsl(220 20% 100% / 0.09);
+    --rule-strong: hsl(220 20% 100% / 0.2);
+    --grain-opacity: 0.035;
+    --shadow-panel: 0 1px 0 hsl(0 0% 100% / 0.04) inset;
 
-    --scrollbar-track: hsl(220 12% 5%);
-    --scrollbar-thumb: hsl(220 10% 17%);
-    --scrollbar-hover: hsl(22 72% 55% / 0.6);
+    --gradient-signal: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--primary-glow)) 55%, hsl(var(--accent)));
+    --gradient-surface: linear-gradient(160deg, hsl(222 22% 11%), hsl(222 26% 7%));
+    --glow-signal: 0 0 0 1px hsl(var(--primary) / 0.28), 0 18px 50px -18px hsl(var(--primary) / 0.45);
+
+    --scrollbar-track: hsl(222 26% 6%);
+    --scrollbar-thumb: hsl(222 16% 18%);
+    --scrollbar-hover: hsl(26 88% 58% / 0.6);
 
     color-scheme: dark;
   }
+
 
 
   /* ═══════════════════════════════════════════════════════════
