@@ -369,7 +369,7 @@ const Projects = () => {
                     href="https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-solid"
+                    className="btn-solid sheen"
                   >
                     <Github className="w-3.5 h-3.5" /> View on GitHub
                   </a>

@@ -71,7 +71,7 @@ const Hero = () => {
                 Mohammed
               </motion.span>
               <motion.span {...rise(0.2)} className="block pl-[8%] lg:pl-[14%]">
-                <span className="italic-accent">Salah</span>
+                <span className="italic-accent text-signal">Salah</span>
               </motion.span>
             </h1>
 
@@ -89,7 +89,7 @@ const Hero = () => {
             </motion.div>
 
             <motion.div {...rise(0.42)} className="mt-10 flex flex-wrap items-center gap-3">
-              <a href="#about" className="btn-solid">
+              <a href="#about" className="btn-solid sheen">
                 Explore my work
                 <ArrowDownRight className="w-3.5 h-3.5" />
               </a>
