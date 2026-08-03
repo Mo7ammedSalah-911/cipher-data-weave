@@ -355,11 +355,83 @@
     left: 0;
     height: 2px;
     z-index: 60;
-    background: hsl(var(--primary));
+    background: var(--gradient-signal);
     transform-origin: 0 50%;
     pointer-events: none;
   }
+
+  /* ── Richer dynamic surfaces ─────────────────────────────── */
+
+  .panel-rich {
+    background: var(--gradient-surface);
+    border: 1px solid var(--rule);
+    transition: box-shadow 0.5s ease, border-color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .panel-rich:hover {
+    border-color: hsl(var(--primary) / 0.45);
+    box-shadow: var(--glow-signal);
+    transform: translateY(-4px);
+  }
+
+  /* animated gradient text for display accents */
+  .text-signal {
+    background: var(--gradient-signal);
+    background-size: 220% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: signal-shift 9s ease-in-out infinite;
+  }
+
+  /* thin gradient divider */
+  .rule-signal {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.7), hsl(var(--accent) / 0.5), transparent);
+    background-size: 200% 100%;
+    animation: signal-shift 7s linear infinite;
+  }
+
+  /* ambient aura blob behind hero-type content */
+  .aura {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.22;
+    background: var(--gradient-signal);
+    animation: aura-drift 16s ease-in-out infinite alternate;
+  }
+
+  .chip-live {
+    position: relative;
+    overflow: hidden;
+  }
+  .chip-live::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, hsl(var(--primary) / 0.18) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .chip-live:hover::after { transform: translateX(120%); }
 }
+
+@keyframes signal-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes aura-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(4%, -6%, 0) scale(1.15); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
 
 
 @layer utilities {
