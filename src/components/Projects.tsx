@@ -123,7 +123,7 @@ const Projects = () => {
             } hover:bg-surface/50`}
           >
             {/* index rail */}
-            <div className="lg:col-span-3 flex lg:flex-col lg:justify-between items-baseline lg:items-start gap-4">
+            <div className="lg:col-span-3 flex lg:flex-col items-baseline lg:items-start gap-4 lg:gap-5">
               <div className="flex items-baseline gap-3">
                 <span className="index-num">{project.num}</span>
                 <span className="label">{project.type}</span>
