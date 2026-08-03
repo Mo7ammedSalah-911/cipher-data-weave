@@ -108,80 +108,66 @@ const Projects = () => {
         }
       />
 
-      {/* Cinematic alternating rows */}
+      {/* Structured project index */}
       <div className="rule-t">
-        {projects.map((project, index) => {
-          const flip = index % 2 === 1;
-          return (
-            <motion.article
-              key={project.num}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-70px" }}
-              transition={{ duration: 0.8, delay: 0.05, ease: easeOut }}
-              onClick={project.hasDetails ? () => setOpenDetails(true) : undefined}
-              className={`group relative rule-b py-12 lg:py-16 grid lg:grid-cols-12 gap-y-6 lg:gap-x-12 transition-colors ${
-                project.hasDetails ? "cursor-pointer" : ""
-              } hover:bg-surface/50`}
-            >
-              {/* index rail */}
-              <div className={`lg:col-span-3 ${flip ? "lg:order-3 lg:text-right" : ""}`}>
-                <div className={`flex items-baseline gap-4 ${flip ? "lg:justify-end" : ""}`}>
-                  <span className="index-num">{project.num}</span>
-                  <span className="label">{project.type}</span>
-                </div>
-                <div className={`mt-6 hidden lg:flex ${flip ? "justify-end" : ""}`}>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="label link-underline inline-flex items-center gap-1.5 hover:text-primary transition-colors"
-                  >
-                    Repository <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                </div>
+        {projects.map((project, index) => (
+          <motion.article
+            key={project.num}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: Math.min(index, 3) * 0.04, ease: easeOut }}
+            onClick={project.hasDetails ? () => setOpenDetails(true) : undefined}
+            className={`group relative rule-b py-10 lg:py-12 grid lg:grid-cols-12 gap-y-6 lg:gap-x-10 transition-colors ${
+              project.hasDetails ? "cursor-pointer" : ""
+            } hover:bg-surface/50`}
+          >
+            {/* index rail */}
+            <div className="lg:col-span-3 flex lg:flex-col lg:justify-between items-baseline lg:items-start gap-4">
+              <div className="flex items-baseline gap-3">
+                <span className="index-num">{project.num}</span>
+                <span className="label">{project.type}</span>
               </div>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="label link-underline inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+              >
+                Repository <ArrowUpRight className="w-3 h-3" />
+              </a>
+            </div>
 
-              {/* title + copy */}
-              <div className={`lg:col-span-9 ${flip ? "lg:order-1" : ""}`}>
-                <h3 className="font-serif text-[clamp(1.75rem,4.2vw,3.25rem)] leading-[1.02] max-w-[20ch] transition-colors group-hover:text-primary">
-                  {project.title}
-                </h3>
+            {/* title + copy */}
+            <div className="lg:col-span-9">
+              <h3 className="font-serif text-[clamp(1.6rem,2.6vw,2.5rem)] leading-[1.08] max-w-[24ch] transition-colors group-hover:text-primary">
+                {project.title}
+              </h3>
 
-                <div className="mt-6 grid sm:grid-cols-12 gap-x-10 gap-y-5">
-                  <p className="sm:col-span-7 text-[14.5px] leading-relaxed text-muted-foreground text-pretty">
-                    {project.description}
-                  </p>
-                  <div className="sm:col-span-5">
-                    <div className="label mb-3">Stack</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tags.map((tag) => (
-                        <span key={tag} className="chip">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {project.hasDetails && (
-                      <div className="label label-accent mt-5 inline-flex items-center gap-2">
-                        Read case study <ArrowUpRight className="w-3 h-3" />
-                      </div>
-                    )}
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="label link-underline mt-5 lg:hidden inline-flex items-center gap-1.5"
-                    >
-                      Repository <ArrowUpRight className="w-3 h-3" />
-                    </a>
+              <div className="mt-5 grid sm:grid-cols-12 gap-x-10 gap-y-5">
+                <p className="sm:col-span-7 text-[14.5px] leading-relaxed text-muted-foreground text-pretty">
+                  {project.description}
+                </p>
+                <div className="sm:col-span-5">
+                  <div className="label mb-3">Stack</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="chip">
+                        {tag}
+                      </span>
+                    ))}
                   </div>
+                  {project.hasDetails && (
+                    <div className="label label-accent mt-5 inline-flex items-center gap-2">
+                      Read case study <ArrowUpRight className="w-3 h-3" />
+                    </div>
+                  )}
                 </div>
               </div>
-            </motion.article>
-          );
-        })}
+            </div>
+          </motion.article>
+        ))}
       </div>
 
       <Reveal delay={0.1}>
