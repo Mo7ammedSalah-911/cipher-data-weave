@@ -26,7 +26,15 @@ const socials = [
 
 const Hero = () => {
   return (
-    <section className="relative pt-28 pb-0 lg:pt-36">
+    <section className="relative pt-28 pb-0 lg:pt-36 overflow-hidden">
+      {/* ambient signal auras */}
+      <div className="aura w-[38rem] h-[38rem] -top-40 -left-32" aria-hidden="true" />
+      <div
+        className="aura w-[28rem] h-[28rem] top-40 -right-24"
+        style={{ animationDelay: "-6s" }}
+        aria-hidden="true"
+      />
+
       {/* faint column rules — information architecture texture */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
         <div className="shell h-full">
@@ -42,10 +50,14 @@ const Hero = () => {
         >
           <span className="label">Portfolio — 2026 / Giza, Egypt</span>
           <span className="label flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-primary" />
+            <span className="relative flex w-1.5 h-1.5">
+              <span className="absolute inset-0 bg-primary animate-pulse-ring" />
+              <span className="relative w-1.5 h-1.5 bg-primary" />
+            </span>
             Open to opportunities
           </span>
         </motion.div>
+
 
         {/* headline block — asymmetric 8/4 */}
         <div className="grid lg:grid-cols-12 gap-y-10 lg:gap-x-10 pt-10 lg:pt-16">
