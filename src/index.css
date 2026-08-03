@@ -81,8 +81,9 @@
     --popover: 40 33% 99%;
     --popover-foreground: 220 14% 10%;
 
-    --primary: 20 72% 41%;            /* deep copper for contrast */
+    --primary: 20 82% 42%;            /* deep copper for contrast */
     --primary-foreground: 40 33% 99%;
+    --primary-glow: 32 88% 52%;
 
     --secondary: 40 18% 92%;
     --secondary-foreground: 220 14% 15%;
@@ -90,7 +91,7 @@
     --muted: 40 15% 91%;
     --muted-foreground: 30 6% 38%;
 
-    --accent: 20 72% 41%;
+    --accent: 176 58% 30%;
     --accent-foreground: 40 33% 99%;
 
     --destructive: 4 62% 44%;
@@ -99,7 +100,7 @@
     --border: 36 12% 85%;
     --border-strong: 36 10% 74%;
     --input: 36 12% 83%;
-    --ring: 20 72% 41%;
+    --ring: 20 82% 42%;
 
 
     --radius: 2px;
@@ -109,9 +110,13 @@
     --grain-opacity: 0.022;
     --shadow-panel: none;
 
+    --gradient-signal: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--primary-glow)) 55%, hsl(var(--accent)));
+    --gradient-surface: linear-gradient(160deg, hsl(40 33% 99%), hsl(40 18% 94%));
+    --glow-signal: 0 0 0 1px hsl(var(--primary) / 0.18), 0 18px 46px -20px hsl(var(--primary) / 0.35);
+
     --scrollbar-track: hsl(40 22% 96%);
     --scrollbar-thumb: hsl(36 12% 81%);
-    --scrollbar-hover: hsl(20 72% 41% / 0.6);
+    --scrollbar-hover: hsl(20 82% 42% / 0.6);
 
 
     color-scheme: light;
