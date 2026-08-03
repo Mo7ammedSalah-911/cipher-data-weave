@@ -46,7 +46,7 @@ const Skills = () => {
             </div>
             <div className="lg:col-span-8 flex flex-wrap items-start gap-1.5">
               {category.skills.map((skill) => (
-                <span key={skill} className="chip">
+                <span key={skill} className="chip chip-live">
                   {skill}
                 </span>
               ))}
