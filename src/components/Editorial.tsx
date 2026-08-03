@@ -48,7 +48,7 @@ export const SectionHeading = ({ num, label, title, note }: SectionHeadingProps)
       </div>
     </Reveal>
     <Reveal delay={0.08}>
-      <h2 className="display-xl mt-6 text-[clamp(2.25rem,6vw,4.75rem)] max-w-[16ch]">{title}</h2>
+      <><h2 className="display-xl mt-6 text-[clamp(2.25rem,6vw,4.75rem)] max-w-[16ch]">{title}</h2><div className="rule-signal mt-6 max-w-[10rem]" /></>
     </Reveal>
   </div>
 );

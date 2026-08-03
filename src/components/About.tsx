@@ -97,7 +97,7 @@ const About = () => {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <div className="mt-8 panel p-6">
+            <div className="mt-8 panel-rich p-6">
               <div className="label mb-3">Currently pursuing</div>
               <p className="font-serif text-2xl leading-tight">B.Sc. in Data Science</p>
               <p className="text-sm text-muted-foreground mt-2">
