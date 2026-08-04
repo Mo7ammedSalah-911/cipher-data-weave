@@ -79,11 +79,11 @@ const Contact = () => {
                 <span className="index-num">{c.num}</span>
                 <span className="label">{c.label}</span>
               </div>
-              <div className="mt-8 flex items-end justify-between gap-4">
-                <span className="font-serif text-xl sm:text-2xl leading-tight break-words transition-colors group-hover:text-primary">
+              <div className="mt-8 flex items-end justify-between gap-3 min-w-0">
+                <span className="min-w-0 flex-1 font-serif text-lg sm:text-xl leading-snug break-all [overflow-wrap:anywhere] transition-colors group-hover:text-primary">
                   {c.value}
                 </span>
-                <c.icon className="w-4 h-4 shrink-0 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:-translate-y-0.5" />
+                <c.icon className="w-4 h-4 shrink-0 mb-1 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:-translate-y-0.5" />
               </div>
               <span className="rule-draw mt-4 block" />
             </>
