@@ -92,7 +92,7 @@ const Navigation = () => {
           {/* Wordmark */}
           <a href="#" className="flex items-center gap-3 shrink-0 group">
             <img
-              src={msLogo.url}
+              src="/ms-logo.png"
               alt="MS monogram"
               className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
