@@ -82,7 +82,7 @@ const Contact = () => {
         </p>
       </Reveal>
 
-      <div className="matrix grid sm:grid-cols-2 lg:grid-cols-3">
+      <div className="matrix grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {channels.map((c, i) => {
           const Inner = (
             <>
