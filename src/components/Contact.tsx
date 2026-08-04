@@ -127,19 +127,23 @@ const Contact = () => {
 
       <Reveal delay={0.1}>
         <div className="mt-12 flex flex-wrap gap-3">
-          <a href="mailto:mohammedsalahemam01@gmail.com" className="btn-solid sheen">
-            Start a conversation
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="https://wa.me/qr/U7XBOR7HZDBCO1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost"
-          >
-            WhatsApp
-            <MessageCircle className="w-3.5 h-3.5" />
-          </a>
+          <Magnetic strength={0.15}>
+            <a href="mailto:mohammedsalahemam01@gmail.com" className="btn-solid sheen">
+              Start a conversation
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.15}>
+            <a
+              href="https://wa.me/qr/U7XBOR7HZDBCO1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
+              WhatsApp
+              <MessageCircle className="w-3.5 h-3.5" />
+            </a>
+          </Magnetic>
         </div>
       </Reveal>
     </Section>
