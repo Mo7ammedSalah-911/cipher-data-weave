@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
+import msLogo from "@/assets/ms-logo.png.asset.json";
 
 const navItems = [
   { label: "About", href: "#about", num: "01" },
