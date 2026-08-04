@@ -90,19 +90,23 @@ const Hero = () => {
             </motion.div>
 
             <motion.div {...rise(0.42)} className="mt-10 flex flex-wrap items-center gap-3">
-              <a href="#about" className="btn-solid sheen">
-                Explore my work
-                <ArrowDownRight className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href="/Mohammed_Salah_Data_Engineer.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost"
-              >
-                Download CV
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              <Magnetic strength={0.15}>
+                <a href="#about" className="btn-solid sheen">
+                  Explore my work
+                  <ArrowDownRight className="w-3.5 h-3.5" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.15}>
+                <a
+                  href="/Mohammed_Salah_Data_Engineer.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost"
+                >
+                  Download CV
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </Magnetic>
             </motion.div>
 
             <motion.ul {...rise(0.5)} className="mt-8 flex items-center gap-6">
