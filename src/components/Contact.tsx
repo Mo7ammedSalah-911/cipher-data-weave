@@ -1,6 +1,8 @@
-import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "./Editorial";
+
+const CV_PATH = "/Mohammed_Salah_Data_Engineer.pdf";
 
 const channels = [
   {
@@ -47,6 +49,14 @@ const channels = [
     value: "Giza, Egypt",
     href: undefined,
     icon: MapPin,
+  },
+  {
+    num: "07",
+    label: "Resume",
+    value: "Download CV",
+    href: CV_PATH,
+    icon: Download,
+    external: true,
   },
 ];
 
