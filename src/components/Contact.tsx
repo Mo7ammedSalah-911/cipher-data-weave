@@ -1,6 +1,7 @@
 import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "./Editorial";
+import { Magnetic } from "./Interactions";
 
 const CV_PATH = "/Mohammed_Salah_Data_Engineer.pdf";
 
