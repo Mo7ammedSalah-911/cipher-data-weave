@@ -1,11 +1,14 @@
 import { motion } from "framer-motion";
-import { MessageCircle, Linkedin, Github, Mail } from "lucide-react";
+import { MessageCircle, Linkedin, Github, Mail, Download } from "lucide-react";
+
+const CV_PATH = "/Mohammed_Salah_Data_Engineer.pdf";
 
 const links = [
   { label: "WhatsApp", href: "https://wa.me/qr/U7XBOR7HZDBCO1", icon: MessageCircle },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/mohammed-01-salah", icon: Linkedin },
   { label: "GitHub", href: "https://github.com/MohammedAhmed-01", icon: Github },
   { label: "Email", href: "mailto:mohammedsalahemam01@gmail.com", icon: Mail },
+  { label: "Download CV", href: CV_PATH, icon: Download, download: true },
 ];
 
 const Footer = () => {
