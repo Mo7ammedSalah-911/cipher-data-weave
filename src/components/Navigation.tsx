@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { Menu, X, Moon, Sun, Download } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
+
+const CV_PATH = "/Mohammed_Salah_Data_Engineer.pdf";
 
 const navItems = [
   { label: "About", href: "#about", num: "01" },
@@ -137,6 +139,15 @@ const Navigation = () => {
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <ThemeToggle />
             <a
+              href={CV_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download CV"
+              className="group h-8 w-8 flex items-center justify-center border border-border hover:border-primary/60 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+            </a>
+            <a
               href="mailto:mohammedsalahemam01@gmail.com"
               className="h-8 px-4 inline-flex items-center border border-foreground/80 hover:bg-foreground hover:text-background transition-colors label !text-foreground hover:!text-background"
             >
@@ -147,6 +158,15 @@ const Navigation = () => {
           {/* Mobile */}
           <div className="flex lg:hidden items-center gap-2">
             <ThemeToggle />
+            <a
+              href={CV_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download CV"
+              className="group h-8 w-8 flex items-center justify-center border border-border hover:border-primary/60 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+            </a>
             <button
               onClick={() => setIsMobileMenuOpen((v) => !v)}
               aria-label="Toggle menu"

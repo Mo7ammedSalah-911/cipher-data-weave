@@ -1,6 +1,9 @@
-import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "./Editorial";
+import { Magnetic } from "./Interactions";
+
+const CV_PATH = "/Mohammed_Salah_Data_Engineer.pdf";
 
 const channels = [
   {
@@ -48,6 +51,14 @@ const channels = [
     href: undefined,
     icon: MapPin,
   },
+  {
+    num: "07",
+    label: "Resume",
+    value: "Download CV",
+    href: CV_PATH,
+    icon: Download,
+    external: true,
+  },
 ];
 
 const Contact = () => {
@@ -71,7 +82,7 @@ const Contact = () => {
         </p>
       </Reveal>
 
-      <div className="matrix grid sm:grid-cols-2 lg:grid-cols-3">
+      <div className="matrix grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {channels.map((c, i) => {
           const Inner = (
             <>
@@ -102,12 +113,12 @@ const Contact = () => {
                   href={c.href}
                   target={c.external ? "_blank" : undefined}
                   rel={c.external ? "noopener noreferrer" : undefined}
-                  className="group block p-6 lg:p-8 h-full transition-colors hover:bg-surface"
+                  className="group block p-6 lg:p-8 h-full transition-colors hover:bg-surface lift"
                 >
                   {Inner}
                 </a>
               ) : (
-                <div className="group block p-6 lg:p-8 h-full">{Inner}</div>
+                <div className="group block p-6 lg:p-8 h-full lift">{Inner}</div>
               )}
             </motion.div>
           );
@@ -116,19 +127,23 @@ const Contact = () => {
 
       <Reveal delay={0.1}>
         <div className="mt-12 flex flex-wrap gap-3">
-          <a href="mailto:mohammedsalahemam01@gmail.com" className="btn-solid sheen">
-            Start a conversation
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="https://wa.me/qr/U7XBOR7HZDBCO1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost"
-          >
-            WhatsApp
-            <MessageCircle className="w-3.5 h-3.5" />
-          </a>
+          <Magnetic strength={0.15}>
+            <a href="mailto:mohammedsalahemam01@gmail.com" className="btn-solid sheen">
+              Start a conversation
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.15}>
+            <a
+              href="https://wa.me/qr/U7XBOR7HZDBCO1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
+              WhatsApp
+              <MessageCircle className="w-3.5 h-3.5" />
+            </a>
+          </Magnetic>
         </div>
       </Reveal>
     </Section>
