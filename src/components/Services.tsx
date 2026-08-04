@@ -128,7 +128,7 @@ const Services = () => (
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.55, delay: gi * 0.03 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group p-6 transition-colors hover:bg-surface"
+                className="group p-6 transition-colors hover:bg-surface lift"
               >
                 <h4 className="font-serif text-xl leading-tight transition-colors group-hover:text-primary">
                   {item.title}
