@@ -1,6 +1,7 @@
 import { Github, Linkedin, Mail, Phone, ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import mohammedPhoto from "@/assets/mohammed-photo.jpeg";
+import { Magnetic } from "./Interactions";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
