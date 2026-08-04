@@ -113,12 +113,12 @@ const Contact = () => {
                   href={c.href}
                   target={c.external ? "_blank" : undefined}
                   rel={c.external ? "noopener noreferrer" : undefined}
-                  className="group block p-6 lg:p-8 h-full transition-colors hover:bg-surface"
+                  className="group block p-6 lg:p-8 h-full transition-colors hover:bg-surface lift"
                 >
                   {Inner}
                 </a>
               ) : (
-                <div className="group block p-6 lg:p-8 h-full">{Inner}</div>
+                <div className="group block p-6 lg:p-8 h-full lift">{Inner}</div>
               )}
             </motion.div>
           );
