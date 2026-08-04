@@ -25,8 +25,8 @@ const Footer = () => {
             <a
               key={l.label}
               href={l.href}
-              target={l.href.startsWith("http") ? "_blank" : undefined}
-              rel="noopener noreferrer"
+              target={l.href.startsWith("http") || l.download ? "_blank" : undefined}
+              rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className="label link-underline inline-flex items-center gap-2 hover:text-primary transition-colors"
             >
               <l.icon className="w-3.5 h-3.5" />
