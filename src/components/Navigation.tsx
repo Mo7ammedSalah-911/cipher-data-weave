@@ -90,7 +90,12 @@ const Navigation = () => {
       >
         <nav className="shell flex items-center justify-between h-16">
           {/* Wordmark */}
-          <a href="#" className="flex items-baseline gap-2 shrink-0 group">
+          <a href="#" className="flex items-center gap-3 shrink-0 group">
+            <img
+              src="/ms-logo.png"
+              alt="MS monogram"
+              className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            />
             <span className="font-serif text-xl leading-none">Mohammed Salah</span>
             <span className="label hidden sm:inline group-hover:text-primary transition-colors">— Data</span>
           </a>
