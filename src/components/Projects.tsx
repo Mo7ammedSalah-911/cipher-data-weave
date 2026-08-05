@@ -22,6 +22,7 @@ const projects: Project[] = [
     tags: ["Kafka", "PySpark", "Databricks", "Snowflake", "Neo4j", "Power BI", "SCD Type 2"],
     github: "https://datadoseinfo.lovable.app/",
     type: "Streaming Platform",
+    hasDetails: true,
   },
   {
     num: "02",
@@ -71,8 +72,7 @@ const projects: Project[] = [
   },
 ];
 
-
-const pipeline = [
+const viralensPipeline = [
   "Raw Data",
   "Data Cleaning",
   "Missing Value Handling",
@@ -83,17 +83,89 @@ const pipeline = [
   "Insight Generation",
 ];
 
-const insights = [
+const viralensInsights = [
   "High testing increases reported cases",
   "Raw numbers are misleading without normalization",
   "Vaccination reduced severity more than spread",
   "Data inconsistency affects cross-country comparisons",
 ];
 
+const datadosePipeline = [
+  "Raw CSV Ingestion",
+  "Pandas Cleaning (5 notebooks)",
+  "Kafka Event Streaming",
+  "Databricks PySpark Enrichment",
+  "Snowflake Star Schema",
+];
+
+const datadoseCapabilities = [
+  {
+    title: "Real-Time DDI Scanning",
+    description:
+      "N-degree polypharmacy scanner checking all pairwise INTERACTS_WITH relationships among a patient's drug list, sorted by severity in milliseconds via Neo4j Cypher traversal.",
+  },
+  {
+    title: "GraphRAG Intelligence",
+    description:
+      "Hybrid chatbot routing clinician queries through Neo4j first for deterministic graph retrieval, then falling back to LLaMA-3 synthesis grounded in verified pharmaceutical knowledge.",
+  },
+  {
+    title: "Smart Safe Alternatives",
+    description:
+      "Cypher-powered alternative drug finder traversing the graph to surface safe substitutes given a drug to replace, disease to treat, and symptoms to avoid.",
+  },
+  {
+    title: "Prescription OCR",
+    description:
+      "Vision LLM (LLaMA 3.2 11B) extracts drug names from uploaded prescription images, bridging handwritten or printed prescriptions into the digital safety pipeline.",
+  },
+  {
+    title: "Reverse Symptom Tracer",
+    description:
+      "Multilingual symptom-to-drug tracer with English + Arabic synonym expansion, tracing a reported adverse symptom back to the most likely suspect medication.",
+  },
+  {
+    title: "Visual Prescription Map",
+    description:
+      "React Flow canvas rendering a patient's drug list as an interactive knowledge graph — visualizing DDI edges, treated diseases, and caused symptoms.",
+  },
+];
+
+const datadoseStack = [
+  "Next.js 15",
+  "FastAPI",
+  "Neo4j AuraDB",
+  "Apache Kafka",
+  "Databricks",
+  "PySpark",
+  "Snowflake",
+  "Power BI",
+  "Docker",
+  "Apache Airflow",
+  "Groq",
+  "LLaMA 3",
+];
+
+const datadoseGraph = [
+  { node: "Drug", props: "name, activeIngredient, tradeNames", count: "Hundreds" },
+  { node: "Disease / Condition", props: "name, icdCode", count: "Hundreds" },
+  { node: "Symptom", props: "name, arabicName (synonyms)", count: "Hundreds" },
+  { node: "Total Nodes", props: "All nodes combined", count: "3,656+" },
+];
+
+const datadoseAnalytics = [
+  { name: "Home", items: ["Executive cover", "Project identity", "Navigation hub"] },
+  { name: "Overview", items: ["Population-level prescription summary", "Prescription volume trends", "Facility breakdown"] },
+  { name: "Clinical Insights", items: ["Drug interaction patterns", "Severity distribution", "Temporal trend analysis"] },
+  { name: "Risk Analysis", items: ["Risk scoring distribution", "High-risk alerts", "Safety burden metrics"] },
+];
+
 const easeOut: Easing = [0.16, 1, 0.3, 1];
 
 const Projects = () => {
-  const [openDetails, setOpenDetails] = useState(false);
+  const [activeProject, setActiveProject] = useState<string | null>(null);
+
+  const activeData = projects.find((p) => p.num === activeProject && p.hasDetails);
 
   return (
     <Section id="projects">
@@ -117,7 +189,7 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, delay: Math.min(index, 3) * 0.04, ease: easeOut }}
-            onClick={project.hasDetails ? () => setOpenDetails(true) : undefined}
+            onClick={project.hasDetails ? () => setActiveProject(project.num) : undefined}
             className={`group relative rule-b py-10 lg:py-12 grid lg:grid-cols-12 gap-y-6 lg:gap-x-10 transition-colors ${
               project.hasDetails ? "cursor-pointer" : ""
             } hover:bg-surface/50`}
@@ -183,15 +255,15 @@ const Projects = () => {
         </div>
       </Reveal>
 
-      {/* ViraLens case study */}
+      {/* Case study modal */}
       <AnimatePresence>
-        {openDetails && (
+        {activeData && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-start justify-center p-0 sm:p-6 bg-background/85 backdrop-blur-md overflow-y-auto"
-            onClick={() => setOpenDetails(false)}
+            onClick={() => setActiveProject(null)}
           >
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -203,167 +275,303 @@ const Projects = () => {
               style={{ borderColor: "var(--rule-strong)" }}
             >
               <button
-                onClick={() => setOpenDetails(false)}
+                onClick={() => setActiveProject(null)}
                 className="absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center border border-border hover:border-primary hover:text-primary transition-colors bg-background"
                 aria-label="Close case study"
               >
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="p-6 sm:p-12 space-y-14">
-                {/* masthead */}
-                <header>
-                  <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
-                    <span className="label">
-                      <span className="label-accent">Case study</span>
-                      <span className="mx-2 opacity-40">/</span>Data Analytics
-                    </span>
-                    <span className="label hidden sm:inline">2025</span>
-                  </div>
-                  <h3 className="display-xl mt-6 text-[clamp(2rem,5.5vw,4rem)] max-w-[16ch]">
-                    Global COVID-19 Pandemic Analysis — <span className="italic-accent">ViraLens</span>
-                  </h3>
-                  <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground max-w-2xl text-pretty">
-                    An end-to-end analytics pipeline turning messy global pandemic data into clear,
-                    comparable insight. Built on real-world data from Our World in Data, ViraLens handles
-                    395K+ time-series rows across 80+ indicators with context-aware cleaning, engineered
-                    features, and interactive dashboards in Power BI and Streamlit.
-                  </p>
-                </header>
-
-                {/* dataset ledger */}
-                <section>
-                  <div className="label pb-3 rule-b">Dataset</div>
-                  <dl className="grid sm:grid-cols-4 matrix">
-                    {[
-                      ["Source", "Our World in Data"],
-                      ["Rows", "395,312"],
-                      ["Columns", "80+"],
-                      ["Type", "Time-series, multi-country"],
-                    ].map(([k, v]) => (
-                      <div key={k} className="p-5">
-                        <dt className="label">{k}</dt>
-                        <dd className="font-serif text-xl mt-3 leading-tight">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-
-                {/* stack */}
-                <section>
-                  <div className="label pb-3 rule-b">Tech stack</div>
-                  <div className="flex flex-wrap gap-1.5 pt-4">
-                    {["Python", "Pandas", "NumPy", "Power BI", "Streamlit", "Matplotlib", "Plotly"].map((t) => (
-                      <span key={t} className="chip">
-                        {t}
+              {activeData.num === "03" ? (
+                /* ViraLens case study */
+                <div className="p-6 sm:p-12 space-y-14">
+                  <header>
+                    <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
+                      <span className="label">
+                        <span className="label-accent">Case study</span>
+                        <span className="mx-2 opacity-40">/</span>Data Analytics
                       </span>
-                    ))}
+                      <span className="label hidden sm:inline">2025</span>
+                    </div>
+                    <h3 className="display-xl mt-6 text-[clamp(2rem,5.5vw,4rem)] max-w-[16ch]">
+                      Global COVID-19 Pandemic Analysis — <span className="italic-accent">ViraLens</span>
+                    </h3>
+                    <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground max-w-2xl text-pretty">
+                      An end-to-end analytics pipeline turning messy global pandemic data into clear,
+                      comparable insight. Built on real-world data from Our World in Data, ViraLens handles
+                      395K+ time-series rows across 80+ indicators with context-aware cleaning, engineered
+                      features, and interactive dashboards in Power BI and Streamlit.
+                    </p>
+                  </header>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Dataset</div>
+                    <dl className="grid sm:grid-cols-4 matrix">
+                      {[
+                        ["Source", "Our World in Data"],
+                        ["Rows", "395,312"],
+                        ["Columns", "80+"],
+                        ["Type", "Time-series, multi-country"],
+                      ].map(([k, v]) => (
+                        <div key={k} className="p-5">
+                          <dt className="label">{k}</dt>
+                          <dd className="font-serif text-xl mt-3 leading-tight">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Tech stack</div>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {["Python", "Pandas", "NumPy", "Power BI", "Streamlit", "Matplotlib", "Plotly"].map((t) => (
+                        <span key={t} className="chip">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Project pipeline</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {viralensPipeline.map((step, i) => (
+                        <li key={step} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <div className="mt-4 text-sm leading-snug">{step}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h4 className="font-serif text-3xl leading-tight">The missing values challenge</h4>
+                      <span className="label label-accent shrink-0">Most critical</span>
+                    </div>
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                      Missing values in this dataset were <span className="text-foreground">not random</span>. Many
+                      countries reported metrics inconsistently — different cadences, indicators and start dates — so
+                      naive imputation would have silently distorted every comparison.
+                    </p>
+                    <ul className="mt-6">
+                      {[
+                        "Built context-aware strategies per indicator and per country",
+                        "Used Forward Fill selectively for cumulative metrics like total_cases & total_vaccinations",
+                        "Applied Interpolation only where time-continuity was statistically valid",
+                        "Intentionally preserved NaN where reporting was absent — to avoid fabricating signal",
+                      ].map((item, i) => (
+                        <li key={item} className="rule-t py-3 flex gap-4 text-sm text-muted-foreground">
+                          <span className="index-num pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                          <span className="text-pretty">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Feature engineering</div>
+                    <ul className="grid sm:grid-cols-2 matrix">
+                      {[
+                        "Rolling 7-day averages for cases, deaths & vaccinations",
+                        "Per-million normalization for fair country comparison",
+                        "Case fatality & positivity ratios from raw counts",
+                        "Wave/phase tagging based on growth-rate inflection",
+                      ].map((f) => (
+                        <li key={f} className="p-5 text-sm text-muted-foreground">
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Dashboard showcase</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {[
+                        { name: "Power BI", items: ["KPI indicators", "Country slicers", "Comparative visuals", "Trend analysis"] },
+                        { name: "Streamlit", items: ["Interactive filters", "Dynamic charts", "Real-time exploration", "Shareable web app"] },
+                      ].map((d) => (
+                        <div key={d.name} className="p-6">
+                          <h5 className="font-serif text-2xl">{d.name}</h5>
+                          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                            {d.items.map((i) => (
+                              <li key={i} className="rule-t pt-2">{i}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Key insights</div>
+                    <ul className="grid sm:grid-cols-2 matrix">
+                      {viralensInsights.map((ins, i) => (
+                        <li key={ins} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{ins}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
+                    <a
+                      href="https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-solid sheen"
+                    >
+                      <Github className="w-3.5 h-3.5" /> View on GitHub
+                    </a>
+                    <button onClick={() => setActiveProject(null)} className="btn-ghost">
+                      Close
+                    </button>
                   </div>
-                </section>
-
-                {/* pipeline */}
-                <section>
-                  <div className="label pb-3 rule-b">Project pipeline</div>
-                  <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
-                    {pipeline.map((step, i) => (
-                      <li key={step} className="p-5">
-                        <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
-                        <div className="mt-4 text-sm leading-snug">{step}</div>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-
-                {/* missing values */}
-                <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h4 className="font-serif text-3xl leading-tight">The missing values challenge</h4>
-                    <span className="label label-accent shrink-0">Most critical</span>
-                  </div>
-                  <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
-                    Missing values in this dataset were <span className="text-foreground">not random</span>. Many
-                    countries reported metrics inconsistently — different cadences, indicators and start dates — so
-                    naive imputation would have silently distorted every comparison.
-                  </p>
-                  <ul className="mt-6">
-                    {[
-                      "Built context-aware strategies per indicator and per country",
-                      "Used Forward Fill selectively for cumulative metrics like total_cases & total_vaccinations",
-                      "Applied Interpolation only where time-continuity was statistically valid",
-                      "Intentionally preserved NaN where reporting was absent — to avoid fabricating signal",
-                    ].map((item, i) => (
-                      <li key={item} className="rule-t py-3 flex gap-4 text-sm text-muted-foreground">
-                        <span className="index-num pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="text-pretty">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
-                {/* feature engineering */}
-                <section>
-                  <div className="label pb-3 rule-b">Feature engineering</div>
-                  <ul className="grid sm:grid-cols-2 matrix">
-                    {[
-                      "Rolling 7-day averages for cases, deaths & vaccinations",
-                      "Per-million normalization for fair country comparison",
-                      "Case fatality & positivity ratios from raw counts",
-                      "Wave/phase tagging based on growth-rate inflection",
-                    ].map((f) => (
-                      <li key={f} className="p-5 text-sm text-muted-foreground">
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
-                {/* dashboards */}
-                <section>
-                  <div className="label pb-3 rule-b">Dashboard showcase</div>
-                  <div className="grid sm:grid-cols-2 matrix">
-                    {[
-                      { name: "Power BI", items: ["KPI indicators", "Country slicers", "Comparative visuals", "Trend analysis"] },
-                      { name: "Streamlit", items: ["Interactive filters", "Dynamic charts", "Real-time exploration", "Shareable web app"] },
-                    ].map((d) => (
-                      <div key={d.name} className="p-6">
-                        <h5 className="font-serif text-2xl">{d.name}</h5>
-                        <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                          {d.items.map((i) => (
-                            <li key={i} className="rule-t pt-2">{i}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {/* insights */}
-                <section>
-                  <div className="label pb-3 rule-b">Key insights</div>
-                  <ul className="grid sm:grid-cols-2 matrix">
-                    {insights.map((ins, i) => (
-                      <li key={ins} className="p-5">
-                        <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
-                        <p className="mt-3 text-sm text-muted-foreground text-pretty">{ins}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
-                <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
-                  <a
-                    href="https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-solid sheen"
-                  >
-                    <Github className="w-3.5 h-3.5" /> View on GitHub
-                  </a>
-                  <button onClick={() => setOpenDetails(false)} className="btn-ghost">
-                    Close
-                  </button>
                 </div>
-              </div>
+              ) : (
+                /* DataDose case study */
+                <div className="p-6 sm:p-12 space-y-14">
+                  <header>
+                    <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
+                      <span className="label">
+                        <span className="label-accent">Case study</span>
+                        <span className="mx-2 opacity-40">/</span>Clinical Decision Intelligence
+                      </span>
+                      <span className="label hidden sm:inline">2026</span>
+                    </div>
+                    <h3 className="display-xl mt-6 text-[clamp(2rem,5.5vw,4rem)] max-w-[16ch]">
+                      DataDose — <span className="italic-accent">Clinical Decision Intelligence</span>
+                    </h3>
+                    <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground max-w-2xl text-pretty">
+                      An enterprise-grade AI-powered Clinical Decision Intelligence Platform that bridges graph
+                      database technology, real-time streaming, and generative AI to deliver polypharmacy safety
+                      at the point of care — backed by a production-quality data engineering pipeline from raw
+                      pharmacy records to a governed Snowflake analytics warehouse, containerized end-to-end and
+                      orchestrated by Airflow.
+                    </p>
+                  </header>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Dataset & knowledge graph</div>
+                    <dl className="grid sm:grid-cols-4 matrix">
+                      {[
+                        ["Source", "Pharmacy records"],
+                        ["Graph nodes", "3,656+"],
+                        ["Relationships", "INTERACTS_WITH · TREATS · CAUSES_REACTION"],
+                        ["Pipeline stages", "5"],
+                      ].map(([k, v]) => (
+                        <div key={k} className="p-5">
+                          <dt className="label">{k}</dt>
+                          <dd className="font-serif text-xl mt-3 leading-tight">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Tech stack</div>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {datadoseStack.map((t) => (
+                        <span key={t} className="chip">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Data engineering pipeline</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-5 matrix">
+                      {datadosePipeline.map((step, i) => (
+                        <li key={step} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <div className="mt-4 text-sm leading-snug">{step}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h4 className="font-serif text-3xl leading-tight">Three-layer architecture</h4>
+                      <span className="label label-accent shrink-0">End-to-end</span>
+                    </div>
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                      DataDose operates as a unified system where the live clinical application, data engineering
+                      platform, and orchestration layer all model the same pharmaceutical knowledge base.
+                    </p>
+                    <ul className="mt-6">
+                      {[
+                        "Live Clinical Application — Next.js 15 + FastAPI + Neo4j AuraDB with role-based dashboards",
+                        "Data Engineering Platform — Batch + streaming pipeline from CSV to Kafka to Databricks to Snowflake",
+                        "Orchestration Layer — Apache Airflow triggers, schedules, and monitors every pipeline stage",
+                      ].map((item, i) => (
+                        <li key={item} className="rule-t py-3 flex gap-4 text-sm text-muted-foreground">
+                          <span className="index-num pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                          <span className="text-pretty">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Clinical intelligence capabilities</div>
+                    <ul className="grid sm:grid-cols-2 matrix">
+                      {datadoseCapabilities.map((c) => (
+                        <li key={c.title} className="p-5">
+                          <h5 className="font-serif text-xl leading-tight">{c.title}</h5>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{c.description}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Knowledge graph schema</div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {datadoseGraph.map((g) => (
+                        <div key={g.node} className="p-5">
+                          <dt className="label">{g.node}</dt>
+                          <dd className="font-serif text-xl mt-3 leading-tight">{g.count}</dd>
+                          <p className="mt-2 text-xs text-muted-foreground text-pretty">{g.props}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Power BI analytics</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {datadoseAnalytics.map((d) => (
+                        <div key={d.name} className="p-6">
+                          <h5 className="font-serif text-2xl">{d.name}</h5>
+                          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                            {d.items.map((i) => (
+                              <li key={i} className="rule-t pt-2">{i}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
+                    <a
+                      href="https://datadoseinfo.lovable.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-solid sheen"
+                    >
+                      <ArrowUpRight className="w-3.5 h-3.5" /> Visit DataDose Hub
+                    </a>
+                    <button onClick={() => setActiveProject(null)} className="btn-ghost">
+                      Close
+                    </button>
+                  </div>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}
