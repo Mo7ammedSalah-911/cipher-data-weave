@@ -1,7 +1,8 @@
-import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight, Download } from "lucide-react";
+import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight, Download, QrCode } from "lucide-react";
 import { motion } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "./Editorial";
 import { Magnetic } from "./Interactions";
+import whatsappQr from "@/assets/whatsapp-qr.png.asset.json";
 
 const CV_PATH = "/Mohammed_Salah_Data_Engineer.pdf";
 
@@ -23,13 +24,22 @@ const channels = [
   },
   {
     num: "03",
+    label: "WhatsApp QR",
+    value: "Scan to start a chat",
+    href: "https://wa.me/qr/U7XBOR7HZDBCO1",
+    icon: QrCode,
+    external: true,
+    qr: true,
+  },
+  {
+    num: "04",
     label: "Phone",
     value: "+20 115 427 4602",
     href: "tel:+201154274602",
     icon: Phone,
   },
   {
-    num: "04",
+    num: "05",
     label: "LinkedIn",
     value: "mohammed-01-salah",
     href: "https://www.linkedin.com/in/mohammed-01-salah",
@@ -37,7 +47,7 @@ const channels = [
     external: true,
   },
   {
-    num: "05",
+    num: "06",
     label: "GitHub",
     value: "MohammedAhmed-01",
     href: "https://github.com/MohammedAhmed-01",
@@ -45,14 +55,14 @@ const channels = [
     external: true,
   },
   {
-    num: "06",
+    num: "07",
     label: "Location",
     value: "Giza, Egypt",
     href: undefined,
     icon: MapPin,
   },
   {
-    num: "07",
+    num: "08",
     label: "Resume",
     value: "Download CV",
     href: CV_PATH,
