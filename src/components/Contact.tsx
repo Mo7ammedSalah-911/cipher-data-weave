@@ -106,6 +106,16 @@ const Contact = () => {
                 </span>
                 <c.icon className="w-4 h-4 shrink-0 mb-1 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:-translate-y-0.5" />
               </div>
+              {c.qr && (
+                <div className="mt-4 flex justify-center">
+                  <img
+                    src={whatsappQr.url}
+                    alt="WhatsApp QR code — scan to start a chat with Mohammed Salah"
+                    loading="lazy"
+                    className="w-full max-w-[10rem] h-auto object-contain rounded"
+                  />
+                </div>
+              )}
               <span className="rule-draw mt-4 block" />
             </>
           );
