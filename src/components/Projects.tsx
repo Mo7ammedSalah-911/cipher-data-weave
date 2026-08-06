@@ -37,8 +37,9 @@ const projects: Project[] = [
     num: "03",
     title: "Global COVID-19 Pandemic Analysis — ViraLens",
     description:
-      "Built an end-to-end COVID-19 analytics pipeline using real-world pandemic data from Our World in Data. Cleaned and transformed large-scale time-series datasets, handled complex missing values with context-aware strategies, engineered analytical features, and developed interactive Power BI & Streamlit dashboards for global trend analysis.",
-    tags: ["Python", "Pandas", "Power BI", "Streamlit", "Data Cleaning", "Time Series", "Feature Engineering"],
+      "Built an end-to-end COVID-19 analytics pipeline on 395K+ rows from Our World in Data — context-aware missing-value handling, per-capita and rate feature engineering, four analysis notebooks, and a modular Plotly Dash dashboard covering 13 chart types with 8+ interactive components, plus Power BI and Streamlit variants.",
+    tags: ["Python", "Pandas", "Plotly Dash", "Power BI", "Streamlit", "Time Series", "Feature Engineering"],
+
     github: "https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis",
     type: "Data Analytics",
     hasDetails: true,
@@ -73,22 +74,85 @@ const projects: Project[] = [
 ];
 
 const viralensPipeline = [
-  "Raw Data",
-  "Data Cleaning",
-  "Missing Value Handling",
+  "Raw Data — 395K+ rows",
+  "Data Cleaning & Validation",
+  "Context-Aware Missing Values",
   "Feature Engineering",
-  "EDA",
-  "Visualization",
-  "Dashboard Development",
+  "Relationship & Time-Series Analysis",
+  "Distribution & Comparison",
+  "Plotly Dash Dashboard",
   "Insight Generation",
 ];
 
-const viralensInsights = [
-  "High testing increases reported cases",
-  "Raw numbers are misleading without normalization",
-  "Vaccination reduced severity more than spread",
-  "Data inconsistency affects cross-country comparisons",
+const viralensNotebooks = [
+  {
+    name: "01_DataCleaning",
+    goal: "Load the raw OWID dataset, profile missing values, apply context-aware cleaning and validate integrity.",
+    output: "owid_covid_cleaned.csv",
+  },
+  {
+    name: "02_FeatureEngineering",
+    goal: "Derive per-capita metrics, case fatality and vaccination rates, continent aggregations and correlation matrices.",
+    output: "final_dataset.csv",
+  },
+  {
+    name: "03_RelationshipAnalysis",
+    goal: "Correlate GDP, cases and deaths, decompose global trends and identify pandemic waves and turning points.",
+    output: "Scatter, heatmap & moving-average charts",
+  },
+  {
+    name: "04_DistributionComparison",
+    goal: "Compare continents statistically, analyse distribution shape and isolate outliers with the IQR method.",
+    output: "Box, violin & summary statistics",
+  },
 ];
+
+const viralensCharts = [
+  { section: "Overview", charts: ["Column chart — top countries by metric", "Bar chart — horizontal readability variant"] },
+  {
+    section: "Comparisons",
+    charts: ["Stacked column — composition by continent", "Stacked bar — horizontal variant", "Clustered column — side-by-side metrics", "Clustered bar — horizontal metrics"],
+  },
+  { section: "Relationships", charts: ["Scatter — dynamic axis selection", "Bubble — GDP vs cases sized by population"] },
+  { section: "Distributions", charts: ["Histogram — customizable bins", "Box — quartiles & outliers by continent", "Violin — distribution shape with box overlay"] },
+  { section: "Trends", charts: ["Line — time series with 7-day moving average", "Area — cumulative time series"] },
+];
+
+const viralensControls = [
+  ["Continent filter", "Multi-select across 1–6 continents"],
+  ["Metric selector", "Switch between 8 core metrics"],
+  ["Top-N slider", "Show top 5–50 countries"],
+  ["View type", "Absolute / per-million / percentage"],
+  ["Scatter axes", "Dual dropdowns for dynamic X/Y"],
+  ["Data search", "Real-time table filtering"],
+  ["CSV export", "Download the filtered slice"],
+  ["Data loader", "Point the app at a custom CSV"],
+];
+
+const viralensKpis = [
+  "Countries loaded",
+  "Total confirmed cases",
+  "Total deaths",
+  "Total vaccinations",
+  "Case fatality rate %",
+  "Average vaccination rate %",
+];
+
+const viralensInsights = [
+  "High testing capacity inflates reported cases — it does not imply worse conditions",
+  "Raw counts mislead without per-capita normalization across populations",
+  "Vaccination reduced severity and mortality more than it reduced spread",
+  "Reporting inconsistency between countries limits naive global comparison",
+  "Alpha, Delta and Omicron waves are clearly separable in smoothed time series",
+];
+
+const viralensPitfalls = [
+  ["Blindly filling missing values", "Context-aware strategy per column and country"],
+  ["Creating artificial data", "Kept NaN where data was genuinely unavailable"],
+  ["Ignoring data context", "Applied country-level reporting awareness"],
+  ["Misleading visualizations", "Normalized metrics before any comparison"],
+];
+
 
 const datadosePipeline = [
   "Raw CSV Ingestion",
@@ -300,31 +364,55 @@ const Projects = () => {
                       An end-to-end analytics pipeline turning messy global pandemic data into clear,
                       comparable insight. Built on real-world data from Our World in Data, ViraLens handles
                       395K+ time-series rows across 80+ indicators with context-aware cleaning, engineered
-                      features, and interactive dashboards in Power BI and Streamlit.
+                      features, four analysis notebooks and a modular Plotly Dash dashboard — plus Power BI
+                      and Streamlit variants of the same analytical story.
                     </p>
                   </header>
 
                   <section>
                     <div className="label pb-3 rule-b">Dataset</div>
-                    <dl className="grid sm:grid-cols-4 matrix">
+                    <dl className="grid sm:grid-cols-3 lg:grid-cols-6 matrix">
                       {[
                         ["Source", "Our World in Data"],
-                        ["Rows", "395,312"],
-                        ["Columns", "80+"],
-                        ["Type", "Time-series, multi-country"],
+                        ["Coverage", "200+ countries"],
+                        ["Period", "Jan 2020 – present"],
+                        ["Records", "395,312"],
+                        ["Columns", "80+ metrics"],
+                        ["Granularity", "Daily per country"],
                       ].map(([k, v]) => (
                         <div key={k} className="p-5">
                           <dt className="label">{k}</dt>
-                          <dd className="font-serif text-xl mt-3 leading-tight">{v}</dd>
+                          <dd className="font-serif text-lg mt-3 leading-tight">{v}</dd>
                         </div>
                       ))}
                     </dl>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {["Cases", "Deaths", "Vaccinations", "Testing", "Demographics", "GDP & HDI", "Stringency index"].map((m) => (
+                        <span key={m} className="chip">{m}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Objectives</div>
+                    <ul className="grid sm:grid-cols-2 matrix">
+                      {[
+                        "Analyze global COVID-19 trends across countries and continents",
+                        "Handle real-world data challenges — missing values, inconsistency, scale",
+                        "Engineer features that make cross-country comparison meaningful",
+                        "Apply industry-standard visualization practice end to end",
+                        "Tell a compelling analytical story through interactive dashboards",
+                        "Cover every chart type and interaction pattern in the curriculum",
+                      ].map((o) => (
+                        <li key={o} className="p-5 text-sm text-muted-foreground text-pretty">{o}</li>
+                      ))}
+                    </ul>
                   </section>
 
                   <section>
                     <div className="label pb-3 rule-b">Tech stack</div>
                     <div className="flex flex-wrap gap-1.5 pt-4">
-                      {["Python", "Pandas", "NumPy", "Power BI", "Streamlit", "Matplotlib", "Plotly"].map((t) => (
+                      {["Python", "Pandas", "NumPy", "Plotly", "Plotly Express", "Dash", "Dash Bootstrap", "Jupyter", "Gunicorn", "Power BI", "Streamlit"].map((t) => (
                         <span key={t} className="chip">
                           {t}
                         </span>
@@ -344,26 +432,46 @@ const Projects = () => {
                     </ol>
                   </section>
 
+                  <section>
+                    <div className="label pb-3 rule-b">Analysis notebooks</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {viralensNotebooks.map((n) => (
+                        <div key={n.name} className="p-6">
+                          <h5 className="font-mono text-xs tracking-wider text-foreground">{n.name}</h5>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{n.goal}</p>
+                          <p className="mt-4 label">
+                            <span className="label-accent">Output</span>
+                            <span className="mx-2 opacity-40">/</span>
+                            {n.output}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
                   <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
                     <div className="flex items-baseline justify-between gap-4">
                       <h4 className="font-serif text-3xl leading-tight">The missing values challenge</h4>
                       <span className="label label-accent shrink-0">Most critical</span>
                     </div>
                     <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
-                      Missing values in this dataset were <span className="text-foreground">not random</span>. Many
-                      countries reported metrics inconsistently — different cadences, indicators and start dates — so
-                      naive imputation would have silently distorted every comparison.
+                      Missing values in this dataset were <span className="text-foreground">systematic, not random</span>.
+                      Testing data was never reported by some countries, vaccination series only begin in late 2020,
+                      and GDP is absent for a handful of territories — so blanket imputation would have silently
+                      distorted every comparison.
                     </p>
                     <ul className="mt-6">
                       {[
-                        "Built context-aware strategies per indicator and per country",
-                        "Used Forward Fill selectively for cumulative metrics like total_cases & total_vaccinations",
-                        "Applied Interpolation only where time-continuity was statistically valid",
-                        "Intentionally preserved NaN where reporting was absent — to avoid fabricating signal",
-                      ].map((item, i) => (
-                        <li key={item} className="rule-t py-3 flex gap-4 text-sm text-muted-foreground">
+                        ["Forward fill", "Cumulative metrics that carry over, e.g. total cases and total vaccinations"],
+                        ["Interpolation", "Gradual changes between known values where time-continuity is valid"],
+                        ["Keeping NaN", "Where the data was genuinely unavailable — never fabricate signal"],
+                        ["Dropping columns", "Unreliable or sparsely populated features excluded from analysis"],
+                      ].map(([k, v], i) => (
+                        <li key={k} className="rule-t py-3 flex gap-4 text-sm text-muted-foreground">
                           <span className="index-num pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                          <span className="text-pretty">{item}</span>
+                          <span className="text-pretty">
+                            <span className="text-foreground">{k}</span> — {v}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -371,25 +479,71 @@ const Projects = () => {
 
                   <section>
                     <div className="label pb-3 rule-b">Feature engineering</div>
-                    <ul className="grid sm:grid-cols-2 matrix">
+                    <div className="grid sm:grid-cols-3 matrix">
                       {[
-                        "Rolling 7-day averages for cases, deaths & vaccinations",
-                        "Per-million normalization for fair country comparison",
-                        "Case fatality & positivity ratios from raw counts",
-                        "Wave/phase tagging based on growth-rate inflection",
-                      ].map((f) => (
-                        <li key={f} className="p-5 text-sm text-muted-foreground">
-                          {f}
-                        </li>
+                        { group: "Normalization", items: ["cases_per_million", "deaths_per_million"] },
+                        { group: "Ratios", items: ["case_fatality_rate", "testing_rate", "vaccination_rate_pct"] },
+                        { group: "Smoothing", items: ["cases_7day_ma", "deaths_7day_ma"] },
+                      ].map((g) => (
+                        <div key={g.group} className="p-5">
+                          <div className="label">{g.group}</div>
+                          <ul className="mt-4 space-y-2">
+                            {g.items.map((i) => (
+                              <li key={i} className="font-mono text-xs text-muted-foreground">{i}</li>
+                            ))}
+                          </ul>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
+                    <p className="mt-4 text-sm text-muted-foreground text-pretty">
+                      Normalization levels the playing field between countries whose case counts span 0 to 100M+,
+                      while 7-day moving averages strip reporting noise to reveal the underlying wave structure.
+                    </p>
                   </section>
 
                   <section>
-                    <div className="label pb-3 rule-b">Dashboard showcase</div>
-                    <div className="grid sm:grid-cols-2 matrix">
+                    <div className="label pb-3 rule-b">Dashboard — 13 chart types</div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 matrix">
+                      {viralensCharts.map((c) => (
+                        <div key={c.section} className="p-5">
+                          <h5 className="font-serif text-xl leading-tight">{c.section}</h5>
+                          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                            {c.charts.map((ch) => (
+                              <li key={ch} className="rule-t pt-2 text-pretty">{ch}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Interactive components</div>
+                    <dl className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {viralensControls.map(([k, v]) => (
+                        <div key={k} className="p-5">
+                          <dt className="text-sm text-foreground">{k}</dt>
+                          <dd className="mt-2 text-sm text-muted-foreground text-pretty">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">KPI summary cards</div>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {viralensKpis.map((k) => (
+                        <span key={k} className="chip">{k}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Dashboard variants</div>
+                    <div className="grid sm:grid-cols-3 matrix">
                       {[
-                        { name: "Power BI", items: ["KPI indicators", "Country slicers", "Comparative visuals", "Trend analysis"] },
+                        { name: "Plotly Dash", items: ["Modular layout / callbacks split", "Centralized config.py", "Responsive Bootstrap styling", "Gunicorn-ready deployment"] },
+                        { name: "Power BI", items: ["KPI indicators", "Country & continent slicers", "Comparative visuals", "Trend analysis"] },
                         { name: "Streamlit", items: ["Interactive filters", "Dynamic charts", "Real-time exploration", "Shareable web app"] },
                       ].map((d) => (
                         <div key={d.name} className="p-6">
@@ -399,6 +553,18 @@ const Projects = () => {
                               <li key={i} className="rule-t pt-2">{i}</li>
                             ))}
                           </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Pitfalls avoided</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {viralensPitfalls.map(([bad, good]) => (
+                        <div key={bad} className="p-5">
+                          <div className="text-sm text-muted-foreground line-through opacity-60">{bad}</div>
+                          <div className="mt-2 text-sm text-foreground text-pretty">{good}</div>
                         </div>
                       ))}
                     </div>
@@ -415,6 +581,7 @@ const Projects = () => {
                       ))}
                     </ul>
                   </section>
+
 
                   <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
                     <a
