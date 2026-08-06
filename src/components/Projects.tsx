@@ -74,22 +74,85 @@ const projects: Project[] = [
 ];
 
 const viralensPipeline = [
-  "Raw Data",
-  "Data Cleaning",
-  "Missing Value Handling",
+  "Raw Data — 395K+ rows",
+  "Data Cleaning & Validation",
+  "Context-Aware Missing Values",
   "Feature Engineering",
-  "EDA",
-  "Visualization",
-  "Dashboard Development",
+  "Relationship & Time-Series Analysis",
+  "Distribution & Comparison",
+  "Plotly Dash Dashboard",
   "Insight Generation",
 ];
 
-const viralensInsights = [
-  "High testing increases reported cases",
-  "Raw numbers are misleading without normalization",
-  "Vaccination reduced severity more than spread",
-  "Data inconsistency affects cross-country comparisons",
+const viralensNotebooks = [
+  {
+    name: "01_DataCleaning",
+    goal: "Load the raw OWID dataset, profile missing values, apply context-aware cleaning and validate integrity.",
+    output: "owid_covid_cleaned.csv",
+  },
+  {
+    name: "02_FeatureEngineering",
+    goal: "Derive per-capita metrics, case fatality and vaccination rates, continent aggregations and correlation matrices.",
+    output: "final_dataset.csv",
+  },
+  {
+    name: "03_RelationshipAnalysis",
+    goal: "Correlate GDP, cases and deaths, decompose global trends and identify pandemic waves and turning points.",
+    output: "Scatter, heatmap & moving-average charts",
+  },
+  {
+    name: "04_DistributionComparison",
+    goal: "Compare continents statistically, analyse distribution shape and isolate outliers with the IQR method.",
+    output: "Box, violin & summary statistics",
+  },
 ];
+
+const viralensCharts = [
+  { section: "Overview", charts: ["Column chart — top countries by metric", "Bar chart — horizontal readability variant"] },
+  {
+    section: "Comparisons",
+    charts: ["Stacked column — composition by continent", "Stacked bar — horizontal variant", "Clustered column — side-by-side metrics", "Clustered bar — horizontal metrics"],
+  },
+  { section: "Relationships", charts: ["Scatter — dynamic axis selection", "Bubble — GDP vs cases sized by population"] },
+  { section: "Distributions", charts: ["Histogram — customizable bins", "Box — quartiles & outliers by continent", "Violin — distribution shape with box overlay"] },
+  { section: "Trends", charts: ["Line — time series with 7-day moving average", "Area — cumulative time series"] },
+];
+
+const viralensControls = [
+  ["Continent filter", "Multi-select across 1–6 continents"],
+  ["Metric selector", "Switch between 8 core metrics"],
+  ["Top-N slider", "Show top 5–50 countries"],
+  ["View type", "Absolute / per-million / percentage"],
+  ["Scatter axes", "Dual dropdowns for dynamic X/Y"],
+  ["Data search", "Real-time table filtering"],
+  ["CSV export", "Download the filtered slice"],
+  ["Data loader", "Point the app at a custom CSV"],
+];
+
+const viralensKpis = [
+  "Countries loaded",
+  "Total confirmed cases",
+  "Total deaths",
+  "Total vaccinations",
+  "Case fatality rate %",
+  "Average vaccination rate %",
+];
+
+const viralensInsights = [
+  "High testing capacity inflates reported cases — it does not imply worse conditions",
+  "Raw counts mislead without per-capita normalization across populations",
+  "Vaccination reduced severity and mortality more than it reduced spread",
+  "Reporting inconsistency between countries limits naive global comparison",
+  "Alpha, Delta and Omicron waves are clearly separable in smoothed time series",
+];
+
+const viralensPitfalls = [
+  ["Blindly filling missing values", "Context-aware strategy per column and country"],
+  ["Creating artificial data", "Kept NaN where data was genuinely unavailable"],
+  ["Ignoring data context", "Applied country-level reporting awareness"],
+  ["Misleading visualizations", "Normalized metrics before any comparison"],
+];
+
 
 const datadosePipeline = [
   "Raw CSV Ingestion",
