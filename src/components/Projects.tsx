@@ -37,8 +37,9 @@ const projects: Project[] = [
     num: "03",
     title: "Global COVID-19 Pandemic Analysis — ViraLens",
     description:
-      "Built an end-to-end COVID-19 analytics pipeline using real-world pandemic data from Our World in Data. Cleaned and transformed large-scale time-series datasets, handled complex missing values with context-aware strategies, engineered analytical features, and developed interactive Power BI & Streamlit dashboards for global trend analysis.",
-    tags: ["Python", "Pandas", "Power BI", "Streamlit", "Data Cleaning", "Time Series", "Feature Engineering"],
+      "Built an end-to-end COVID-19 analytics pipeline on 395K+ rows from Our World in Data — context-aware missing-value handling, per-capita and rate feature engineering, four analysis notebooks, and a modular Plotly Dash dashboard covering 13 chart types with 8+ interactive components, plus Power BI and Streamlit variants.",
+    tags: ["Python", "Pandas", "Plotly Dash", "Power BI", "Streamlit", "Time Series", "Feature Engineering"],
+
     github: "https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis",
     type: "Data Analytics",
     hasDetails: true,
