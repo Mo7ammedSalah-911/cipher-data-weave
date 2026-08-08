@@ -679,6 +679,221 @@ const Projects = () => {
                     </button>
                   </div>
                 </div>
+              ) : activeData.num === "02" ? (
+                /* Egypt Real Estate 2026 case study */
+                <div className="p-6 sm:p-12 space-y-14">
+                  <header>
+                    <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
+                      <span className="label">
+                        <span className="label-accent">Case study</span>
+                        <span className="mx-2 opacity-40">/</span>Analytics + ML
+                      </span>
+                      <span className="label hidden sm:inline">2026</span>
+                    </div>
+                    <h3 className="display-xl mt-6 text-[clamp(2rem,5.5vw,4rem)] max-w-[16ch]">
+                      Egypt Real Estate 2026 — <span className="italic-accent">End-to-End Analytics</span>
+                    </h3>
+                    <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground max-w-2xl text-pretty">
+                      A complete analytics pipeline on Egypt's real estate market — from raw CSV ingestion to
+                      interactive BI dashboards. The project deliberately separates concerns: notebooks handle
+                      heavy statistical modeling, machine learning, and NLP, while dashboards stay strictly
+                      descriptive, fast, and executive-friendly.
+                    </p>
+                  </header>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Dataset</div>
+                    <dl className="grid sm:grid-cols-3 lg:grid-cols-6 matrix">
+                      {[
+                        ["Source", "PropertyFinder Egypt"],
+                        ["Size", "39,713 rows"],
+                        ["Columns", "53 raw + engineered"],
+                        ["Coverage", "6 cities"],
+                        ["Offering types", "Buy · Rent"],
+                        ["Currency", "Egyptian Pound (EGP)"],
+                      ].map(([k, v]) => (
+                        <div key={k} className="p-5">
+                          <dt className="label">{k}</dt>
+                          <dd className="font-serif text-lg mt-3 leading-tight">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {["Cairo", "Giza", "Alexandria", "North Coast", "Red Sea", "Suez"].map((c) => (
+                        <span key={c} className="chip">{c}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Project deliverables</div>
+                    <div className="grid sm:grid-cols-3 matrix">
+                      {egyptDeliverables.map((d) => (
+                        <a
+                          key={d.name}
+                          href={d.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-6 group hover:bg-surface/50 transition-colors"
+                        >
+                          <h5 className="font-serif text-xl leading-tight group-hover:text-primary transition-colors">
+                            {d.name}
+                          </h5>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{d.purpose}</p>
+                          <span className="mt-4 label label-accent inline-flex items-center gap-1.5">
+                            View <ArrowUpRight className="w-3 h-3" />
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Tech stack</div>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {["Python", "Pandas", "NumPy", "Scikit-learn", "XGBoost", "NLTK", "TextBlob", "VADER", "Power BI", "Tableau", "Jupyter"].map((t) => (
+                        <span key={t} className="chip">{t}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Project pipeline</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {egyptPipeline.map((step, i) => (
+                        <li key={step} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <div className="mt-4 text-sm leading-snug">{step}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Analytical notebooks</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {egyptNotebooks.map((n) => (
+                        <div key={n.name} className="p-6">
+                          <h5 className="font-mono text-xs tracking-wider text-foreground">{n.name}</h5>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{n.goal}</p>
+                          <p className="mt-4 label">
+                            <span className="label-accent">Output</span>
+                            <span className="mx-2 opacity-40">/</span>
+                            {n.output}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Engineered columns</div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 matrix">
+                      {egyptEngineeredColumns.map((c) => (
+                        <div key={c.column} className="p-5">
+                          <dt className="font-mono text-xs text-foreground">{c.column}</dt>
+                          <dd className="mt-2 text-xs text-muted-foreground text-pretty">{c.formula}</dd>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{c.purpose}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Machine learning models</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {egyptMLModels.map((m) => (
+                        <div key={m.target} className="p-6">
+                          <h5 className="font-serif text-xl leading-tight">{m.target}</h5>
+                          <p className="mt-2 text-sm text-muted-foreground">{m.split}</p>
+                          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                            {m.models.map((model) => (
+                              <li key={model} className="rule-t pt-2">{model}</li>
+                            ))}
+                          </ul>
+                          <p className="mt-4 label">
+                            <span className="label-accent">Metrics</span>
+                            <span className="mx-2 opacity-40">/</span>
+                            {m.metrics}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">NLP pipeline</div>
+                    <dl className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {egyptNLPStages.map((n) => (
+                        <div key={n.stage} className="p-5">
+                          <dt className="text-sm text-foreground">{n.stage}</dt>
+                          <dd className="mt-2 text-sm text-muted-foreground text-pretty">{n.detail}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h4 className="font-serif text-3xl leading-tight">BI dashboards: purely descriptive</h4>
+                      <span className="label label-accent shrink-0">Clean data only</span>
+                    </div>
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                      Dashboards consume only the cleaned dataset — never model outputs — so they load instantly
+                      and stay easy to read for stakeholders.
+                    </p>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Power BI — 4-page executive suite</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {egyptPowerBIPages.map((p) => (
+                        <div key={p.name} className="p-6">
+                          <h5 className="font-serif text-2xl">{p.name}</h5>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{p.visuals}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Tableau — 3 descriptive dashboards</div>
+                    <div className="grid sm:grid-cols-3 matrix">
+                      {egyptTableauDashboards.map((d) => (
+                        <div key={d.name} className="p-5">
+                          <h5 className="font-serif text-xl leading-tight">{d.name}</h5>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{d.visuals}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Design decisions</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {egyptDesignDecisions.map(([q, a]) => (
+                        <div key={q} className="p-5">
+                          <div className="text-sm text-foreground text-pretty">{q}</div>
+                          <div className="mt-2 text-sm text-muted-foreground text-pretty">{a}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
+                    <a
+                      href="https://github.com/MohammedAhmed-01/Egypt_Real_Estate_Data_Analysis_2026/tree/main"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-solid sheen"
+                    >
+                      <Github className="w-3.5 h-3.5" /> View on GitHub
+                    </a>
+                    <button onClick={() => setActiveProject(null)} className="btn-ghost">
+                      Close
+                    </button>
+                  </div>
+                </div>
               ) : (
                 /* DataDose case study */
                 <div className="p-6 sm:p-12 space-y-14">
