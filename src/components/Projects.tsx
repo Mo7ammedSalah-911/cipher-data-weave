@@ -225,6 +225,87 @@ const datadoseAnalytics = [
   { name: "Risk Analysis", items: ["Risk scoring distribution", "High-risk alerts", "Safety burden metrics"] },
 ];
 
+const egyptPipeline = [
+  "Raw CSV Ingestion",
+  "Cleaning & Feature Engineering",
+  "Exploratory Data Analysis",
+  "NLP on Descriptions",
+  "Outlier Detection & ML",
+  "Star-Schema Modeling",
+  "Power BI Executive Suite",
+  "Tableau Exploratory Dashboards",
+];
+
+const egyptNotebooks = [
+  {
+    name: "01_cleaning",
+    goal: "Produce the single source of truth consumed by both dashboards — null audit, type coercion, area validation, amenities parsing, deduplication, and engineered features.",
+    output: "egypt_re_clean.csv + egypt_re_amenities_binary.csv",
+  },
+  {
+    name: "02_eda",
+    goal: "Full visual EDA across univariate, bivariate, multivariate, temporal, and geographic dimensions with titled, axis-labelled charts.",
+    output: "eda_outputs/*.png + eda_summary_stats.csv",
+  },
+  {
+    name: "03_outlier_ml",
+    goal: "Z-score & IQR outlier detection, Pearson vs Spearman correlation, VIF check, and six ML models for price regression and Buy/Rent classification.",
+    output: "egypt_re_no_outliers.csv + egypt_re_predictions.csv + feature_importance.csv",
+  },
+  {
+    name: "04_nlp",
+    goal: "Language detection, English NLP pipeline, LDA topic modeling, and TextBlob/VADER sentiment analysis correlated with price per sqm.",
+    output: "egypt_re_nlp.csv",
+  },
+];
+
+const egyptEngineeredColumns = [
+  { column: "price_per_sqm", formula: "price_egp / area_value", purpose: "Normalizes price across property sizes" },
+  { column: "bedroom_bathroom_ratio", formula: "bedrooms / bathrooms", purpose: "Layout efficiency signal" },
+  { column: "days_since_listed", formula: "scraped_at − listed_date", purpose: "Listing freshness" },
+  { column: "is_furnished_binary", formula: "1 if Furnished else 0", purpose: "ML-ready flag" },
+  { column: "amenity_count", formula: "count of amenities per listing", purpose: "Feature richness proxy" },
+  { column: "listing_age_days", formula: "age at scrape time", purpose: "Staleness detection" },
+];
+
+const egyptMLModels = [
+  { target: "Price Regression", split: "Buy & Rent trained separately", models: ["Linear Regression", "Random Forest Regressor", "XGBoost Regressor"], metrics: "MAE · RMSE · R²" },
+  { target: "Offering Type Classification", split: "Buy vs Rent", models: ["Logistic Regression", "Random Forest Classifier", "XGBoost Classifier"], metrics: "Accuracy · F1 · ROC-AUC" },
+];
+
+const egyptNLPStages = [
+  { stage: "Language detection", detail: "langdetect splits English / Arabic subsets" },
+  { stage: "English pipeline", detail: "lowercase → punctuation strip → stopwords → lemmatize → TF-IDF" },
+  { stage: "Topic modeling", detail: "LDA with 5 topics, manually labelled, distribution by city" },
+  { stage: "Sentiment analysis", detail: "TextBlob/VADER scores correlated with price_per_sqm" },
+];
+
+const egyptPowerBIPages = [
+  { name: "Market Overview", visuals: "KPI cards, offering-type donut, city × property-type stacked bar, price-band histogram" },
+  { name: "Location Intelligence", visuals: "District map, drill-down matrix, Top-10 towns, avg price/sqm ranking" },
+  { name: "Specs & Pricing", visuals: "Price/sqm by bedroom & bathroom, furnished boxplot, area-vs-price scatter, amenity ranking" },
+  { name: "Temporal Trends", visuals: "Monthly volume line, median price by month, day-of-week bar, seasonality heatmap" },
+];
+
+const egyptTableauDashboards = [
+  { name: "Geospatial Explorer", visuals: "Dark point map, price-density hexbins, Top-30 towns by avg price/sqm" },
+  { name: "Yield & Category Analysis", visuals: "Rental-yield bubble map, property-type bars, Buy-vs-Rent dual-axis, furnished mix" },
+  { name: "Temporal Momentum", visuals: "Month × Day heatmap, quarterly dual-axis, city price trajectories, listing-age bands" },
+];
+
+const egyptDesignDecisions = [
+  ["Why keep ML & NLP out of dashboards?", "Dashboards consume only clean, factual data so they stay fast, deterministic, and executive-friendly."],
+  ["Why IQR per offering type?", "Buy and Rent occupy different scales; pooling would flag normal rents as outliers against the Buy distribution."],
+  ["Why keep both Pearson and Spearman?", "Price data is right-skewed; Spearman captures monotonic relationships Pearson misses."],
+  ["Why merge outlier detection and ML?", "Outlier removal directly produces the clean set that feeds the models, making the flow explicit."],
+];
+
+const egyptDeliverables = [
+  { name: "Insights Report", purpose: "Deep-dive analysis, key findings & statistical summaries", url: "https://canva.link/ah03f776qwz47o5" },
+  { name: "Stakeholder Presentation", purpose: "Executive summary, visual story & strategic recommendations", url: "https://canva.link/ujbd6b672xa0vld" },
+  { name: "Business Impact & Design", purpose: "ROI analysis, design rationale & decision-making framework", url: "https://canva.link/uxlbr3x6yun8vc2" },
+];
+
 const easeOut: Easing = [0.16, 1, 0.3, 1];
 
 const Projects = () => {
