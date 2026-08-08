@@ -32,6 +32,7 @@ const projects: Project[] = [
     tags: ["Python", "SQL", "Power BI", "Tableau", "XGBoost", "NLP", "Star Schema"],
     github: "https://github.com/MohammedAhmed-01/Egypt_Real_Estate_Data_Analysis_2026/tree/main",
     type: "Analytics + ML",
+    hasDetails: true,
   },
   {
     num: "03",
