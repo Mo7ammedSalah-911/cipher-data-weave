@@ -1,8 +1,7 @@
-import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight, Download, QrCode } from "lucide-react";
+import { Mail, Phone, Linkedin, Github, MapPin, MessageCircle, ArrowUpRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "./Editorial";
 import { Magnetic } from "./Interactions";
-import whatsappQr from "@/assets/whatsapp-qr.png.asset.json";
 
 const CV_PATH = "/Mohammed_Salah_Data_Engineer.pdf";
 
@@ -14,25 +13,16 @@ const channels = [
     href: "mailto:mohammedsalahemam01@gmail.com",
     icon: Mail,
   },
-  {
+{
     num: "02",
     label: "WhatsApp",
-    value: "Message directly",
-    href: "https://wa.me/qr/U7XBOR7HZDBCO1",
+    value: "+20 115 427 4602",
+    href: "https://wa.me/201154274602",
     icon: MessageCircle,
     external: true,
   },
   {
     num: "03",
-    label: "WhatsApp QR",
-    value: "Scan to start a chat",
-    href: "https://wa.me/qr/U7XBOR7HZDBCO1",
-    icon: QrCode,
-    external: true,
-    qr: true,
-  },
-  {
-    num: "04",
     label: "Phone",
     value: "+20 115 427 4602",
     href: "tel:+201154274602",
@@ -104,18 +94,8 @@ const Contact = () => {
                 <span className="min-w-0 flex-1 font-serif text-lg sm:text-xl leading-snug break-all [overflow-wrap:anywhere] transition-colors group-hover:text-primary">
                   {c.value}
                 </span>
-                <c.icon className="w-4 h-4 shrink-0 mb-1 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:-translate-y-0.5" />
+<c.icon className="w-4 h-4 shrink-0 mb-1 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:-translate-y-0.5" />
               </div>
-              {c.qr && (
-                <div className="mt-4 flex justify-center">
-                  <img
-                    src={whatsappQr.url}
-                    alt="WhatsApp QR code — scan to start a chat with Mohammed Salah"
-                    loading="lazy"
-                    className="w-full max-w-[10rem] h-auto object-contain rounded"
-                  />
-                </div>
-              )}
               <span className="rule-draw mt-4 block" />
             </>
           );
@@ -154,8 +134,8 @@ const Contact = () => {
             </a>
           </Magnetic>
           <Magnetic strength={0.15}>
-            <a
-              href="https://wa.me/qr/U7XBOR7HZDBCO1"
+<a
+              href="https://wa.me/201154274602"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost"
