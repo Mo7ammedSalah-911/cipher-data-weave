@@ -29,7 +29,7 @@ const channels = [
     icon: Phone,
   },
   {
-    num: "05",
+    num: "04",
     label: "LinkedIn",
     value: "mohammed-01-salah",
     href: "https://www.linkedin.com/in/mohammed-01-salah",
@@ -37,7 +37,7 @@ const channels = [
     external: true,
   },
   {
-    num: "06",
+    num: "05",
     label: "GitHub",
     value: "MohammedAhmed-01",
     href: "https://github.com/MohammedAhmed-01",
@@ -45,14 +45,14 @@ const channels = [
     external: true,
   },
   {
-    num: "07",
+    num: "06",
     label: "Location",
     value: "Giza, Egypt",
     href: undefined,
     icon: MapPin,
   },
   {
-    num: "08",
+    num: "07",
     label: "Resume",
     value: "Download CV",
     href: CV_PATH,
