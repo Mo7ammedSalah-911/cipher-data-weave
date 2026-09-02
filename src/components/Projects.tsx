@@ -45,8 +45,18 @@ const projects: Project[] = [
     type: "Data Analytics",
     hasDetails: true,
   },
-  {
+{
     num: "04",
+    title: "Egypt Used Car Market — End-to-End Analytics",
+    description:
+      "Built an end-to-end market intelligence pipeline on 15,850 Egyptian used-car listings across 27 governorates and 45+ brands — scraped, cleaned to zero nulls, engineered into warehouse-ready data, loaded into Snowflake, and surfaced through SQL analytics, a Power BI dashboard, and a deployed Streamlit app covering pricing, geographic, inventory, and consumer-market insights.",
+    tags: ["Python", "Pandas", "SQL", "Snowflake", "Power BI", "Streamlit", "ETL"],
+    github: "https://github.com/MohammedAhmed-01/Used_Car_Egypt_ODC",
+    type: "Market Intelligence",
+    hasDetails: true,
+  },
+  {
+    num: "05",
     title: "Customer Churn Analysis — Telecom Industry",
     description:
       "Built a complete data pipeline for telecom churn analysis — ingested raw customer data, cleaned and transformed it using Python & Pandas, engineered predictive features, and delivered statistical insights to identify key churn drivers.",
@@ -55,7 +65,7 @@ const projects: Project[] = [
     type: "ETL Pipeline",
   },
   {
-    num: "05",
+    num: "06",
     title: "Hospital Healthcare Analytics Dashboard",
     description:
       "Designed an interactive Power BI dashboard analyzing hospital operations and financials. Transformed raw healthcare data using Power Query, built DAX measures for KPIs, and delivered actionable insights on patient flow and departmental performance.",
@@ -64,7 +74,7 @@ const projects: Project[] = [
     type: "BI Dashboard",
   },
   {
-    num: "06",
+    num: "07",
     title: "Used Car Price Prediction — ML Regression",
     description:
       "Built a data pipeline for used car price prediction — cleaned and transformed raw listings data, engineered features from structured datasets, and trained regression models to deliver pricing insights.",
@@ -306,6 +316,114 @@ const egyptDeliverables = [
   { name: "Business Impact & Design", purpose: "ROI analysis, design rationale & decision-making framework", url: "https://canva.link/uxlbr3x6yun8vc2" },
 ];
 
+const carPipeline = [
+  "Python Scraper — Scraper.py",
+  "Raw Listings Data",
+  "Cleaning & Feature Engineering",
+  "cars_clean.csv — 15,850 × 14 · 0 nulls",
+  "Snowflake Data Warehouse",
+  "SQL Analytics — snowflake_cars.sql",
+  "Power BI Dashboard + Streamlit App",
+  "Business Insights",
+];
+
+const carDeliverables = [
+  { name: "Live Streamlit App", purpose: "Interactive market exploration deployed on Streamlit Cloud", url: "https://caregyptodc011.streamlit.app/" },
+  { name: "Data Dictionary", purpose: "Column-level business definitions, value enumerations & data quality notes", url: "https://canva.link/pmkjb510qfsnok8" },
+  { name: "Insights Report", purpose: "Business insights & recommendations with supporting data", url: "https://canva.link/4i9k2qa14t69yl6" },
+  { name: "Presentation Deck", purpose: "Executive summary, visual story & strategic framing", url: "https://canva.link/dijnp928uixd8v8" },
+];
+
+const carMarketProfile = [
+  {
+    title: "Geographic concentration",
+    items: [
+      "Cairo dominates — over 50% of total listing volume",
+      "Alexandria & Giza form a secondary cluster of significant activity",
+      "Upper Egypt governorates show sparse listings — expansion headroom",
+    ],
+  },
+  {
+    title: "Brand landscape",
+    items: [
+      "Toyota leads with the highest volume and resale demand",
+      "Hyundai and Kia rank second and third in the value segment",
+      "German luxury brands command premium pricing at small volumes",
+      "Chinese brands (Chery, MG, BYD) emerging on pricing and EV awareness",
+    ],
+  },
+  {
+    title: "Year & age distribution",
+    items: [
+      "2015–2022 model years dominate — a strong mid-age segment",
+      "Vehicles older than 10 years form a long tail with depressed prices",
+      "2020+ vehicles carry the highest asking prices with slower days-to-sell",
+    ],
+  },
+  {
+    title: "Transmission & fuel trends",
+    items: [
+      "Automatic transmission is now the majority across all price segments",
+      "Petrol remains dominant — over 85% of listings",
+      "Hybrid and EV listings are growing but remain under 5%",
+    ],
+  },
+];
+
+const carInsights = [
+  ["Cairo's Market Monopoly Creates Regional Arbitrage", "Prices in secondary governorates (Assiut, Sohag, Minya) run 15–25% lower for comparable vehicles — an exploitable cross-regional differential for dealers."],
+  ["Toyota Commands Unmatched Resale Premium", "Toyota vehicles depreciate at roughly half the rate of competing brands across equivalent age and mileage bands."],
+  ["The 3–7 Year Sweet Spot", "Vehicles aged 3–7 years show the optimal price-to-depreciation ratio — below 3 years pricing nears new-car cost, above 7 years demand and predictability deteriorate."],
+  ["Automatic Transmission Premium Is Narrowing", "The historical 20%+ premium has narrowed to under 10% in the 2019–2022 cohort as automatic becomes the baseline expectation."],
+  ["Mileage Is the Strongest Depreciation Driver", "Above 120,000 km every brand and segment shows accelerated price collapse; the 80K–120K band holds the most negotiation-ready inventory."],
+  ["EV / Hybrid Listings Signal Emerging Demand", "EV and hybrid listings grew 42% YoY with faster average days-to-sell than petrol equivalents — a leading indicator of accelerating demand."],
+  ["SUVs Outperform Sedans in Price Retention", "SUVs retain value 12–18% better than sedans at comparable age and brand, most pronounced in Cairo and Alexandria."],
+  ["Chinese Brand Penetration Is Accelerating", "Chery, MG and BYD grew from under 2% to over 7% of listings in three years, undercutting Japanese and Korean rivals in the EGP 200K–400K band."],
+];
+
+const carSchema = [
+  ["brand", "VARCHAR", "Vehicle manufacturer — Toyota, Hyundai, BMW, …"],
+  ["model", "VARCHAR", "Specific model name — Corolla, Elantra, X5, …"],
+  ["year", "INTEGER", "Model year"],
+  ["price", "FLOAT", "Asking price in EGP"],
+  ["mileage", "FLOAT", "Odometer reading in kilometres"],
+  ["transmission", "VARCHAR", "Automatic / Manual"],
+  ["fuel_type", "VARCHAR", "Petrol / Diesel / Hybrid / Electric"],
+  ["body_type", "VARCHAR", "Sedan, SUV, Hatchback, Pickup, Van, …"],
+  ["color", "VARCHAR", "Exterior color"],
+  ["governorate", "VARCHAR", "Egyptian governorate — 27 values"],
+  ["condition", "VARCHAR", "Used / Excellent / Very Good / Good"],
+  ["seller_type", "VARCHAR", "Individual / Dealer"],
+  ["age", "INTEGER", "Derived — current year minus model year"],
+  ["price_per_km", "FLOAT", "Derived — price divided by mileage"],
+];
+
+const carRecommendations = [
+  {
+    group: "For Dealers & Inventory Managers",
+    items: [
+      "Source from secondary governorates — 15–25% arbitrage margins vs Cairo pricing",
+      "Prioritize 3–7 year Toyota stock — highest volume, fastest turnover",
+      "Phase out manual inventory below EGP 300K — automatic is the baseline expectation",
+      "Build EV expertise now — listings and demand are growing 42% YoY",
+    ],
+  },
+  {
+    group: "For Platforms & Marketplaces",
+    items: [
+      "Build a governorate-aware regional pricing engine to close information asymmetry",
+      "Surface mileage-band price signals — >120K km depreciation warnings at listing view",
+      "Create a Chinese brand content hub — Chery / MG / BYD buyers are underserved",
+    ],
+  },
+  {
+    group: "For Investors & Analysts",
+    items: [
+      "Track EV infrastructure readiness — charging infrastructure is the gating factor for discontinuous listing growth",
+    ],
+  },
+];
+
 const easeOut: Easing = [0.16, 1, 0.3, 1];
 
 const Projects = () => {
@@ -428,7 +546,188 @@ const Projects = () => {
                 <X className="w-4 h-4" />
               </button>
 
-              {activeData.num === "03" ? (
+{activeData.num === "04" ? (
+                /* Egypt Used Car Market case study */
+                <div className="p-6 sm:p-12 space-y-14">
+                  <header>
+                    <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
+                      <span className="label">
+                        <span className="label-accent">Case study</span>
+                        <span className="mx-2 opacity-40">/</span>Market Intelligence
+                      </span>
+                      <span className="label hidden sm:inline">2026</span>
+                    </div>
+                    <h3 className="display-xl mt-6 text-[clamp(2rem,5.5vw,4rem)] max-w-[16ch]">
+                      Egypt Used Car Market — <span className="italic-accent">End-to-End Analytics</span>
+                    </h3>
+                    <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground max-w-2xl text-pretty">
+                      An end-to-end market intelligence pipeline transforming 15,850 Egyptian used-car
+                      listings into warehouse-ready analytical data — from a Python scraper through
+                      cleaning and feature engineering to Snowflake, Power BI, and a deployed Streamlit
+                      app, delivering actionable pricing, geographic, inventory, and consumer-market insights.
+                    </p>
+                  </header>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Dataset</div>
+                    <dl className="grid sm:grid-cols-3 lg:grid-cols-6 matrix">
+                      {[
+                        ["Source", "Egyptian used-car listings"],
+                        ["Records", "15,850"],
+                        ["Columns", "14"],
+                        ["Governorates", "27"],
+                        ["Brands", "45+"],
+                        ["Quality", "0 nulls"],
+                      ].map(([k, v]) => (
+                        <div key={k} className="p-5">
+                          <dt className="label">{k}</dt>
+                          <dd className="font-serif text-lg mt-3 leading-tight">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Project deliverables</div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {carDeliverables.map((d) => (
+                        <a
+                          key={d.name}
+                          href={d.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-6 group hover:bg-surface/50 transition-colors"
+                        >
+                          <h5 className="font-serif text-xl leading-tight group-hover:text-primary transition-colors">
+                            {d.name}
+                          </h5>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{d.purpose}</p>
+                          <span className="mt-4 label label-accent inline-flex items-center gap-1.5">
+                            Open <ArrowUpRight className="w-3 h-3" />
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Tech stack</div>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {["Python 3.10+", "Pandas", "SQL", "Snowflake", "Power BI", "Streamlit", "ETL", "Feature Engineering"].map((t) => (
+                        <span key={t} className="chip">{t}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Project pipeline</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {carPipeline.map((step, i) => (
+                        <li key={step} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <div className="mt-4 text-sm leading-snug">{step}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Market profile</div>
+                    <div className="grid sm:grid-cols-2 matrix">
+                      {carMarketProfile.map((g) => (
+                        <div key={g.title} className="p-6">
+                          <h5 className="font-serif text-xl leading-tight">{g.title}</h5>
+                          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                            {g.items.map((i) => (
+                              <li key={i} className="rule-t pt-2 text-pretty">{i}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h4 className="font-serif text-3xl leading-tight">One governed source, two delivery layers</h4>
+                      <span className="label label-accent shrink-0">0 nulls</span>
+                    </div>
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                      The whole pipeline converges on a single warehouse-ready file —{" "}
+                      <span className="text-foreground">cars_clean.csv</span> — 15,850 rows, 14 columns,
+                      zero nulls. Cleaning and feature engineering happen upstream in Python, analytics are
+                      written in SQL against Snowflake, and every downstream consumer (Power BI and
+                      Streamlit) reads from the same governed source — so dashboards stay fast, consistent,
+                      and audit-ready.
+                    </p>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Top 8 business insights</div>
+                    <ul className="grid sm:grid-cols-2 matrix">
+                      {carInsights.map(([title, detail], i) => (
+                        <li key={title} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <h5 className="mt-3 font-serif text-lg leading-tight text-pretty">{title}</h5>
+                          <p className="mt-2 text-sm text-muted-foreground text-pretty">{detail}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Dataset schema — 14 columns</div>
+                    <dl className="grid sm:grid-cols-2 matrix">
+                      {carSchema.map(([col, type, desc]) => (
+                        <div key={col} className="p-5">
+                          <dt className="font-mono text-xs tracking-wider text-foreground">
+                            {col} <span className="opacity-50">· {type}</span>
+                          </dt>
+                          <dd className="mt-2 text-sm text-muted-foreground text-pretty">{desc}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Business recommendations</div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 matrix">
+                      {carRecommendations.map((r) => (
+                        <div key={r.group} className="p-6">
+                          <h5 className="font-serif text-xl leading-tight">{r.group}</h5>
+                          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                            {r.items.map((i) => (
+                              <li key={i} className="rule-t pt-2 text-pretty">{i}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
+                    <a
+                      href="https://caregyptodc011.streamlit.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-solid sheen"
+                    >
+                      <ArrowUpRight className="w-3.5 h-3.5" /> Open Live App
+                    </a>
+                    <a
+                      href="https://github.com/MohammedAhmed-01/Used_Car_Egypt_ODC"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost"
+                    >
+                      <Github className="w-3.5 h-3.5" /> View on GitHub
+                    </a>
+                    <button onClick={() => setActiveProject(null)} className="btn-ghost">
+                      Close
+                    </button>
+                  </div>
+                </div>
+              ) : activeData.num === "03" ? (
                 /* ViraLens case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
