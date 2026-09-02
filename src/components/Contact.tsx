@@ -12,8 +12,8 @@ const channels = [
     value: "mohammedsalahemam01@gmail.com",
     href: "mailto:mohammedsalahemam01@gmail.com",
     icon: Mail,
-  },
-{
+},
+  {
     num: "02",
     label: "WhatsApp",
     value: "+20 115 427 4602",
