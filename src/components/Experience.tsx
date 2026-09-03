@@ -16,8 +16,8 @@ const experiences = [
       "Covered predictive analysis fundamentals, automated data analysis workflows, and presented data-driven insights",
     ],
   },
-  {
-num: "02",
+{
+    num: "02",
     title: "Huawei Big Data Associate (H13-711)",
     company: "Egyptian Talents Academy (ETA) — NTI & Huawei Egypt",
     location: "Cairo, Egypt",
@@ -30,8 +30,8 @@ num: "02",
       "Preparing for the Huawei Big Data Associate (H13-711) certification exam",
     ],
   },
-  {
-num: "03",
+{
+    num: "03",
     title: "Advanced Data Analytics — Summer Training",
     company: "MCIT Initiative — NTI & ITIDA",
     location: "Cairo, Egypt",
@@ -44,8 +44,8 @@ num: "03",
       "Presented findings and recommendations from real-world business scenarios",
     ],
   },
-  {
-num: "04",
+{
+    num: "04",
     title: "Data Engineering Track",
     company: "Digital Egypt Pioneers Initiative (DEPI)",
     location: "Cairo, Egypt",
@@ -58,8 +58,8 @@ num: "04",
       "Applied best practices in data modeling, pipeline orchestration, and data quality assurance",
     ],
   },
-  {
-num: "05",
+{
+    num: "05",
     title: "IBM Data Engineering Professional Certificate",
     company: "Coursera — IBM",
     location: "Online",
