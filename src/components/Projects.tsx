@@ -424,6 +424,64 @@ const carRecommendations = [
   },
 ];
 
+const usStocksStack = [
+  "Apache Kafka",
+  "Apache Spark",
+  "Spark Structured Streaming",
+  "MinIO",
+  "SparkSQL",
+  "PostgreSQL",
+  "Power BI",
+  "Apache Airflow",
+  "Docker",
+  "Python",
+  "ML / XGBoost",
+  "RAG + GenAI",
+];
+
+const usStocksPipeline = [
+  "Kaggle — historical US stock data ingestion",
+  "Kafka 3-broker KRaft cluster",
+  "Spark Structured Streaming",
+  "MinIO Parquet data lake",
+  "SparkSQL distributed analytics",
+  "PostgreSQL analytical serving layer",
+  "Power BI dashboards & insights",
+  "Airflow orchestration + ML + RAG + Docker",
+];
+
+const usStocksArchitecture = [
+  { layer: "Data Source", detail: "Kaggle — Historical US Stock Data" },
+  { layer: "Event Streaming", detail: "Apache Kafka 3-broker KRaft cluster" },
+  { layer: "Distributed Processing", detail: "Apache Spark Structured Streaming" },
+  { layer: "Data Storage", detail: "MinIO Parquet data lake" },
+  { layer: "Analytics", detail: "SparkSQL distributed analytics" },
+  { layer: "Data Serving", detail: "PostgreSQL analytical serving layer" },
+  { layer: "Business Intelligence", detail: "Power BI dashboards & insights" },
+];
+
+const usStocksSupporting = [
+  { layer: "Orchestration", detail: "Apache Airflow — pipeline scheduling & monitoring" },
+  { layer: "Machine Learning", detail: "5-day forward-return modeling" },
+  { layer: "GenAI", detail: "RAG + GenAI layer for natural-language data exploration" },
+  { layer: "Containerization", detail: "Docker multi-service environment" },
+];
+
+const usStocksScale = [
+  ["Total data volume", "~20 GB"],
+  ["Stock data files", "6,000+"],
+  ["Ticker universe", "6,600+"],
+  ["Kafka cluster", "3-broker KRaft"],
+  ["Processing mode", "Streaming + distributed analytics"],
+];
+
+const usStocksLearnings = [
+  "End-to-end data platforms are defined by integration, not by any single tool in isolation",
+  "Storage format (Parquet) and the serving layer (PostgreSQL) directly shape dashboard performance",
+  "Orchestration and containerization keep complex, multi-service pipelines reproducible",
+  "ML and GenAI layers are only trustworthy when they read from clean, well-modeled data",
+];
+
 const easeOut: Easing = [0.16, 1, 0.3, 1];
 
 const Projects = () => {
