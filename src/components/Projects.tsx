@@ -16,6 +16,16 @@ type Project = {
 const projects: Project[] = [
   {
     num: "01",
+    title: "US Stocks Big Data Platform (20 GB)",
+    description:
+      "Built an end-to-end US Stocks Big Data Platform connecting event streaming, distributed processing, a MinIO Parquet data lake, SparkSQL analytics, a PostgreSQL serving layer, Power BI dashboards, Airflow orchestration, ML forward-return modeling, and a RAG/GenAI layer — all running in a Dockerized multi-service environment.",
+    tags: ["Kafka", "Spark", "MinIO", "PostgreSQL", "Airflow", "Power BI", "ML", "GenAI"],
+    github: "https://github.com/MohammedAhmed-01/Real-Time_US-Stocks_Data_Pipeline",
+    type: "Big Data Platform",
+    hasDetails: true,
+  },
+  {
+    num: "02",
     title: "DataDose — Clinical Decision Intelligence Platform",
     description:
       "Built a real-time prescription analytics pipeline with Kafka, PySpark on Databricks, and Snowflake. Designed a dimensional warehouse with SCD Type 2, patient tokenization, and Neo4j clinical knowledge integration, surfaced through Power BI dashboards tracking drug interactions, prescription trends, and operational KPIs.",
@@ -25,7 +35,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "02",
+    num: "03",
     title: "Egypt Real Estate 2026 — End-to-End Analytics",
     description:
       "Analyzed 39,713 property listings end to end — engineered price per sqm, amenity count, and furnishing indicators, trained Random Forest, XGBoost, and Logistic Regression pipelines, applied TF-IDF, LDA, and sentiment analysis to listing text, and modeled a star-schema Power BI dataset with DAX time intelligence plus Tableau geospatial and rental-yield views.",
@@ -35,18 +45,17 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "03",
+    num: "04",
     title: "Global COVID-19 Pandemic Analysis — ViraLens",
     description:
       "Built an end-to-end COVID-19 analytics pipeline on 395K+ rows from Our World in Data — context-aware missing-value handling, per-capita and rate feature engineering, four analysis notebooks, and a modular Plotly Dash dashboard covering 13 chart types with 8+ interactive components, plus Power BI and Streamlit variants.",
     tags: ["Python", "Pandas", "Plotly Dash", "Power BI", "Streamlit", "Time Series", "Feature Engineering"],
-
     github: "https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis",
     type: "Data Analytics",
     hasDetails: true,
   },
-{
-    num: "04",
+  {
+    num: "05",
     title: "Egypt Used Car Market — End-to-End Analytics",
     description:
       "Built an end-to-end market intelligence pipeline on 15,850 Egyptian used-car listings across 27 governorates and 45+ brands — scraped, cleaned to zero nulls, engineered into warehouse-ready data, loaded into Snowflake, and surfaced through SQL analytics, a Power BI dashboard, and a deployed Streamlit app covering pricing, geographic, inventory, and consumer-market insights.",
@@ -56,7 +65,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "05",
+    num: "06",
     title: "Customer Churn Analysis — Telecom Industry",
     description:
       "Built a complete data pipeline for telecom churn analysis — ingested raw customer data, cleaned and transformed it using Python & Pandas, engineered predictive features, and delivered statistical insights to identify key churn drivers.",
@@ -65,7 +74,7 @@ const projects: Project[] = [
     type: "ETL Pipeline",
   },
   {
-    num: "06",
+    num: "07",
     title: "Hospital Healthcare Analytics Dashboard",
     description:
       "Designed an interactive Power BI dashboard analyzing hospital operations and financials. Transformed raw healthcare data using Power Query, built DAX measures for KPIs, and delivered actionable insights on patient flow and departmental performance.",
@@ -74,7 +83,7 @@ const projects: Project[] = [
     type: "BI Dashboard",
   },
   {
-    num: "07",
+    num: "08",
     title: "Used Car Price Prediction — ML Regression",
     description:
       "Built a data pipeline for used car price prediction — cleaned and transformed raw listings data, engineered features from structured datasets, and trained regression models to deliver pricing insights.",
