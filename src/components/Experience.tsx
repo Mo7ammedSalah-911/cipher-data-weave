@@ -4,6 +4,21 @@ import { Section, SectionHeading } from "./Editorial";
 const experiences = [
   {
     num: "01",
+    title: "Data Analyst — iCareer",
+    company: "Digitera Program · Data Analysis Track (iCareer × EraaSoft)",
+    location: "Cairo, Egypt · Remote",
+    period: "Sep 2026 – Present",
+    stage: "Workforce Analytics",
+    highlights: [
+      "Selected for the Digitera Program – Data Analysis Track, delivered by iCareer × EraaSoft",
+      "Developing hands-on expertise in SQL, Python, Data Analysis, Data Visualization, and Business Intelligence",
+      "Working with real-world datasets to perform data cleaning, analysis, visualization, and insight generation",
+      "Translating analytical findings into meaningful business insights and data-driven decisions",
+      "Strengthening technical and professional skills through project-based training and career coaching",
+    ],
+  },
+  {
+    num: "02",
     title: "Data Analysis Using AI — Internship",
     company: "Orange Digital Center (ODC) Egypt, in collaboration with Instant",
     location: "Dokki, Giza, Egypt · On-site",
@@ -16,26 +31,29 @@ const experiences = [
       "Covered predictive analysis fundamentals, automated data analysis workflows, and presented data-driven insights",
     ],
   },
-{
-    num: "02",
-    title: "Huawei Big Data Associate (H13-711)",
-    company: "Egyptian Talents Academy (ETA) — NTI & Huawei Egypt",
+  {
+    num: "03",
+    title: "Big Data Engineer — NTI / Huawei Egypt",
+    company: "National Telecommunication Institute (NTI) / Huawei Egypt",
     location: "Cairo, Egypt",
-    period: "2026 — In Progress",
+    period: "Aug 2026 – Present",
     stage: "Big Data",
     highlights: [
-      "Training on Hadoop, HDFS, MapReduce, YARN, Hive, HBase, Spark, Flink, Kafka, Flume, Elasticsearch, and ZooKeeper",
-      "Applied distributed storage and batch/stream processing patterns on large-scale clusters",
-      "Worked with NoSQL databases and modern large-scale data architectures",
-      "Preparing for the Huawei Big Data Associate (H13-711) certification exam",
+      "Developing practical knowledge of enterprise Big Data architectures and distributed data processing as part of the Huawei Certified Big Data Associate (H13-711) program",
+      "Building hands-on knowledge across the Hadoop ecosystem, including HDFS, YARN, MapReduce, Hive, and HBase",
+      "Developing practical understanding of distributed processing technologies including Apache Spark and Flink",
+      "Exploring streaming and messaging technologies including Kafka and Flume for high-throughput data workflows",
+      "Studying distributed storage, NoSQL databases, search technologies, and scalable data architectures",
+      "Built the US Stocks Big Data Platform (20 GB) capstone project — a Kafka + Spark streaming pipeline feeding a MinIO Parquet lake, SparkSQL analytics, PostgreSQL serving layer, Power BI dashboards, Airflow orchestration, ML forward-return modeling, and a RAG/GenAI layer, all containerized with Docker",
+      "Preparing for the Huawei Certified Big Data Associate (H13-711) examination",
     ],
   },
-{
-    num: "03",
+  {
+    num: "04",
     title: "Advanced Data Analytics — Summer Training",
     company: "MCIT Initiative — NTI & ITIDA",
     location: "Cairo, Egypt",
-    period: "Jul 2026 — Aug 2026",
+    period: "Jul 2026 – Aug 2026",
     stage: "Analytics",
     highlights: [
       "Applied Python, R, Power BI, Tableau, and Excel across end-to-end analytics case studies",
@@ -44,12 +62,12 @@ const experiences = [
       "Presented findings and recommendations from real-world business scenarios",
     ],
   },
-{
-    num: "04",
+  {
+    num: "05",
     title: "Data Engineering Track",
     company: "Digital Egypt Pioneers Initiative (DEPI)",
     location: "Cairo, Egypt",
-    period: "Dec 2025 — Jul 2026",
+    period: "Dec 2025 – Jul 2026",
     stage: "Production",
     highlights: [
       "Designed and maintained ETL/ELT pipelines supporting analytics platforms and enterprise reporting",
@@ -58,12 +76,12 @@ const experiences = [
       "Applied best practices in data modeling, pipeline orchestration, and data quality assurance",
     ],
   },
-{
-    num: "05",
+  {
+    num: "06",
     title: "IBM Data Engineering Professional Certificate",
     company: "Coursera — IBM",
     location: "Online",
-    period: "Dec 2025 — Present",
+    period: "Dec 2025 – Present",
     stage: "Processing",
     highlights: [
       "Built ETL pipelines with Python and SQL for ingestion, transformation, and loading",
@@ -73,11 +91,11 @@ const experiences = [
     ],
   },
   {
-num: "06",
+    num: "07",
     title: "Business Intelligence — Summer Training",
     company: "Information Technology Institute (ITI)",
     location: "Cairo, Egypt",
-    period: "Sep 2025 — Oct 2025",
+    period: "Sep 2025 – Oct 2025",
     stage: "Reporting",
     highlights: [
       "Developed interactive dashboards in Power BI and Tableau to visualize business KPIs",
@@ -87,7 +105,6 @@ num: "06",
     ],
   },
 ];
-
 
 const Experience = () => {
   return (
