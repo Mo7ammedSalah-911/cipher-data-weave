@@ -16,6 +16,16 @@ type Project = {
 const projects: Project[] = [
   {
     num: "01",
+    title: "US Stocks Big Data Platform (20 GB)",
+    description:
+      "Built an end-to-end US Stocks Big Data Platform connecting event streaming, distributed processing, a MinIO Parquet data lake, SparkSQL analytics, a PostgreSQL serving layer, Power BI dashboards, Airflow orchestration, ML forward-return modeling, and a RAG/GenAI layer — all running in a Dockerized multi-service environment.",
+    tags: ["Kafka", "Spark", "MinIO", "PostgreSQL", "Airflow", "Power BI", "ML", "GenAI"],
+    github: "https://github.com/MohammedAhmed-01/Real-Time_US-Stocks_Data_Pipeline",
+    type: "Big Data Platform",
+    hasDetails: true,
+  },
+  {
+    num: "02",
     title: "DataDose — Clinical Decision Intelligence Platform",
     description:
       "Built a real-time prescription analytics pipeline with Kafka, PySpark on Databricks, and Snowflake. Designed a dimensional warehouse with SCD Type 2, patient tokenization, and Neo4j clinical knowledge integration, surfaced through Power BI dashboards tracking drug interactions, prescription trends, and operational KPIs.",
@@ -25,7 +35,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "02",
+    num: "03",
     title: "Egypt Real Estate 2026 — End-to-End Analytics",
     description:
       "Analyzed 39,713 property listings end to end — engineered price per sqm, amenity count, and furnishing indicators, trained Random Forest, XGBoost, and Logistic Regression pipelines, applied TF-IDF, LDA, and sentiment analysis to listing text, and modeled a star-schema Power BI dataset with DAX time intelligence plus Tableau geospatial and rental-yield views.",
@@ -35,18 +45,17 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "03",
+    num: "04",
     title: "Global COVID-19 Pandemic Analysis — ViraLens",
     description:
       "Built an end-to-end COVID-19 analytics pipeline on 395K+ rows from Our World in Data — context-aware missing-value handling, per-capita and rate feature engineering, four analysis notebooks, and a modular Plotly Dash dashboard covering 13 chart types with 8+ interactive components, plus Power BI and Streamlit variants.",
     tags: ["Python", "Pandas", "Plotly Dash", "Power BI", "Streamlit", "Time Series", "Feature Engineering"],
-
     github: "https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis",
     type: "Data Analytics",
     hasDetails: true,
   },
-{
-    num: "04",
+  {
+    num: "05",
     title: "Egypt Used Car Market — End-to-End Analytics",
     description:
       "Built an end-to-end market intelligence pipeline on 15,850 Egyptian used-car listings across 27 governorates and 45+ brands — scraped, cleaned to zero nulls, engineered into warehouse-ready data, loaded into Snowflake, and surfaced through SQL analytics, a Power BI dashboard, and a deployed Streamlit app covering pricing, geographic, inventory, and consumer-market insights.",
@@ -56,7 +65,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "05",
+    num: "06",
     title: "Customer Churn Analysis — Telecom Industry",
     description:
       "Built a complete data pipeline for telecom churn analysis — ingested raw customer data, cleaned and transformed it using Python & Pandas, engineered predictive features, and delivered statistical insights to identify key churn drivers.",
@@ -65,7 +74,7 @@ const projects: Project[] = [
     type: "ETL Pipeline",
   },
   {
-    num: "06",
+    num: "07",
     title: "Hospital Healthcare Analytics Dashboard",
     description:
       "Designed an interactive Power BI dashboard analyzing hospital operations and financials. Transformed raw healthcare data using Power Query, built DAX measures for KPIs, and delivered actionable insights on patient flow and departmental performance.",
@@ -74,7 +83,7 @@ const projects: Project[] = [
     type: "BI Dashboard",
   },
   {
-    num: "07",
+    num: "08",
     title: "Used Car Price Prediction — ML Regression",
     description:
       "Built a data pipeline for used car price prediction — cleaned and transformed raw listings data, engineered features from structured datasets, and trained regression models to deliver pricing insights.",
@@ -424,6 +433,64 @@ const carRecommendations = [
   },
 ];
 
+const usStocksStack = [
+  "Apache Kafka",
+  "Apache Spark",
+  "Spark Structured Streaming",
+  "MinIO",
+  "SparkSQL",
+  "PostgreSQL",
+  "Power BI",
+  "Apache Airflow",
+  "Docker",
+  "Python",
+  "ML / XGBoost",
+  "RAG + GenAI",
+];
+
+const usStocksPipeline = [
+  "Kaggle — historical US stock data ingestion",
+  "Kafka 3-broker KRaft cluster",
+  "Spark Structured Streaming",
+  "MinIO Parquet data lake",
+  "SparkSQL distributed analytics",
+  "PostgreSQL analytical serving layer",
+  "Power BI dashboards & insights",
+  "Airflow orchestration + ML + RAG + Docker",
+];
+
+const usStocksArchitecture = [
+  { layer: "Data Source", detail: "Kaggle — Historical US Stock Data" },
+  { layer: "Event Streaming", detail: "Apache Kafka 3-broker KRaft cluster" },
+  { layer: "Distributed Processing", detail: "Apache Spark Structured Streaming" },
+  { layer: "Data Storage", detail: "MinIO Parquet data lake" },
+  { layer: "Analytics", detail: "SparkSQL distributed analytics" },
+  { layer: "Data Serving", detail: "PostgreSQL analytical serving layer" },
+  { layer: "Business Intelligence", detail: "Power BI dashboards & insights" },
+];
+
+const usStocksSupporting = [
+  { layer: "Orchestration", detail: "Apache Airflow — pipeline scheduling & monitoring" },
+  { layer: "Machine Learning", detail: "5-day forward-return modeling" },
+  { layer: "GenAI", detail: "RAG + GenAI layer for natural-language data exploration" },
+  { layer: "Containerization", detail: "Docker multi-service environment" },
+];
+
+const usStocksScale = [
+  ["Total data volume", "~20 GB"],
+  ["Stock data files", "6,000+"],
+  ["Ticker universe", "6,600+"],
+  ["Kafka cluster", "3-broker KRaft"],
+  ["Processing mode", "Streaming + distributed analytics"],
+];
+
+const usStocksLearnings = [
+  "End-to-end data platforms are defined by integration, not by any single tool in isolation",
+  "Storage format (Parquet) and the serving layer (PostgreSQL) directly shape dashboard performance",
+  "Orchestration and containerization keep complex, multi-service pipelines reproducible",
+  "ML and GenAI layers are only trustworthy when they read from clean, well-modeled data",
+];
+
 const easeOut: Easing = [0.16, 1, 0.3, 1];
 
 const Projects = () => {
@@ -546,7 +613,123 @@ const Projects = () => {
                 <X className="w-4 h-4" />
               </button>
 
-{activeData.num === "04" ? (
+{activeData.num === "01" ? (
+                /* US Stocks Big Data Platform case study */
+                <div className="p-6 sm:p-12 space-y-14">
+                  <header>
+                    <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
+                      <span className="label">
+                        <span className="label-accent">Case study</span>
+                        <span className="mx-2 opacity-40">/</span>Big Data Platform
+                      </span>
+                      <span className="label hidden sm:inline">2026</span>
+                    </div>
+                    <h3 className="display-xl mt-6 text-[clamp(2rem,5.5vw,4rem)] max-w-[16ch]">
+                      US Stocks Big Data Platform <span className="italic-accent">(20 GB)</span>
+                    </h3>
+                    <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground max-w-2xl text-pretty">
+                      From 20 GB of market data to a complete Big Data Platform. This capstone project connects
+                      streaming, distributed processing, storage, analytics, orchestration, machine learning, and
+                      Generative AI into one reproducible pipeline — built as part of the Big Data Engineer certification
+                      program at NTI / Huawei Egypt.
+                    </p>
+                  </header>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Scale</div>
+                    <dl className="grid sm:grid-cols-3 lg:grid-cols-5 matrix">
+                      {usStocksScale.map(([k, v]) => (
+                        <div key={k} className="p-5">
+                          <dt className="label">{k}</dt>
+                          <dd className="font-serif text-lg mt-3 leading-tight">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Architecture</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {usStocksArchitecture.map((a, i) => (
+                        <li key={a.layer} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <h5 className="mt-4 font-serif text-lg leading-tight">{a.layer}</h5>
+                          <p className="mt-2 text-sm text-muted-foreground text-pretty">{a.detail}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Supporting layers</div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {usStocksSupporting.map((s) => (
+                        <div key={s.layer} className="p-5">
+                          <h5 className="font-serif text-lg leading-tight">{s.layer}</h5>
+                          <p className="mt-2 text-sm text-muted-foreground text-pretty">{s.detail}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Tech stack</div>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {usStocksStack.map((t) => (
+                        <span key={t} className="chip">{t}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Project pipeline</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {usStocksPipeline.map((step, i) => (
+                        <li key={step} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <div className="mt-4 text-sm leading-snug">{step}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h4 className="font-serif text-3xl leading-tight">From raw market data to served insight</h4>
+                      <span className="label label-accent shrink-0">End-to-end</span>
+                    </div>
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                      The platform shows how individual technologies become useful only when wired together: Kafka
+                      moves events, Spark processes them at scale, MinIO stores Parquet efficiently, PostgreSQL serves
+                      analysts, Power BI visualizes KPIs, Airflow keeps everything on schedule, and Docker makes the
+                      entire environment portable.
+                    </p>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">What I learned</div>
+                    <ul className="grid sm:grid-cols-2 matrix">
+                      {usStocksLearnings.map((l) => (
+                        <li key={l} className="p-5 text-sm text-muted-foreground text-pretty">{l}</li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
+                    <a
+                      href="https://github.com/MohammedAhmed-01/Real-Time_US-Stocks_Data_Pipeline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-solid sheen"
+                    >
+                      <Github className="w-3.5 h-3.5" /> View on GitHub
+                    </a>
+                    <button onClick={() => setActiveProject(null)} className="btn-ghost">
+                      Close
+                    </button>
+                  </div>
+                </div>
+              ) : activeData.num === "05" ? (
                 /* Egypt Used Car Market case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
@@ -727,7 +910,7 @@ const Projects = () => {
                     </button>
                   </div>
                 </div>
-              ) : activeData.num === "03" ? (
+              ) : activeData.num === "04" ? (
                 /* ViraLens case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
@@ -978,7 +1161,7 @@ const Projects = () => {
                     </button>
                   </div>
                 </div>
-              ) : activeData.num === "02" ? (
+              ) : activeData.num === "03" ? (
                 /* Egypt Real Estate 2026 case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
