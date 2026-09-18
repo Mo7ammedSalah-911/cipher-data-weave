@@ -613,7 +613,123 @@ const Projects = () => {
                 <X className="w-4 h-4" />
               </button>
 
-{activeData.num === "04" ? (
+{activeData.num === "01" ? (
+                /* US Stocks Big Data Platform case study */
+                <div className="p-6 sm:p-12 space-y-14">
+                  <header>
+                    <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
+                      <span className="label">
+                        <span className="label-accent">Case study</span>
+                        <span className="mx-2 opacity-40">/</span>Big Data Platform
+                      </span>
+                      <span className="label hidden sm:inline">2026</span>
+                    </div>
+                    <h3 className="display-xl mt-6 text-[clamp(2rem,5.5vw,4rem)] max-w-[16ch]">
+                      US Stocks Big Data Platform <span className="italic-accent">(20 GB)</span>
+                    </h3>
+                    <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground max-w-2xl text-pretty">
+                      From 20 GB of market data to a complete Big Data Platform. This capstone project connects
+                      streaming, distributed processing, storage, analytics, orchestration, machine learning, and
+                      Generative AI into one reproducible pipeline — built as part of the Big Data Engineer certification
+                      program at NTI / Huawei Egypt.
+                    </p>
+                  </header>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Scale</div>
+                    <dl className="grid sm:grid-cols-3 lg:grid-cols-5 matrix">
+                      {usStocksScale.map(([k, v]) => (
+                        <div key={k} className="p-5">
+                          <dt className="label">{k}</dt>
+                          <dd className="font-serif text-lg mt-3 leading-tight">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Architecture</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {usStocksArchitecture.map((a, i) => (
+                        <li key={a.layer} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <h5 className="mt-4 font-serif text-lg leading-tight">{a.layer}</h5>
+                          <p className="mt-2 text-sm text-muted-foreground text-pretty">{a.detail}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Supporting layers</div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {usStocksSupporting.map((s) => (
+                        <div key={s.layer} className="p-5">
+                          <h5 className="font-serif text-lg leading-tight">{s.layer}</h5>
+                          <p className="mt-2 text-sm text-muted-foreground text-pretty">{s.detail}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Tech stack</div>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {usStocksStack.map((t) => (
+                        <span key={t} className="chip">{t}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Project pipeline</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {usStocksPipeline.map((step, i) => (
+                        <li key={step} className="p-5">
+                          <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                          <div className="mt-4 text-sm leading-snug">{step}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h4 className="font-serif text-3xl leading-tight">From raw market data to served insight</h4>
+                      <span className="label label-accent shrink-0">End-to-end</span>
+                    </div>
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                      The platform shows how individual technologies become useful only when wired together: Kafka
+                      moves events, Spark processes them at scale, MinIO stores Parquet efficiently, PostgreSQL serves
+                      analysts, Power BI visualizes KPIs, Airflow keeps everything on schedule, and Docker makes the
+                      entire environment portable.
+                    </p>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">What I learned</div>
+                    <ul className="grid sm:grid-cols-2 matrix">
+                      {usStocksLearnings.map((l) => (
+                        <li key={l} className="p-5 text-sm text-muted-foreground text-pretty">{l}</li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
+                    <a
+                      href="https://github.com/MohammedAhmed-01/Real-Time_US-Stocks_Data_Pipeline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-solid sheen"
+                    >
+                      <Github className="w-3.5 h-3.5" /> View on GitHub
+                    </a>
+                    <button onClick={() => setActiveProject(null)} className="btn-ghost">
+                      Close
+                    </button>
+                  </div>
+                </div>
+              ) : activeData.num === "05" ? (
                 /* Egypt Used Car Market case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
@@ -794,7 +910,7 @@ const Projects = () => {
                     </button>
                   </div>
                 </div>
-              ) : activeData.num === "03" ? (
+              ) : activeData.num === "04" ? (
                 /* ViraLens case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
@@ -1045,7 +1161,7 @@ const Projects = () => {
                     </button>
                   </div>
                 </div>
-              ) : activeData.num === "02" ? (
+              ) : activeData.num === "03" ? (
                 /* Egypt Real Estate 2026 case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
