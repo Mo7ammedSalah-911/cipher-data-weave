@@ -16,16 +16,16 @@ const channels = [
   {
     num: "02",
     label: "WhatsApp",
-    value: "+20 115 427 4602",
-    href: "https://wa.me/201154274602",
+    value: "+20 112 107 4460",
+    href: "https://wa.me/201121074460",
     icon: MessageCircle,
     external: true,
   },
   {
     num: "03",
     label: "Phone",
-    value: "+20 115 427 4602",
-    href: "tel:+201154274602",
+    value: "+20 112 107 4460",
+    href: "tel:+201121074460",
     icon: Phone,
   },
   {
@@ -135,7 +135,7 @@ const Contact = () => {
           </Magnetic>
           <Magnetic strength={0.15}>
 <a
-              href="https://wa.me/201154274602"
+              href="https://wa.me/201121074460"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost"
