@@ -46,7 +46,7 @@ const technical: Credential[] = [
     num: "04",
     title: "IBM Data Engineering Professional Certificate",
     issuer: "Coursera — IBM",
-    period: "Dec 2025 — Present",
+    period: "Dec 2025 — Sep 2026",
     status: "Completed",
     description:
       "Production-grade ETL pipelines, relational and NoSQL systems, warehousing, and batch/streaming architectures.",

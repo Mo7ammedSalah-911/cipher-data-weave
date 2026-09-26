@@ -7,7 +7,7 @@ const experiences = [
     title: "Data Analyst — iCareer",
     company: "Digitera Program · Data Analysis Track (iCareer × EraaSoft)",
     location: "Cairo, Egypt · Remote",
-    period: "Sep 2026 – Present",
+    period: "Sep 2026",
     stage: "Workforce Analytics",
     highlights: [
       "Selected for the Digitera Program – Data Analysis Track, delivered by iCareer × EraaSoft",
@@ -36,7 +36,7 @@ const experiences = [
     title: "Big Data Engineer — NTI / Huawei Egypt",
     company: "National Telecommunication Institute (NTI) / Huawei Egypt",
     location: "Cairo, Egypt",
-    period: "Aug 2026 – Present",
+    period: "Aug 2026 – Sep 2026",
     stage: "Big Data",
     highlights: [
       "Developing practical knowledge of enterprise Big Data architectures and distributed data processing as part of the Huawei Certified Big Data Associate (H13-711) program",
@@ -45,7 +45,7 @@ const experiences = [
       "Exploring streaming and messaging technologies including Kafka and Flume for high-throughput data workflows",
       "Studying distributed storage, NoSQL databases, search technologies, and scalable data architectures",
       "Built the US Stocks Big Data Platform (20 GB) capstone project — a Kafka + Spark streaming pipeline feeding a MinIO Parquet lake, SparkSQL analytics, PostgreSQL serving layer, Power BI dashboards, Airflow orchestration, ML forward-return modeling, and a RAG/GenAI layer, all containerized with Docker",
-      "Preparing for the Huawei Certified Big Data Associate (H13-711) examination",
+      "Completed the Huawei Certified Big Data Associate (H13-711) certification program",
     ],
   },
   {
@@ -81,7 +81,7 @@ const experiences = [
     title: "IBM Data Engineering Professional Certificate",
     company: "Coursera — IBM",
     location: "Online",
-    period: "Dec 2025 – Present",
+    period: "Dec 2025 – Sep 2026",
     stage: "Processing",
     highlights: [
       "Built ETL pipelines with Python and SQL for ingestion, transformation, and loading",
