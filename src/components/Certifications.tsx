@@ -17,7 +17,7 @@ const technical: Credential[] = [
     title: "Huawei Big Data Associate (H13-711)",
     issuer: "Egyptian Talents Academy (ETA) — NTI & Huawei Egypt",
     period: "2026",
-    status: "In Progress",
+    status: "Completed",
     description:
       "Distributed storage, batch and stream processing, NoSQL databases, and large-scale data architecture on the Huawei big data stack.",
     tags: ["Hadoop", "HDFS", "MapReduce", "YARN", "Hive", "HBase", "Spark", "Flink", "Kafka", "Flume", "Elasticsearch", "ZooKeeper"],
@@ -37,7 +37,7 @@ const technical: Credential[] = [
     title: "Data Engineering Track",
     issuer: "Digital Egypt Pioneers Initiative (DEPI)",
     period: "Dec 2025 — Jul 2026",
-    status: "In Progress",
+    status: "Completed",
     description:
       "ETL/ELT pipeline design, relational schema optimization, data modeling, and orchestration best practices at scale.",
     tags: ["Python", "Pandas", "Advanced SQL", "Data Modeling", "Orchestration"],
@@ -47,7 +47,7 @@ const technical: Credential[] = [
     title: "IBM Data Engineering Professional Certificate",
     issuer: "Coursera — IBM",
     period: "Dec 2025 — Present",
-    status: "In Progress",
+    status: "Completed",
     description:
       "Production-grade ETL pipelines, relational and NoSQL systems, warehousing, and batch/streaming architectures.",
     tags: ["Python", "SQL", "Spark", "Hadoop", "Airflow", "Kafka"],
