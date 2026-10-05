@@ -36,7 +36,7 @@ interface SectionHeadingProps {
  * serif display title beneath. Used across all sections for rhythm.
  */
 export const SectionHeading = ({ num, label, title, note }: SectionHeadingProps) => (
-  <div className="mb-12 lg:mb-16">
+  <div className="section-heading mb-12 lg:mb-16">
     <Reveal>
       <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
         <span className="label">
@@ -48,7 +48,11 @@ export const SectionHeading = ({ num, label, title, note }: SectionHeadingProps)
       </div>
     </Reveal>
     <Reveal delay={0.08}>
-      <><h2 className="display-xl mt-6 text-[clamp(2.25rem,6vw,4.75rem)] max-w-[16ch]">{title}</h2><div className="rule-signal mt-6 max-w-[10rem]" /></>
+      <div className="relative">
+        <span className="section-heading-echo" aria-hidden="true">{num}</span>
+        <h2 className="display-xl relative mt-6 text-[clamp(2.25rem,6vw,4.75rem)] max-w-[16ch]">{title}</h2>
+        <div className="rule-signal mt-6 max-w-[10rem]" />
+      </div>
     </Reveal>
   </div>
 );
@@ -62,7 +66,8 @@ export const Section = ({
   children: ReactNode;
   className?: string;
 }) => (
-  <section id={id} className={`relative rule-t py-20 lg:py-32 ${className}`}>
+  <section id={id} className={`portfolio-section relative rule-t py-20 lg:py-32 ${className}`}>
+    <div className="section-scan" aria-hidden="true" />
     <div className="shell">{children}</div>
   </section>
 );
