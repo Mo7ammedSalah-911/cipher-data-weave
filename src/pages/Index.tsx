@@ -9,10 +9,12 @@ import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { ScrollProgress } from "@/components/Interactions";
+import DataAtmosphere from "@/components/DataAtmosphere";
 
 const Index = () => {
   return (
     <div className="relative min-h-screen bg-background overflow-x-hidden">
+      <DataAtmosphere />
       <div className="grain" aria-hidden="true" />
       <ScrollProgress />
 

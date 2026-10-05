@@ -27,14 +27,12 @@ const socials = [
 
 const Hero = () => {
   return (
-    <section className="relative pt-28 pb-0 lg:pt-36 overflow-hidden">
-      {/* ambient signal auras */}
-      <div className="aura w-[38rem] h-[38rem] -top-40 -left-32" aria-hidden="true" />
-      <div
-        className="aura w-[28rem] h-[28rem] top-40 -right-24"
-        style={{ animationDelay: "-6s" }}
-        aria-hidden="true"
-      />
+    <section className="hero-stage relative pt-28 pb-0 lg:pt-36 overflow-hidden">
+      <div className="hero-signal-field" aria-hidden="true">
+        <span className="signal-coordinate signal-coordinate-a">DATA / 01</span>
+        <span className="signal-coordinate signal-coordinate-b">29.9870 N / 31.2118 E</span>
+        <span className="signal-coordinate signal-coordinate-c">PIPELINE STATUS — LIVE</span>
+      </div>
 
       {/* faint column rules — information architecture texture */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
@@ -131,16 +129,21 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.25, ease }}
-            className="lg:col-span-4 lg:pt-4"
+            whileHover={{ y: -6 }}
+            className="portrait-system lg:col-span-4 lg:pt-4"
           >
-            <div className="relative">
+            <div className="portrait-frame relative">
+              <div className="portrait-orbit portrait-orbit-outer" aria-hidden="true" />
+              <div className="portrait-orbit portrait-orbit-inner" aria-hidden="true" />
               <div className="absolute -top-3 -left-3 w-10 h-10 border-t border-l" style={{ borderColor: "var(--rule-strong)" }} />
               <div className="absolute -bottom-3 -right-3 w-10 h-10 border-b border-r" style={{ borderColor: "var(--rule-strong)" }} />
               <img
                 src={mohammedPhoto}
                 alt="Portrait of Mohammed Salah, Data Engineer and Data Analyst"
-                className="w-full aspect-[4/5] object-cover grayscale hover:grayscale-0 transition-[filter] duration-700"
+                className="portrait-image w-full aspect-[4/5] object-cover grayscale hover:grayscale-0 transition-[filter,transform] duration-700"
               />
+              <div className="portrait-scan" aria-hidden="true" />
+              <div className="absolute top-4 right-4 label label-accent portrait-readout">SCAN / MS-01</div>
             </div>
             <figcaption className="mt-3 flex items-baseline justify-between rule-t pt-3">
               <span className="label">Fig. 01 — Portrait</span>
@@ -155,15 +158,17 @@ const Hero = () => {
             <span className="label">Working pipeline</span>
             <span className="label">04 stages</span>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 matrix">
+          <div className="pipeline-track grid grid-cols-2 lg:grid-cols-4 matrix">
+            <div className="pipeline-pulse" aria-hidden="true" />
             {stages.map((s, i) => (
               <motion.div
                 key={s.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.7 + i * 0.08, duration: 0.6 }}
-                className="group p-5 lg:p-6 transition-colors hover:bg-surface"
+                className="pipeline-stage group relative p-5 lg:p-6 transition-colors hover:bg-surface"
               >
+                <span className="pipeline-node" aria-hidden="true" />
                 <div className="index-num">{s.id}</div>
                 <div className="mt-6 font-serif text-2xl leading-none">{s.label}</div>
                 <div className="label mt-2 group-hover:text-foreground transition-colors">{s.sub}</div>
