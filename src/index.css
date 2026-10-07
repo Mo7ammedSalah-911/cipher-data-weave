@@ -696,6 +696,7 @@
   height: 5px;
   background: var(--primary);
   animation: lifecycle-run 3.6s linear infinite;
+  animation-delay: var(--d, 0s);
 }
 
 @keyframes lifecycle-run {
