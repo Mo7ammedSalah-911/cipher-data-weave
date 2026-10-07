@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, X, Github } from "lucide-react";
 import { motion, AnimatePresence, type Easing } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "./Editorial";
+import ProjectFigure, { projectFigures } from "./ProjectFigure";
 
 type Project = {
   num: string;
@@ -526,7 +527,7 @@ const Projects = () => {
             } hover:bg-surface/50`}
           >
             {/* index rail */}
-            <div className="lg:col-span-3 flex lg:flex-col items-baseline lg:items-start gap-4 lg:gap-5">
+            <div className="lg:col-span-2 flex lg:flex-col items-baseline lg:items-start gap-4 lg:gap-5">
               <div className="flex items-baseline gap-3">
                 <span className="index-num">{project.num}</span>
                 <span className="label">{project.type}</span>
@@ -542,8 +543,13 @@ const Projects = () => {
               </a>
             </div>
 
+            {/* data figure — the visual proof for this project */}
+            <div className="lg:col-span-3 max-w-sm lg:max-w-none">
+              <ProjectFigure config={projectFigures[project.num]} />
+            </div>
+
             {/* title + copy */}
-            <div className="lg:col-span-9">
+            <div className="lg:col-span-7">
               <h3 className="font-serif text-[clamp(1.6rem,2.6vw,2.5rem)] leading-[1.08] max-w-[24ch] transition-colors group-hover:text-primary">
                 {project.title}
               </h3>
