@@ -627,6 +627,99 @@
   }
 }
 
+/* ── data figure plates (projects) ─────────────────────────── */
+.figure-plate {
+  position: relative;
+}
+
+.figure-canvas {
+  position: relative;
+  overflow: hidden;
+  padding: 4px 0;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  background:
+    linear-gradient(180deg, hsl(var(--surface) / 0.7), transparent 75%),
+    repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 40px);
+}
+
+.figure-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, hsl(var(--primary) / 0.14) 50%, transparent 65%);
+  transform: translateX(-102%);
+}
+
+.group\/figure:hover .figure-sweep {
+  animation: figure-sweep 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes figure-sweep {
+  to { transform: translateX(102%); }
+}
+
+/* ── impact strip (hero) ───────────────────────────────────── */
+.impact-cell {
+  position: relative;
+  padding: 1.25rem 1rem;
+}
+
+.impact-cell::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: var(--rule);
+}
+
+.impact-cell:last-child::after { display: none; }
+
+/* ── lifecycle diagram (about) ─────────────────────────────── */
+.lifecycle-link {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 16px;
+  height: 1px;
+  background: var(--rule);
+  align-self: center;
+}
+
+.lifecycle-link::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -4px;
+  width: 5px;
+  height: 5px;
+  background: var(--primary);
+  animation: lifecycle-run 3.6s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes lifecycle-run {
+  0% { left: -4px; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ── skill depth meter ─────────────────────────────────────── */
+.depth-seg {
+  display: block;
+  width: 7px;
+  height: 10px;
+  background: var(--border-strong);
+  opacity: 0.45;
+}
+
+.depth-seg[data-on="true"] {
+  background: var(--primary);
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -634,6 +727,7 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .figure-sweep, .lifecycle-link::after, .pipeline-pulse { display: none; }
 }
 
 @media (max-width: 767px) {

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { Section, SectionHeading, Reveal } from "./Editorial";
 
 const capabilities = [
@@ -7,7 +7,13 @@ const capabilities = [
   { num: "03", title: "Analytics", description: "Power BI & Tableau dashboards", tag: "Visualization" },
 ];
 
-const lifecycle = ["Collect", "Clean", "Transform", "Analyze", "Visualize"];
+const lifecycle = [
+  { num: "01", name: "Collect", tools: "APIs · SQL · Scrapers" },
+  { num: "02", name: "Clean", tools: "Pandas · Power Query" },
+  { num: "03", name: "Transform", tools: "Spark · SQL" },
+  { num: "04", name: "Analyze", tools: "Python · DAX" },
+  { num: "05", name: "Visualize", tools: "Power BI · Tableau" },
+];
 
 const About = () => {
   return (
@@ -49,16 +55,32 @@ const About = () => {
             </div>
           </Reveal>
 
-          {/* lifecycle as a typographic run */}
+          {/* lifecycle — a pipeline diagram with travelling signal */}
           <Reveal delay={0.14}>
-            <div className="mt-12 rule-t pt-5">
-              <div className="label mb-4">Workflow — full data lifecycle</div>
-              <ol className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+            <div className="mt-12 rule-t pt-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="label">Workflow — full data lifecycle</div>
+                <div className="label">05 stages</div>
+              </div>
+              <ol className="mt-7 flex flex-wrap items-start gap-y-8">
                 {lifecycle.map((step, i) => (
-                  <li key={step} className="flex items-baseline gap-3">
-                    <span className="font-serif text-xl sm:text-2xl">{step}</span>
+                  <li
+                    key={step.name}
+                    className="flex flex-1 min-w-[9.5rem] items-start gap-4 lg:gap-5"
+                  >
+                    <div className="group">
+                      <span className="index-num">{step.num}</span>
+                      <div className="mt-2 font-serif text-xl sm:text-2xl leading-none transition-colors group-hover:text-primary">
+                        {step.name}
+                      </div>
+                      <div className="label mt-2 whitespace-nowrap">{step.tools}</div>
+                    </div>
                     {i < lifecycle.length - 1 && (
-                      <span className="text-muted-foreground/40 text-sm">/</span>
+                      <span
+                        className="lifecycle-link"
+                        style={{ "--d": `${i * 0.6}s` } as CSSProperties}
+                        aria-hidden="true"
+                      />
                     )}
                   </li>
                 ))}
