@@ -726,6 +726,7 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .figure-sweep, .lifecycle-link::after, .pipeline-pulse { display: none; }
 }
 
 @media (max-width: 767px) {
