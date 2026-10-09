@@ -737,6 +737,105 @@
   opacity: 1;
 }
 
+/* ── signal readout (hero) ─────────────────────────────────── */
+/* split-flap odometer: column of 0-9 twice, 5% = one digit step */
+.odo { display: inline-flex; align-items: flex-start; }
+
+.odo-slot {
+  display: block;
+  height: 1.1em;
+  overflow: hidden;
+}
+
+.odo-col {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+  transition: transform 1.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.odo-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.1em;
+  line-height: 1;
+}
+
+.odo-static {
+  display: inline-block;
+  height: 1.1em;
+  line-height: 1.1;
+}
+
+/* hairline with a copper pulse travelling along it */
+.readout-wire {
+  position: relative;
+  height: 1px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.readout-wire::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -22%;
+  width: 22%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.9), transparent);
+  animation: wire-run 3.6s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes wire-run {
+  from { left: -22%; }
+  to { left: 100%; }
+}
+
+/* ruler ticks beneath the lead instrument */
+.readout-ruler {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 14px);
+  opacity: 0.7;
+}
+
+/* telemetry ticker */
+.readout-ticker {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ticker-run {
+  display: flex;
+  width: max-content;
+  animation: ticker-run 46s linear infinite;
+}
+
+.ticker-copy { display: flex; align-items: center; }
+
+.ticker-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 1.4rem;
+  white-space: nowrap;
+}
+
+.ticker-tag::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  background: hsl(var(--primary) / 0.85);
+  flex: none;
+}
+
+@keyframes ticker-run {
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -744,7 +843,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .figure-sweep, .lifecycle-link::after, .pipeline-pulse { display: none; }
+  .figure-sweep, .lifecycle-link::after, .pipeline-pulse, .readout-wire::after { display: none; }
+  .ticker-run { animation: none; }
 }
 
 @media (max-width: 767px) {
@@ -752,3 +852,4 @@
   .data-trace, .signal-coordinate-b, .signal-coordinate-c, .portrait-orbit { display: none; }
   .section-heading-echo { font-size: 5rem; top: -1rem; }
 }
+
