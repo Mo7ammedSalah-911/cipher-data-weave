@@ -131,7 +131,8 @@ const Experience = () => {
             className="group rule-b py-10 lg:py-14 grid lg:grid-cols-12 gap-y-6 lg:gap-x-12"
           >
             {/* meta rail */}
-            <div className="lg:col-span-4 xl:col-span-3">
+            <div className="lg:col-span-4 xl:col-span-3 lg:pl-7 relative">
+              <span className="stage-marker" aria-hidden="true" />
               <div className="flex items-baseline gap-4">
                 <span className="index-num">{exp.num}</span>
                 <span className="label">{exp.stage}</span>
@@ -151,9 +152,9 @@ const Experience = () => {
                 {exp.highlights.map((h, i) => (
                   <li
                     key={i}
-                    className="rule-t py-3 flex gap-4 text-[13.5px] leading-relaxed text-muted-foreground"
+                    className="rule-t py-3 flex gap-4 text-[14px] leading-relaxed text-foreground/80"
                   >
-                    <span className="index-num pt-1 shrink-0">
+                    <span className="index-num pt-1 shrink-0 opacity-70">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="text-pretty">{h}</span>
