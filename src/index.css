@@ -706,6 +706,23 @@
   100% { left: 100%; opacity: 0; }
 }
 
+/* ── experience stage marker ───────────────────────────────── */
+.stage-marker {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 1px;
+  height: 2.4rem;
+  background: var(--primary);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .stage-marker {
+  transform: scaleY(1);
+}
+
 /* ── skill depth meter ─────────────────────────────────────── */
 .depth-seg {
   display: block;

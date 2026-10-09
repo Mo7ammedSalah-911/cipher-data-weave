@@ -371,8 +371,7 @@ const Multiples = ({ seed }: { seed: number }) => {
   );
 };
 
-const Gauge = ({ seed, segments }: { seed: number; segments: number[] }) => {
-  const r = seeded(seed);
+const Gauge = ({ segments }: { segments: number[] }) => {
   const total = segments.reduce((a, b) => a + b, 0);
   const cx = W / 2;
   const cy = H / 2;
@@ -380,27 +379,27 @@ const Gauge = ({ seed, segments }: { seed: number; segments: number[] }) => {
   const colors = [copper, glow, teal, "var(--border-strong)"];
   let acc = 0;
   return (
-    <g transform={`rotate(-90 ${cx} ${cy})`}>
+    <g>
       <circle cx={cx} cy={cy} r={rad} fill="none" stroke={hair} strokeWidth="10" />
       {segments.map((s, i) => {
         const frac = s / total;
-        const offset = acc / total;
+        const startDeg = (acc / total) * 360 - 90;
         acc += s;
         return (
-          <motion.circle
-            key={i}
-            cx={cx}
-            cy={cy}
-            r={rad}
-            fill="none"
-            stroke={colors[i % colors.length]}
-            strokeWidth="10"
-            pathOffset={offset + r() * 0.0001}
-            initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: frac * 0.97 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.1, ease, delay: 0.15 + i * 0.12 }}
-          />
+          <g key={i} transform={`rotate(${startDeg} ${cx} ${cy})`}>
+            <motion.circle
+              cx={cx}
+              cy={cy}
+              r={rad}
+              fill="none"
+              stroke={colors[i % colors.length]}
+              strokeWidth="10"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: frac * 0.97 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.1, ease, delay: 0.15 + i * 0.12 }}
+            />
+          </g>
         );
       })}
     </g>
@@ -430,7 +429,7 @@ const ProjectFigure = ({ config }: { config: FigureConfig }) => {
       case "multiples":
         return <Multiples seed={seed} />;
       case "gauge":
-        return <Gauge seed={seed} segments={[38, 27, 21, 14]} />;
+        return <Gauge segments={[38, 27, 21, 14]} />;
     }
   };
 
