@@ -739,7 +739,12 @@
 
 /* ── signal readout (hero) ─────────────────────────────────── */
 /* split-flap odometer: column of 0-9 twice, 5% = one digit step */
-.odo { display: inline-flex; align-items: flex-start; }
+.odo {
+  display: inline-flex;
+  align-items: flex-start;
+  color: hsl(var(--primary));
+}
+
 
 .odo-slot {
   display: block;

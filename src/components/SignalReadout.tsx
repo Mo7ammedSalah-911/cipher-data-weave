@@ -158,7 +158,7 @@ const SignalReadout = () => {
             <Odometer
               text={lead.value}
               delay={220}
-              className="font-serif leading-none text-signal text-[clamp(3.4rem,7.5vw,5.75rem)]"
+              className="font-serif leading-none text-[clamp(3.4rem,7.5vw,5.75rem)]"
             />
             <span className="font-serif leading-none text-muted-foreground text-[clamp(1.4rem,2.4vw,2rem)] pb-1">
               {lead.unit}
@@ -191,7 +191,7 @@ const SignalReadout = () => {
                 <Odometer
                   text={r.value}
                   delay={340 + i * 130}
-                  className="font-serif leading-none text-signal text-[clamp(1.8rem,3.2vw,2.7rem)]"
+                  className="font-serif leading-none text-[clamp(1.8rem,3.2vw,2.7rem)]"
                 />
                 <span className="font-serif leading-none text-muted-foreground text-[clamp(1rem,1.7vw,1.4rem)] pb-1">
                   {r.unit}
