@@ -1,99 +1,10 @@
-import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail, Phone, ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import mohammedPhoto from "@/assets/mohammed-photo.jpeg";
 import { Magnetic } from "./Interactions";
+import SignalReadout from "./SignalReadout";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-
-const impact = [
-  {
-    id: "01",
-    to: 20,
-    suffix: " GB",
-    label: "Moved end to end",
-    sub: "Kafka → Spark → MinIO → Power BI",
-  },
-  {
-    id: "02",
-    to: 6600,
-    suffix: "+",
-    label: "Ticker universe",
-    sub: "6,000+ market data files",
-  },
-  {
-    id: "03",
-    to: 395,
-    suffix: "K",
-    label: "Rows in one analysis",
-    sub: "80+ columns, 13 chart types",
-  },
-  {
-    id: "04",
-    to: 15.8,
-    decimals: 1,
-    suffix: "K",
-    label: "Listings modelled",
-    sub: "27 governorates · 45+ brands",
-  },
-];
-
-const fmt = (v: number, d = 0) =>
-  d > 0 ? v.toFixed(d) : Math.round(v).toLocaleString("en-US");
-
-/** Counts up once the figure scrolls into view; static when motion is reduced. */
-const Counter = ({
-  to,
-  decimals = 0,
-  suffix = "",
-  duration = 1.8,
-}: {
-  to: number;
-  decimals?: number;
-  suffix?: string;
-  duration?: number;
-}) => {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLSpanElement>(null);
-  const [val, setVal] = useState(reduce ? to : 0);
-
-  useEffect(() => {
-    if (reduce) {
-      setVal(to);
-      return;
-    }
-    const el = ref.current;
-    if (!el) return;
-    let raf = 0;
-    let start = 0;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        const tick = (t: number) => {
-          if (!start) start = t;
-          const p = Math.min(1, (t - start) / (duration * 1000));
-          setVal(to * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [to, reduce, duration]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {fmt(val, decimals)}
-      {suffix}
-    </span>
-  );
-};
 
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -267,33 +178,8 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* impact — the numbers behind the work */}
-        <motion.div {...rise(0.7)} className="mt-14 lg:mt-20">
-          <div className="flex items-baseline justify-between pb-3 rule-b">
-            <span className="label">Scale of work</span>
-            <span className="label">04 figures</span>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 matrix">
-            {impact.map((m, i) => (
-              <motion.div
-                key={m.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.85 + i * 0.07, duration: 0.6, ease }}
-                className="impact-cell group"
-              >
-                <div className="index-num">{m.id}</div>
-                <div className="mt-4 font-serif text-[clamp(1.8rem,3.2vw,2.75rem)] leading-none text-signal">
-                  <Counter to={m.to} decimals={m.decimals} suffix={m.suffix} />
-                </div>
-                <div className="label mt-3 transition-colors group-hover:text-foreground">
-                  {m.label}
-                </div>
-                <div className="mt-1 text-[11.5px] leading-snug text-muted-foreground">{m.sub}</div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+        {/* signal readout — the numbers behind the work, as live instruments */}
+        <SignalReadout />
       </div>
     </section>
   );
