@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { motion } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "./Editorial";
 
 const capabilities = [
