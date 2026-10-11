@@ -56,39 +56,6 @@ const About = () => {
             </div>
           </Reveal>
 
-          {/* lifecycle — a pipeline diagram with travelling signal */}
-          <Reveal delay={0.14}>
-            <div className="mt-12 rule-t pt-6">
-              <div className="flex items-baseline justify-between gap-4">
-                <div className="label">Workflow — full data lifecycle</div>
-                <div className="label">05 stages</div>
-              </div>
-              <ol className="mt-7 flex flex-wrap items-start gap-y-8">
-                {lifecycle.map((step, i) => (
-                  <li
-                    key={step.name}
-                    className="flex flex-1 min-w-[11rem] items-start gap-4 lg:gap-5"
-                  >
-                    <div className="group min-w-0">
-                      <span className="index-num">{step.num}</span>
-                      <div className="mt-2 font-serif text-xl sm:text-2xl leading-none transition-colors group-hover:text-primary">
-                        {step.name}
-                      </div>
-                      <div className="label mt-2">{step.tools}</div>
-
-                    </div>
-                    {i < lifecycle.length - 1 && (
-                      <span
-                        className="lifecycle-link"
-                        style={{ "--d": `${i * 0.6}s` } as CSSProperties}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
         </div>
 
         {/* Right: capability register + education */}
