@@ -250,9 +250,10 @@ const Skills = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: si * 0.035 }}
-                  className="flex items-center justify-between gap-4 rule-b py-2.5"
+                  className="group/skill flex items-center justify-between gap-4 rule-b py-2.5"
                 >
-                  <span className="text-[14px] leading-none text-muted-foreground transition-colors hover:text-foreground">
+                  <span className="flex items-center gap-2.5 text-[14px] leading-none text-muted-foreground transition-colors hover:text-foreground">
+                    <ToolIcon name={skill.name} />
                     {skill.name}
                   </span>
                   <Depth lvl={skill.lvl} />
