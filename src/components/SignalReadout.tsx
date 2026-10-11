@@ -197,6 +197,7 @@ const SignalReadout = () => {
                   {r.unit}
                 </span>
               </div>
+              <span className="row-leader hidden sm:block" aria-hidden="true" />
               <div className="text-left sm:text-right">
                 <div className="label transition-colors group-hover:text-foreground">{r.label}</div>
                 <div className="mt-1 text-[11.5px] leading-snug text-muted-foreground">{r.sub}</div>
@@ -208,8 +209,9 @@ const SignalReadout = () => {
       </div>
 
       {/* telemetry ticker — the stack itself, running */}
-      <div className="readout-ticker rule-t py-3">
+      <div className="readout-ticker py-3.5">
         <div className="ticker-run">
+
           {[0, 1].map((copy) => (
             <div className="ticker-copy" key={copy} aria-hidden={copy === 1 ? "true" : undefined}>
               {telemetry.map((t) => (
