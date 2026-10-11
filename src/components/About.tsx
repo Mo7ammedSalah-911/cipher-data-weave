@@ -67,14 +67,15 @@ const About = () => {
                 {lifecycle.map((step, i) => (
                   <li
                     key={step.name}
-                    className="flex flex-1 min-w-[9.5rem] items-start gap-4 lg:gap-5"
+                    className="flex flex-1 min-w-[11rem] items-start gap-4 lg:gap-5"
                   >
-                    <div className="group">
+                    <div className="group min-w-0">
                       <span className="index-num">{step.num}</span>
                       <div className="mt-2 font-serif text-xl sm:text-2xl leading-none transition-colors group-hover:text-primary">
                         {step.name}
                       </div>
-                      <div className="label mt-2 whitespace-nowrap">{step.tools}</div>
+                      <div className="label mt-2">{step.tools}</div>
+
                     </div>
                     {i < lifecycle.length - 1 && (
                       <span
