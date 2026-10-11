@@ -811,9 +811,9 @@
   flex: 1 1 2rem;
   align-self: center;
   height: 1px;
-  background: repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 6px);
-  opacity: 0.85;
+  background: repeating-linear-gradient(90deg, hsl(var(--muted-foreground) / 0.55) 0 1px, transparent 1px 5px);
 }
+
 
 
 /* telemetry ticker */
