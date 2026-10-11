@@ -806,6 +806,16 @@
   opacity: 0.7;
 }
 
+/* dotted leader between a figure and its label — table-of-contents device */
+.row-leader {
+  flex: 1 1 2rem;
+  align-self: center;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 6px);
+  opacity: 0.85;
+}
+
+
 /* telemetry ticker */
 .readout-ticker {
   overflow: hidden;
