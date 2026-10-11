@@ -134,6 +134,57 @@ const Depth = ({ lvl }: { lvl: number }) => (
   </span>
 );
 
+/**
+ * Tool icons — official brand marks from the simple-icons CDN, rendered
+ * muted and warming to copper on hover. Tools without a brand mark simply
+ * render no icon.
+ */
+const toolIcons: Record<string, string> = {
+  Python: "python",
+  SQL: "sqlite",
+  R: "r",
+  Pandas: "pandas",
+  NumPy: "numpy",
+  Matplotlib: "plotly",
+  "Scikit-learn": "scikitlearn",
+  XGBoost: "xgboost",
+  Spark: "apachespark",
+  Kafka: "apachekafka",
+  Hadoop: "apachehadoop",
+  Hive: "apachehive",
+  Airflow: "apacheairflow",
+  Elasticsearch: "elasticsearch",
+  Flink: "apacheflink",
+  HBase: "apachehbase",
+  ZooKeeper: "apachezookeeper",
+  "Power BI": "powerbi",
+  Tableau: "tableau",
+  Streamlit: "streamlit",
+  Excel: "microsoftexcel",
+  Snowflake: "snowflake",
+  Databricks: "databricks",
+  Neo4j: "neo4j",
+  Git: "git",
+  GitHub: "github",
+  "Jupyter Notebook": "jupyter",
+  "VS Code": "visualstudiocode",
+  Docker: "docker",
+};
+
+const ToolIcon = ({ name }: { name: string }) => {
+  const slug = toolIcons[name];
+  if (!slug) return null;
+  return (
+    <img
+      src={`https://cdn.simpleicons.org/${slug}/8b93a7`}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      className="tool-icon w-4 h-4 shrink-0 opacity-70 transition-opacity group-hover/skill:opacity-100"
+    />
+  );
+};
+
 const Skills = () => {
   return (
     <Section id="skills">
@@ -199,9 +250,10 @@ const Skills = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: si * 0.035 }}
-                  className="flex items-center justify-between gap-4 rule-b py-2.5"
+                  className="group/skill flex items-center justify-between gap-4 rule-b py-2.5"
                 >
-                  <span className="text-[14px] leading-none text-muted-foreground transition-colors hover:text-foreground">
+                  <span className="flex items-center gap-2.5 text-[14px] leading-none text-muted-foreground transition-colors hover:text-foreground">
+                    <ToolIcon name={skill.name} />
                     {skill.name}
                   </span>
                   <Depth lvl={skill.lvl} />

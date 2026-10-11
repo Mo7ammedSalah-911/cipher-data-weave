@@ -178,7 +178,7 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* signal readout — the numbers behind the work, as live instruments */}
+        {/* by the numbers — headline figures across the projects */}
         <SignalReadout />
       </div>
     </section>
