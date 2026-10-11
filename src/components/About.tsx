@@ -98,6 +98,34 @@ const About = () => {
           </Reveal>
         </div>
       </div>
+
+      {/* lifecycle — full-width pipeline diagram with travelling signal */}
+      <Reveal delay={0.1}>
+        <div className="mt-14 rule-t pt-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <div className="label">Workflow — full data lifecycle</div>
+            <div className="label">05 stages</div>
+          </div>
+          <ol className="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10">
+            {lifecycle.map((step, i) => (
+              <li key={step.name} className="group relative">
+                <span className="index-num">{step.num}</span>
+                <div className="mt-2 font-serif text-xl sm:text-2xl leading-none transition-colors group-hover:text-primary">
+                  {step.name}
+                </div>
+                <div className="label mt-2">{step.tools}</div>
+                {i < lifecycle.length - 1 && (
+                  <span
+                    className="lifecycle-link hidden lg:block"
+                    style={{ "--d": `${i * 0.6}s` } as CSSProperties}
+                    aria-hidden="true"
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Reveal>
     </Section>
   );
 };
