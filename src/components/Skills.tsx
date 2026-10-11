@@ -134,6 +134,57 @@ const Depth = ({ lvl }: { lvl: number }) => (
   </span>
 );
 
+/**
+ * Tool icons — official brand marks from the simple-icons CDN, rendered
+ * muted and warming to copper on hover. Tools without a brand mark simply
+ * render no icon.
+ */
+const toolIcons: Record<string, string> = {
+  Python: "python",
+  SQL: "sqlite",
+  R: "r",
+  Pandas: "pandas",
+  NumPy: "numpy",
+  Matplotlib: "plotly",
+  "Scikit-learn": "scikitlearn",
+  XGBoost: "xgboost",
+  Spark: "apachespark",
+  Kafka: "apachekafka",
+  Hadoop: "apachehadoop",
+  Hive: "apachehive",
+  Airflow: "apacheairflow",
+  Elasticsearch: "elasticsearch",
+  Flink: "apacheflink",
+  HBase: "apachehbase",
+  ZooKeeper: "apachezookeeper",
+  "Power BI": "powerbi",
+  Tableau: "tableau",
+  Streamlit: "streamlit",
+  Excel: "microsoftexcel",
+  Snowflake: "snowflake",
+  Databricks: "databricks",
+  Neo4j: "neo4j",
+  Git: "git",
+  GitHub: "github",
+  "Jupyter Notebook": "jupyter",
+  "VS Code": "visualstudiocode",
+  Docker: "docker",
+};
+
+const ToolIcon = ({ name }: { name: string }) => {
+  const slug = toolIcons[name];
+  if (!slug) return null;
+  return (
+    <img
+      src={`https://cdn.simpleicons.org/${slug}/8b93a7`}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      className="tool-icon w-4 h-4 shrink-0 opacity-70 transition-opacity group-hover/skill:opacity-100"
+    />
+  );
+};
+
 const Skills = () => {
   return (
     <Section id="skills">
