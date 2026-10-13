@@ -2,7 +2,7 @@ import { Github, Linkedin, Mail, Phone, ArrowDownRight, ArrowUpRight } from "luc
 import { motion } from "framer-motion";
 import mohammedPhoto from "@/assets/mohammed-photo.jpeg";
 import { Magnetic } from "./Interactions";
-import SignalReadout from "./SignalReadout";
+import ToolMarquee from "./ToolMarquee";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -178,8 +178,8 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* by the numbers — headline figures across the projects */}
-        <SignalReadout />
+        {/* toolchain marquee — continuous strip of the production stack */}
+        <ToolMarquee />
       </div>
     </section>
   );
