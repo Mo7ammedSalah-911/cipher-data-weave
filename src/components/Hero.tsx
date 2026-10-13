@@ -178,9 +178,10 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* toolchain marquee — continuous strip of the production stack */}
-        <ToolMarquee />
       </div>
+
+      {/* toolchain marquee — continuous strip of the production stack */}
+      <ToolMarquee />
     </section>
   );
 };
