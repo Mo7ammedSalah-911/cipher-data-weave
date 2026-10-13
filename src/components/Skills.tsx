@@ -1,5 +1,9 @@
 import { motion } from "framer-motion";
 import { Section, SectionHeading } from "./Editorial";
+import powerbiIcon from "@/assets/icons/powerbi.svg";
+import tableauIcon from "@/assets/icons/tableau.svg";
+import excelIcon from "@/assets/icons/microsoftexcel.svg";
+import vscodeIcon from "@/assets/icons/visualstudiocode.svg";
 
 /**
  * Skills register with depth.
@@ -143,11 +147,6 @@ const Depth = ({ lvl }: { lvl: number }) => (
  * mark simply render no icon.
  */
 
-import powerbiIcon from "@/assets/icons/powerbi.svg";
-import tableauIcon from "@/assets/icons/tableau.svg";
-import excelIcon from "@/assets/icons/microsoftexcel.svg";
-import vscodeIcon from "@/assets/icons/visualstudiocode.svg";
-
 type IconSpec = { slug?: string; file?: string; color?: string };
 
 const toolIcons: Record<string, IconSpec> = {
@@ -180,7 +179,7 @@ const toolIcons: Record<string, IconSpec> = {
   Docker: { slug: "docker" },
 };
 
-const ToolIcon = ({ name, color }: { name: string; color?: string }) => {
+const ToolIcon = ({ name }: { name: string }) => {
   const spec = toolIcons[name];
   if (!spec) return null;
   const src = spec.file ?? `https://cdn.simpleicons.org/${spec.slug}${spec.color ? "/" + spec.color : ""}`;
