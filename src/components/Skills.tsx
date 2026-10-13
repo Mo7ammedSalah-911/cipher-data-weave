@@ -155,7 +155,6 @@ const toolIcons: Record<string, IconSpec> = {
   R: { slug: "r" },
   Pandas: { slug: "pandas", color: "8B7BE8" },
   NumPy: { slug: "numpy", color: "4DABCF" },
-  Matplotlib: { file: matplotlibIcon, color: "6BA3D9" },
   "Scikit-learn": { slug: "scikitlearn" },
   Spark: { slug: "apachespark" },
   Kafka: { slug: "apachekafka", color: "D8DCE3" },
