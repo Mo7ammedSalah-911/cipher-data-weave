@@ -1,5 +1,9 @@
 import { motion } from "framer-motion";
 import { Section, SectionHeading } from "./Editorial";
+import powerbiIcon from "@/assets/icons/powerbi.svg";
+import tableauIcon from "@/assets/icons/tableau.svg";
+import excelIcon from "@/assets/icons/microsoftexcel.svg";
+import vscodeIcon from "@/assets/icons/visualstudiocode.svg";
 
 /**
  * Skills register with depth.
@@ -135,52 +139,56 @@ const Depth = ({ lvl }: { lvl: number }) => (
 );
 
 /**
- * Tool icons — official brand marks from the simple-icons CDN, rendered
- * muted and warming to copper on hover. Tools without a brand mark simply
- * render no icon.
+ * Tool icons — official brand marks, colorized.
+ * Tools on the simple-icons CDN render in their official brand color (with a
+ * brightened tone only where the brand color is too dark for the midnight
+ * background). Marks that were removed from the CDN are bundled locally in
+ * src/assets/icons with their brand color baked in. Tools without a brand
+ * mark simply render no icon.
  */
-const toolIcons: Record<string, string> = {
-  Python: "python",
-  SQL: "sqlite",
-  R: "r",
-  Pandas: "pandas",
-  NumPy: "numpy",
-  Matplotlib: "plotly",
-  "Scikit-learn": "scikitlearn",
-  XGBoost: "xgboost",
-  Spark: "apachespark",
-  Kafka: "apachekafka",
-  Hadoop: "apachehadoop",
-  Hive: "apachehive",
-  Airflow: "apacheairflow",
-  Elasticsearch: "elasticsearch",
-  Flink: "apacheflink",
-  HBase: "apachehbase",
-  ZooKeeper: "apachezookeeper",
-  "Power BI": "powerbi",
-  Tableau: "tableau",
-  Streamlit: "streamlit",
-  Excel: "microsoftexcel",
-  Snowflake: "snowflake",
-  Databricks: "databricks",
-  Neo4j: "neo4j",
-  Git: "git",
-  GitHub: "github",
-  "Jupyter Notebook": "jupyter",
-  "VS Code": "visualstudiocode",
-  Docker: "docker",
+
+type IconSpec = { slug?: string; file?: string; color?: string };
+
+const toolIcons: Record<string, IconSpec> = {
+  Python: { slug: "python" },
+  SQL: { slug: "sqlite", color: "5E9FD4" },
+  R: { slug: "r" },
+  Pandas: { slug: "pandas", color: "8B7BE8" },
+  NumPy: { slug: "numpy", color: "4DABCF" },
+  "Scikit-learn": { slug: "scikitlearn" },
+  Spark: { slug: "apachespark" },
+  Kafka: { slug: "apachekafka", color: "D8DCE3" },
+  Hadoop: { slug: "apachehadoop" },
+  Hive: { slug: "apachehive" },
+  Airflow: { slug: "apacheairflow" },
+  Elasticsearch: { slug: "elasticsearch", color: "00BFB3" },
+  Flink: { slug: "apacheflink" },
+  HBase: { slug: "apachehbase" },
+  "Power BI": { file: powerbiIcon },
+  Tableau: { file: tableauIcon },
+  Streamlit: { slug: "streamlit" },
+  Excel: { file: excelIcon },
+  Snowflake: { slug: "snowflake" },
+  Databricks: { slug: "databricks" },
+  Neo4j: { slug: "neo4j" },
+  Git: { slug: "git" },
+  GitHub: { slug: "github", color: "D8DCE3" },
+  "Jupyter Notebook": { slug: "jupyter" },
+  "VS Code": { file: vscodeIcon },
+  Docker: { slug: "docker" },
 };
 
 const ToolIcon = ({ name }: { name: string }) => {
-  const slug = toolIcons[name];
-  if (!slug) return null;
+  const spec = toolIcons[name];
+  if (!spec) return null;
+  const src = spec.file ?? `https://cdn.simpleicons.org/${spec.slug}${spec.color ? "/" + spec.color : ""}`;
   return (
     <img
-      src={`https://cdn.simpleicons.org/${slug}/8b93a7`}
+      src={src}
       alt=""
       aria-hidden="true"
       loading="lazy"
-      className="tool-icon w-4 h-4 shrink-0 opacity-70 transition-opacity group-hover/skill:opacity-100"
+      className="tool-icon w-4 h-4 shrink-0 opacity-85 saturate-[.85] transition-[opacity,filter] group-hover/skill:opacity-100 group-hover/skill:saturate-100"
     />
   );
 };
