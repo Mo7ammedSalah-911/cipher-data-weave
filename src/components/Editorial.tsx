@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -35,7 +35,35 @@ interface SectionHeadingProps {
  * Editorial section masthead: index number + label on a rule,
  * serif display title beneath. Used across all sections for rhythm.
  */
-export const SectionHeading = ({ num, label, title, note }: SectionHeadingProps) => (
+const animatedWords = (content: ReactNode): ReactNode =>
+  Children.map(content, (child) => {
+    if (typeof child === "string") {
+      return child.split(/(\s+)/).map((word, index) =>
+        /^\s+$/.test(word) ? word : (
+          <span key={index} className="inline-block overflow-hidden align-bottom pb-[0.15em] -mb-[0.15em]">
+            <motion.span
+              className="inline-block"
+              variants={{
+                hidden: { y: "110%", opacity: 0, rotate: 3 },
+                visible: { y: 0, opacity: 1, rotate: 0 },
+              }}
+              transition={{ duration: 0.85, ease }}
+            >
+              {word}
+            </motion.span>
+          </span>
+        )
+      );
+    }
+    if (isValidElement<{ children?: ReactNode }>(child)) {
+      return cloneElement(child, {}, animatedWords(child.props.children));
+    }
+    return child;
+  });
+
+export const SectionHeading = ({ num, label, title, note }: SectionHeadingProps) => {
+  const reduceMotion = useReducedMotion();
+  return (
   <div className="section-heading mb-12 lg:mb-16">
     <Reveal>
       <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
@@ -47,15 +75,30 @@ export const SectionHeading = ({ num, label, title, note }: SectionHeadingProps)
         {note && <span className="label hidden sm:inline">{note}</span>}
       </div>
     </Reveal>
-    <Reveal delay={0.08}>
+    <div>
       <div className="relative">
         <span className="section-heading-echo" aria-hidden="true">{num}</span>
-        <h2 className="display-xl relative mt-6 text-[clamp(2.25rem,6vw,4.75rem)] max-w-[16ch]">{title}</h2>
-        <div className="rule-signal mt-6 max-w-[10rem]" />
+        <motion.h2
+          className="display-xl relative mt-6 text-[clamp(2.25rem,6vw,4.75rem)] max-w-[16ch]"
+          initial={reduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.6 }}
+          variants={{ visible: { transition: { staggerChildren: 0.13, delayChildren: 0.08 } } }}
+        >
+          {reduceMotion ? title : animatedWords(title)}
+        </motion.h2>
+        <motion.div
+          className="rule-signal mt-6 max-w-[10rem] origin-left"
+          initial={reduceMotion ? false : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.35, ease }}
+        />
       </div>
-    </Reveal>
+    </div>
   </div>
-);
+  );
+};
 
 export const Section = ({
   id,
