@@ -584,6 +584,10 @@
   50% { background-position: 100% 50%; }
 }
 
+@keyframes name-shine-run {
+  to { transform: translateX(440%) skewX(-14deg); }
+}
+
 @keyframes aura-drift {
   0% { transform: translate3d(0, 0, 0) scale(1); }
   100% { transform: translate3d(4%, -6%, 0) scale(1.15); }
@@ -910,6 +914,7 @@
     transition-duration: 0.01ms !important;
   }
   .figure-sweep, .lifecycle-link::after, .pipeline-pulse, .readout-wire::after { display: none; }
+  .name-shine::after { display: none; }
   .ticker-run, .marquee-track { animation: none; }
 }
 
