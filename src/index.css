@@ -384,6 +384,24 @@
     animation: signal-shift 9s ease-in-out infinite;
   }
 
+  /* name shine — one-time light pass across the surname after its reveal */
+  .name-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .name-shine::after {
+    content: "";
+    position: absolute;
+    top: -12%;
+    bottom: -12%;
+    left: 0;
+    width: 32%;
+    background: linear-gradient(105deg, transparent, hsl(var(--foreground) / 0.16) 50%, transparent);
+    transform: translateX(-160%) skewX(-14deg);
+    animation: name-shine-run 1.5s cubic-bezier(0.16, 1, 0.3, 1) 2s forwards;
+    pointer-events: none;
+  }
+
   /* thin gradient divider */
   .rule-signal {
     height: 1px;

@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail, Phone, ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import mohammedPhoto from "@/assets/mohammed-photo.jpeg";
 import { Magnetic } from "./Interactions";
 import ToolMarquee from "./ToolMarquee";
@@ -27,6 +27,7 @@ const socials = [
 ];
 
 const Hero = () => {
+  const reduce = useReducedMotion();
   return (
     <section className="hero-stage relative pt-28 pb-0 lg:pt-36 overflow-hidden">
       <div className="hero-signal-field" aria-hidden="true">
@@ -66,13 +67,36 @@ const Hero = () => {
               Data Engineer &amp; Data Analyst
             </motion.p>
 
-            <h1 className="display-xl text-[clamp(3rem,11vw,8.5rem)]">
-              <motion.span {...rise(0.1)} className="block">
-                Mohammed
-              </motion.span>
-              <motion.span {...rise(0.2)} className="block pl-[8%] lg:pl-[14%]">
-                <span className="italic-accent text-signal">Salah</span>
-              </motion.span>
+            <h1 className="display-xl text-[clamp(3rem,11vw,8.5rem)]" aria-label="Mohammed Salah">
+              {/* first name — letters rise in sequence, masked line */}
+              <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]" aria-hidden="true">
+                {"Mohammed".split("").map((ch, i) => (
+                  <motion.span
+                    key={i}
+                    className="inline-block will-change-transform"
+                    initial={{ y: "115%" }}
+                    animate={{ y: "0%" }}
+                    transition={{
+                      duration: reduce ? 0 : 0.9,
+                      delay: reduce ? 0 : 0.12 + i * 0.048,
+                      ease,
+                    }}
+                  >
+                    {ch}
+                  </motion.span>
+                ))}
+              </span>
+              {/* surname — gradient wipe reveal, then a one-time light pass */}
+              <span className="block pl-[8%] lg:pl-[14%]" aria-hidden="true">
+                <motion.span
+                  className="name-shine italic-accent text-signal inline-block pr-[0.14em]"
+                  initial={{ clipPath: "inset(-2% 102% -2% 0)" }}
+                  animate={{ clipPath: "inset(-2% -4% -2% 0)" }}
+                  transition={{ duration: reduce ? 0 : 1.15, delay: reduce ? 0 : 0.62, ease }}
+                >
+                  Salah
+                </motion.span>
+              </span>
             </h1>
 
             <motion.div {...rise(0.32)} className="mt-10 grid sm:grid-cols-12 gap-6 items-start">
