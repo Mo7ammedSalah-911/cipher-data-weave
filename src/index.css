@@ -11,38 +11,38 @@
      ═══════════════════════════════════════════════════════════ */
   :root,
   .dark {
-    --background: 222 26% 6%;         /* deep midnight ink */
-    --foreground: 38 30% 94%;
+    --background: 224 18% 9%;         /* softened midnight ink */
+    --foreground: 40 22% 88%;
 
-    --surface: 222 22% 9%;
-    --surface-2: 222 20% 13%;
+    --surface: 224 16% 12%;
+    --surface-2: 224 14% 16%;
 
-    --card: 222 22% 9%;
-    --card-foreground: 38 30% 94%;
+    --card: 224 16% 12%;
+    --card-foreground: 40 22% 88%;
 
-    --popover: 222 24% 8%;
-    --popover-foreground: 38 30% 94%;
+    --popover: 224 16% 11%;
+    --popover-foreground: 40 22% 88%;
 
-    --primary: 24 90% 56%;            /* vivid copper signal */
-    --primary-foreground: 222 26% 6%;
-    --primary-glow: 38 92% 66%;
+    --primary: 28 62% 62%;            /* muted warm copper */
+    --primary-foreground: 224 24% 8%;
+    --primary-glow: 36 60% 68%;
 
-    --secondary: 222 20% 13%;
-    --secondary-foreground: 38 22% 90%;
+    --secondary: 224 14% 15%;
+    --secondary-foreground: 40 18% 86%;
 
-    --muted: 222 18% 12%;
-    --muted-foreground: 34 10% 64%;
+    --muted: 224 12% 14%;
+    --muted-foreground: 36 10% 70%;
 
-    --accent: 173 57% 48%;            /* refined teal counterpoint */
-    --accent-foreground: 222 26% 6%;
+    --accent: 176 36% 56%;            /* soft teal counterpoint */
+    --accent-foreground: 224 24% 8%;
 
-    --destructive: 4 66% 50%;
-    --destructive-foreground: 38 30% 94%;
+    --destructive: 6 48% 56%;
+    --destructive-foreground: 40 22% 88%;
 
-    --border: 222 14% 18%;
-    --border-strong: 222 14% 28%;
-    --input: 222 14% 20%;
-    --ring: 26 88% 58%;
+    --border: 224 12% 21%;
+    --border-strong: 224 12% 30%;
+    --input: 224 12% 22%;
+    --ring: 28 60% 60%;
 
     --radius: 2px;
 
@@ -52,12 +52,12 @@
     --shadow-panel: 0 1px 0 hsl(0 0% 100% / 0.04) inset;
 
     --gradient-signal: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--primary-glow)) 55%, hsl(var(--accent)));
-    --gradient-surface: linear-gradient(160deg, hsl(222 22% 11%), hsl(222 26% 7%));
-    --glow-signal: 0 0 0 1px hsl(var(--primary) / 0.28), 0 18px 50px -18px hsl(var(--primary) / 0.45);
+    --gradient-surface: linear-gradient(160deg, hsl(224 16% 13%), hsl(224 20% 9%));
+    --glow-signal: 0 0 0 1px hsl(var(--primary) / 0.18), 0 18px 50px -18px hsl(var(--primary) / 0.28);
 
-    --scrollbar-track: hsl(222 26% 6%);
-    --scrollbar-thumb: hsl(222 16% 18%);
-    --scrollbar-hover: hsl(26 88% 58% / 0.6);
+    --scrollbar-track: hsl(224 18% 9%);
+    --scrollbar-thumb: hsl(224 14% 20%);
+    --scrollbar-hover: hsl(28 60% 60% / 0.55);
 
     color-scheme: dark;
   }
@@ -69,8 +69,8 @@
      Warm off-white stock, charcoal ink, generous air.
      ═══════════════════════════════════════════════════════════ */
   .light {
-    --background: 40 22% 96%;         /* warm paper */
-    --foreground: 220 14% 10%;        /* graphite ink */
+    --background: 40 20% 96%;         /* warm paper */
+    --foreground: 220 10% 14%;        /* softened graphite ink */
 
     --surface: 40 33% 99%;
     --surface-2: 40 18% 93%;
@@ -81,9 +81,9 @@
     --popover: 40 33% 99%;
     --popover-foreground: 220 14% 10%;
 
-    --primary: 20 82% 42%;            /* deep copper for contrast */
+    --primary: 20 62% 44%;            /* muted copper for contrast */
     --primary-foreground: 40 33% 99%;
-    --primary-glow: 32 88% 52%;
+    --primary-glow: 32 64% 52%;
 
     --secondary: 40 18% 92%;
     --secondary-foreground: 220 14% 15%;
@@ -91,7 +91,7 @@
     --muted: 40 15% 91%;
     --muted-foreground: 30 6% 38%;
 
-    --accent: 176 58% 30%;
+    --accent: 176 44% 32%;
     --accent-foreground: 40 33% 99%;
 
     --destructive: 4 62% 44%;
@@ -100,7 +100,7 @@
     --border: 36 12% 85%;
     --border-strong: 36 10% 74%;
     --input: 36 12% 83%;
-    --ring: 20 82% 42%;
+    --ring: 20 62% 44%;
 
 
     --radius: 2px;
@@ -116,7 +116,7 @@
 
     --scrollbar-track: hsl(40 22% 96%);
     --scrollbar-thumb: hsl(36 12% 81%);
-    --scrollbar-hover: hsl(20 82% 42% / 0.6);
+    --scrollbar-hover: hsl(20 62% 44% / 0.55);
 
 
     color-scheme: light;
@@ -336,7 +336,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 20%, hsl(0 0% 100% / 0.22) 50%, transparent 80%);
+    background: linear-gradient(100deg, transparent 20%, hsl(0 0% 100% / 0.14) 50%, transparent 80%);
     transform: translateX(-120%);
     transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
   }
@@ -416,7 +416,7 @@
     pointer-events: none;
     border-radius: 9999px;
     filter: blur(90px);
-    opacity: 0.22;
+    opacity: 0.14;
     background: var(--gradient-signal);
     animation: aura-drift 16s ease-in-out infinite alternate;
   }
@@ -461,8 +461,8 @@
     top: 8rem;
     bottom: 12%;
     width: 1px;
-    background: linear-gradient(to bottom, transparent, hsl(var(--primary) / 0.75), transparent 45%);
-    opacity: 0.45;
+    background: linear-gradient(to bottom, transparent, hsl(var(--primary) / 0.5), transparent 45%);
+    opacity: 0.3;
   }
   .data-trace-a { left: 11.5%; }
   .data-trace-b { right: 14.5%; }
@@ -471,9 +471,9 @@
     position: absolute;
     width: 5px;
     height: 5px;
-    border: 1px solid hsl(var(--primary) / 0.8);
+    border: 1px solid hsl(var(--primary) / 0.5);
     background: hsl(var(--background));
-    box-shadow: 0 0 18px hsl(var(--primary) / 0.35);
+    box-shadow: 0 0 18px hsl(var(--primary) / 0.2);
     animation: node-breathe 4s ease-in-out infinite;
   }
   .node-a { top: 14rem; left: 11.35%; }
@@ -486,7 +486,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(circle at 74% 24%, hsl(var(--primary) / 0.09), transparent 28%);
+    background: radial-gradient(circle at 74% 24%, hsl(var(--primary) / 0.05), transparent 28%);
   }
 
   .hero-signal-field { position: absolute; inset: 0; pointer-events: none; }
@@ -512,7 +512,7 @@
     top: 0;
     height: 1px;
     background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.85), hsl(var(--accent) / 0.7), transparent);
-    box-shadow: 0 0 12px hsl(var(--primary) / 0.3);
+    box-shadow: 0 0 12px hsl(var(--primary) / 0.2);
     animation: portrait-scan 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
   .portrait-readout { opacity: 0; transform: translateY(-5px); transition: opacity 0.4s ease, transform 0.4s ease; }
@@ -532,7 +532,7 @@
     width: 18%;
     height: 1px;
     background: linear-gradient(90deg, transparent, hsl(var(--primary)), hsl(var(--accent)), transparent);
-    box-shadow: 0 0 14px hsl(var(--primary) / 0.45);
+    box-shadow: 0 0 14px hsl(var(--primary) / 0.25);
     animation: pipeline-flow 5s linear infinite;
   }
   .pipeline-node {
