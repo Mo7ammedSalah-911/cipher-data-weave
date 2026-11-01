@@ -99,11 +99,11 @@ const Navigation = () => {
               className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <span className="font-serif text-xl leading-none">Mohammed Salah</span>
-            <span className="label hidden sm:inline group-hover:text-primary transition-colors">— Data</span>
+            <span className="label hidden 2xl:inline group-hover:text-primary transition-colors">— Data</span>
           </a>
 
           {/* Desktop nav */}
-          <ul className="hidden lg:flex items-center gap-7 xl:gap-9">
+          <ul className="hidden lg:flex items-center gap-5 xl:gap-7 2xl:gap-9">
             {navItems.map((item) => {
               const isActive = active === item.href;
               return (
@@ -113,7 +113,7 @@ const Navigation = () => {
                     className="group relative flex items-baseline gap-1.5 py-1"
                   >
                     <span
-                      className="font-mono text-[9px] tracking-[0.18em] transition-colors"
+                      className="hidden xl:inline font-mono text-[9px] tracking-[0.18em] transition-colors"
                       style={{ color: isActive ? "hsl(var(--primary))" : "hsl(var(--muted-foreground) / 0.55)" }}
                     >
                       {item.num}
