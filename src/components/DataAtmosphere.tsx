@@ -8,6 +8,8 @@ const DataAtmosphere = () => {
 
   return (
     <div className="data-atmosphere" aria-hidden="true">
+      <div className="data-aurora data-aurora-a" />
+      <div className="data-aurora data-aurora-b" />
       <motion.div className="data-grid" style={{ y: gridY }} />
       <motion.div className="data-trace data-trace-a" style={{ y: traceY }} />
       <motion.div className="data-trace data-trace-b" style={{ y: traceY }} />

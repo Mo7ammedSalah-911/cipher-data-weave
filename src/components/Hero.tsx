@@ -1,5 +1,6 @@
+import { useRef } from "react";
 import { Github, Linkedin, Mail, Phone, ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import mohammedPhoto from "@/assets/mohammed-photo.jpeg";
 import { Magnetic } from "./Interactions";
 import ToolMarquee from "./ToolMarquee";
@@ -28,8 +29,15 @@ const socials = [
 
 const Hero = () => {
   const reduce = useReducedMotion();
+  const stageRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.9], [1, reduce ? 1 : 0.3]);
   return (
-    <section className="hero-stage relative pt-28 pb-0 lg:pt-36 overflow-hidden">
+    <section ref={stageRef} className="hero-stage relative pt-28 pb-0 lg:pt-36 overflow-hidden">
       <div className="hero-signal-field" aria-hidden="true">
         <span className="signal-coordinate signal-coordinate-a">DATA / 01</span>
         <span className="signal-coordinate signal-coordinate-b">29.9870 N / 31.2118 E</span>
@@ -43,7 +51,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="shell relative">
+      <motion.div className="shell relative" style={{ y: contentY, opacity: contentOpacity }}>
         {/* top meta strip */}
         <motion.div
           {...rise(0)}
@@ -202,7 +210,7 @@ const Hero = () => {
           </div>
         </motion.div>
 
-      </div>
+      </motion.div>
 
       {/* toolchain marquee — continuous strip of the production stack */}
       <ToolMarquee />

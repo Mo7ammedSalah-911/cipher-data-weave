@@ -203,6 +203,7 @@
   .italic-accent {
     font-style: italic;
     color: hsl(var(--primary));
+    animation: accent-breathe 8s ease-in-out infinite;
   }
 
   /* hairline rules */
@@ -243,8 +244,9 @@
     transition: color 0.25s ease, border-color 0.25s ease;
   }
   .chip:hover {
-    color: hsl(var(--foreground));
-    border-color: var(--rule-strong);
+    color: hsl(var(--primary));
+    border-color: hsl(var(--primary) / 0.55);
+    background: hsl(var(--primary) / 0.06);
   }
 
   /* underline that draws on hover */
@@ -283,8 +285,9 @@
     transition: background-color 0.3s ease, color 0.3s ease;
   }
   .btn-solid:hover {
-    background: hsl(var(--primary));
+    background: var(--gradient-signal);
     color: hsl(var(--primary-foreground));
+    box-shadow: 0 14px 38px -14px hsl(var(--primary) / 0.5);
   }
 
   .btn-ghost {
@@ -486,7 +489,9 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(circle at 74% 24%, hsl(var(--primary) / 0.09), transparent 28%);
+    background:
+      radial-gradient(circle at 74% 24%, hsl(var(--primary) / 0.09), transparent 28%),
+      radial-gradient(circle at 6% 90%, hsl(var(--accent) / 0.06), transparent 34%);
   }
 
   .hero-signal-field { position: absolute; inset: 0; pointer-events: none; }
@@ -576,12 +581,23 @@
     line-height: 1;
     color: hsl(var(--foreground) / 0.025);
     user-select: none;
+    animation: echo-drift 18s ease-in-out infinite alternate;
   }
 }
 
 @keyframes signal-shift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
+}
+
+@keyframes accent-breathe {
+  0%, 100% { color: hsl(var(--primary)); }
+  50% { color: hsl(var(--primary-glow)); }
+}
+
+@keyframes echo-drift {
+  0% { opacity: 0.7; transform: translate3d(0, 0, 0); }
+  100% { opacity: 1; transform: translate3d(-2%, -4%, 0); }
 }
 
 @keyframes name-shine-run {
@@ -902,6 +918,36 @@
   transition: color 0.3s;
 }
 .marquee:hover .marquee-item { color: hsl(var(--foreground)); }
+.marquee-item:hover { color: hsl(var(--primary)); }
+
+/* ── ambient colour fields (inside the atmosphere layer) ───── */
+.data-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.data-aurora-a {
+  top: -8rem;
+  left: -12rem;
+  width: 46rem;
+  height: 46rem;
+  background: radial-gradient(circle, hsl(var(--primary) / 0.10), transparent 65%);
+  animation: aurora-sway 26s ease-in-out infinite alternate;
+}
+.data-aurora-b {
+  top: 32%;
+  right: -16rem;
+  width: 52rem;
+  height: 52rem;
+  background: radial-gradient(circle, hsl(var(--accent) / 0.07), transparent 65%);
+  animation: aurora-sway 32s ease-in-out infinite alternate-reverse;
+}
+@keyframes aurora-sway {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.65; }
+  100% { transform: translate3d(6%, 9%, 0) scale(1.14); opacity: 1; }
+}
 @keyframes marquee-run {
   to { transform: translateX(-50%); }
 }
