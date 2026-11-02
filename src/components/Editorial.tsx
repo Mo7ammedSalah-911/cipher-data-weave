@@ -1,5 +1,5 @@
-import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -30,6 +30,48 @@ interface SectionHeadingProps {
   note?: string;
   align?: "left" | "split";
 }
+
+/* ── decode-in text: mono glyphs resolve left→right when scrolled into view ── */
+const GLYPH_POOL = "10<>/\\_—·#XZKQ";
+
+const Decode = ({ text, className = "" }: { text: string; className?: string }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [out, setOut] = useState(reduce ? text : "");
+
+  useEffect(() => {
+    if (reduce || !inView) return;
+    const total = 24;
+    let frame = 0;
+    const id = window.setInterval(() => {
+      frame += 1;
+      const revealed = Math.floor((frame / total) * text.length);
+      if (revealed >= text.length) {
+        setOut(text);
+        window.clearInterval(id);
+        return;
+      }
+      setOut(
+        text
+          .split("")
+          .map((ch, i) =>
+            i < revealed || ch === " "
+              ? ch
+              : GLYPH_POOL[Math.floor(Math.random() * GLYPH_POOL.length)]
+          )
+          .join("")
+      );
+    }, 30);
+    return () => window.clearInterval(id);
+  }, [inView, reduce, text]);
+
+  return (
+    <span ref={ref} className={className} aria-label={text}>
+      {out || "\u00A0"}
+    </span>
+  );
+};
 
 /**
  * Editorial section masthead: index number + label on a rule,
@@ -70,9 +112,13 @@ export const SectionHeading = ({ num, label, title, note }: SectionHeadingProps)
         <span className="label">
           <span className="label-accent">{num}</span>
           <span className="mx-2 opacity-40">/</span>
-          {label}
+          <Decode text={label} />
         </span>
-        {note && <span className="label hidden sm:inline">{note}</span>}
+        {note && (
+          <span className="label hidden sm:inline">
+            <Decode text={note} />
+          </span>
+        )}
       </div>
     </Reveal>
     <div>
