@@ -50,9 +50,9 @@ const ToolIcon = ({ spec }: { spec: IconSpec }) => {
 const ToolMarquee = () => {
   const row = [...tools, ...tools];
   return (
-    <div className="mt-14 lg:mt-20 rule-t">
+    <div className="mt-14 lg:mt-20">
       <div className="shell py-5">
-        <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
+        <div className="flex items-baseline justify-between gap-4 pb-3">
           <span className="label">Toolchain — in production</span>
           <span className="label label-accent hidden sm:inline">Continuous</span>
         </div>

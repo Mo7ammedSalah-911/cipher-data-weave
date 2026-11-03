@@ -150,12 +150,14 @@ export const Section = ({
   id,
   children,
   className = "",
+  noRule = false,
 }: {
   id: string;
   children: ReactNode;
   className?: string;
+  noRule?: boolean;
 }) => (
-  <section id={id} className={`portfolio-section relative rule-t py-20 lg:py-32 ${className}`}>
+  <section id={id} className={`portfolio-section relative ${noRule ? "" : "rule-t"} py-20 lg:py-32 ${className}`}>
     <div className="section-scan" aria-hidden="true" />
     <div className="shell">{children}</div>
   </section>
