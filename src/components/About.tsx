@@ -18,7 +18,7 @@ const lifecycle = [
 
 const About = () => {
   return (
-    <Section id="about">
+    <Section id="about" noRule className="pt-8 lg:pt-14">
       <SectionHeading
         num="01"
         label="About"
