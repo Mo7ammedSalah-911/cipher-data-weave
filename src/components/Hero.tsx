@@ -34,8 +34,7 @@ const Hero = () => {
     target: stageRef,
     offset: ["start start", "end start"],
   });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.9], [1, reduce ? 1 : 0.3]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 48]);
   return (
     <section ref={stageRef} className="hero-stage relative pt-28 pb-0 lg:pt-36 overflow-hidden">
       <div className="hero-signal-field" aria-hidden="true">
@@ -51,7 +50,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <motion.div className="shell relative" style={{ y: contentY, opacity: contentOpacity }}>
+      <motion.div className="shell relative" style={{ y: contentY, willChange: "transform" }}>
         {/* top meta strip */}
         <motion.div
           {...rise(0)}

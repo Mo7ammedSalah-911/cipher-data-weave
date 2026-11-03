@@ -31,7 +31,7 @@
     --secondary-foreground: 38 22% 90%;
 
     --muted: 222 18% 12%;
-    --muted-foreground: 34 10% 64%;
+    --muted-foreground: 36 11% 72%;
 
     --accent: 173 57% 48%;            /* refined teal counterpoint */
     --accent-foreground: 222 26% 6%;
@@ -451,6 +451,7 @@
     position: absolute;
     inset: -12rem 0 0;
     height: calc(100% + 24rem);
+    will-change: transform;
     background-image:
       linear-gradient(var(--rule) 1px, transparent 1px),
       linear-gradient(90deg, var(--rule) 1px, transparent 1px);
@@ -464,6 +465,7 @@
     top: 8rem;
     bottom: 12%;
     width: 1px;
+    will-change: transform;
     background: linear-gradient(to bottom, transparent, hsl(var(--primary) / 0.75), transparent 45%);
     opacity: 0.45;
   }
