@@ -50,7 +50,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <motion.div className="shell relative" style={{ y: contentY, opacity: contentOpacity }}>
+      <motion.div className="shell relative" style={{ y: contentY, willChange: "transform" }}>
         {/* top meta strip */}
         <motion.div
           {...rise(0)}
