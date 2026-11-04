@@ -460,18 +460,6 @@
     mask-image: linear-gradient(to bottom, hsl(0 0% 0% / 0.9), transparent 80%);
   }
 
-  .data-trace {
-    position: absolute;
-    top: 8rem;
-    bottom: 12%;
-    width: 1px;
-    will-change: transform;
-    background: linear-gradient(to bottom, transparent, hsl(var(--primary) / 0.75), transparent 45%);
-    opacity: 0.45;
-  }
-  .data-trace-a { left: 11.5%; }
-  .data-trace-b { right: 14.5%; }
-
   .data-node {
     position: absolute;
     width: 5px;
@@ -968,7 +956,7 @@
 
 @media (max-width: 767px) {
   .data-grid { background-size: 48px 48px; opacity: 0.18; }
-  .data-trace, .signal-coordinate-b, .signal-coordinate-c, .portrait-orbit { display: none; }
+  .signal-coordinate-b, .signal-coordinate-c, .portrait-orbit { display: none; }
   .section-heading-echo { font-size: 5rem; top: -1rem; }
 }
 
