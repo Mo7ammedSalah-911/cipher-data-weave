@@ -152,17 +152,11 @@ const Hero = () => {
             className="portrait-system lg:col-span-4 lg:pt-4"
           >
             <div className="portrait-frame relative">
-              <div className="portrait-orbit portrait-orbit-outer" aria-hidden="true" />
-              <div className="portrait-orbit portrait-orbit-inner" aria-hidden="true" />
-              <div className="absolute -top-3 -left-3 w-10 h-10 border-t border-l" style={{ borderColor: "var(--rule-strong)" }} />
-              <div className="absolute -bottom-3 -right-3 w-10 h-10 border-b border-r" style={{ borderColor: "var(--rule-strong)" }} />
               <img
                 src={mohammedPhoto}
                 alt="Portrait of Mohammed Salah, Data Engineer and Data Analyst"
                 className="portrait-image w-full aspect-[4/5] object-cover grayscale hover:grayscale-0 transition-[filter,transform] duration-700"
               />
-              <div className="portrait-scan" aria-hidden="true" />
-              <div className="absolute top-4 right-4 label label-accent portrait-readout">SCAN / MS-01</div>
             </div>
             <figcaption className="mt-3 flex items-baseline justify-between rule-t pt-3">
               <span className="label">Fig. 01 — Portrait</span>
