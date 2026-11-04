@@ -91,7 +91,7 @@ const Contact = () => {
                 <span className="label">{c.label}</span>
               </div>
               <div className="mt-8 flex items-end justify-between gap-3 min-w-0">
-                <span className="min-w-0 flex-1 font-serif text-lg sm:text-xl leading-snug break-all [overflow-wrap:anywhere] transition-colors group-hover:text-primary">
+                <span className="min-w-0 flex-1 font-serif text-base sm:text-xl leading-snug break-all [overflow-wrap:anywhere] transition-colors group-hover:text-primary">
                   {c.value}
                 </span>
 <c.icon className="w-4 h-4 shrink-0 mb-1 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:-translate-y-0.5" />
