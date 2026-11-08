@@ -17,6 +17,16 @@ type Project = {
 const projects: Project[] = [
   {
     num: "01",
+    title: "TelcoPulse — On-Premises Distributed Telecom Analytics",
+    description:
+      "Built a distributed telecom analytics platform on six physical laptops connected over a local network. The project curates 31.9 million records with PySpark and RustFS, and streams simulated telecom events through Kafka for rule-based anomaly monitoring across LTE/NR infrastructure.",
+    tags: ["Apache Spark", "PySpark", "RustFS", "Kafka", "ClickHouse", "Docker", "Parquet", "On-premises"],
+    github: "https://github.com/MohammedAhmed-01/Telco_Pulse_V1",
+    type: "Distributed Analytics",
+    hasDetails: true,
+  },
+  {
+    num: "02",
     title: "US Stocks Big Data Platform (20 GB)",
     description:
       "Built an end-to-end US Stocks Big Data Platform connecting event streaming, distributed processing, a MinIO Parquet data lake, SparkSQL analytics, a PostgreSQL serving layer, Power BI dashboards, Airflow orchestration, ML forward-return modeling, and a RAG/GenAI layer — all running in a Dockerized multi-service environment.",
@@ -26,7 +36,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "02",
+    num: "03",
     title: "DataDose — Clinical Decision Intelligence Platform",
     description:
       "Built a real-time prescription analytics pipeline with Kafka, PySpark on Databricks, and Snowflake. Designed a dimensional warehouse with SCD Type 2, patient tokenization, and Neo4j clinical knowledge integration, surfaced through Power BI dashboards tracking drug interactions, prescription trends, and operational KPIs.",
@@ -36,7 +46,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "03",
+    num: "04",
     title: "Egypt Real Estate 2026 — End-to-End Analytics",
     description:
       "Analyzed 39,713 property listings end to end — engineered price per sqm, amenity count, and furnishing indicators, trained Random Forest, XGBoost, and Logistic Regression pipelines, applied TF-IDF, LDA, and sentiment analysis to listing text, and modeled a star-schema Power BI dataset with DAX time intelligence plus Tableau geospatial and rental-yield views.",
@@ -46,7 +56,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "04",
+    num: "05",
     title: "Global COVID-19 Pandemic Analysis — ViraLens",
     description:
       "Built an end-to-end COVID-19 analytics pipeline on 395K+ rows from Our World in Data — context-aware missing-value handling, per-capita and rate feature engineering, four analysis notebooks, and a modular Plotly Dash dashboard covering 13 chart types with 8+ interactive components, plus Power BI and Streamlit variants.",
@@ -56,7 +66,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "05",
+    num: "06",
     title: "Egypt Used Car Market — End-to-End Analytics",
     description:
       "Built an end-to-end market intelligence pipeline on 15,850 Egyptian used-car listings across 27 governorates and 45+ brands — scraped, cleaned to zero nulls, engineered into warehouse-ready data, loaded into Snowflake, and surfaced through SQL analytics, a Power BI dashboard, and a deployed Streamlit app covering pricing, geographic, inventory, and consumer-market insights.",
@@ -66,7 +76,7 @@ const projects: Project[] = [
     hasDetails: true,
   },
   {
-    num: "06",
+    num: "07",
     title: "Customer Churn Analysis — Telecom Industry",
     description:
       "Built a complete data pipeline for telecom churn analysis — ingested raw customer data, cleaned and transformed it using Python & Pandas, engineered predictive features, and delivered statistical insights to identify key churn drivers.",
@@ -75,7 +85,7 @@ const projects: Project[] = [
     type: "ETL Pipeline",
   },
   {
-    num: "07",
+    num: "08",
     title: "Hospital Healthcare Analytics Dashboard",
     description:
       "Designed an interactive Power BI dashboard analyzing hospital operations and financials. Transformed raw healthcare data using Power Query, built DAX measures for KPIs, and delivered actionable insights on patient flow and departmental performance.",
@@ -84,7 +94,7 @@ const projects: Project[] = [
     type: "BI Dashboard",
   },
   {
-    num: "08",
+    num: "09",
     title: "Used Car Price Prediction — ML Regression",
     description:
       "Built a data pipeline for used car price prediction — cleaned and transformed raw listings data, engineered features from structured datasets, and trained regression models to deliver pricing insights.",
@@ -620,6 +630,122 @@ const Projects = () => {
               </button>
 
 {activeData.num === "01" ? (
+                /* TelcoPulse case study */
+                <div className="p-6 sm:p-12 space-y-14">
+                  <header>
+                    <div className="flex items-baseline justify-between gap-4 pb-3 rule-b">
+                      <span className="label">
+                        <span className="label-accent">Case study</span>
+                        <span className="mx-2 opacity-40">/</span>Distributed Telecom Analytics
+                      </span>
+                      <span className="label hidden sm:inline">2026 · In progress</span>
+                    </div>
+                    <h3 className="display-xl mt-6 text-[clamp(2rem,5.5vw,4rem)] max-w-[16ch]">
+                      TelcoPulse — <span className="italic-accent">On-Premises Telecom Analytics</span>
+                    </h3>
+                    <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground max-w-2xl text-pretty">
+                      A distributed telecom analytics platform built on a real, six-laptop on-premises cluster—without cloud infrastructure. Developed as a team graduation project during the Huawei HCIA Big Data Training Program at NTI, it combines curated batch data with simulated real-time events and rule-based anomaly monitoring.
+                    </p>
+                  </header>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Project scale</div>
+                    <dl className="grid sm:grid-cols-3 lg:grid-cols-5 matrix">
+                      {[
+                        ["Cluster", "6 physical laptops"],
+                        ["Curated records", "31,904,092"],
+                        ["Source files", "9"],
+                        ["LTE/NR base stations", "279"],
+                        ["Deployment", "On-premises LAN"],
+                      ].map(([label, value]) => (
+                        <div key={label} className="p-5">
+                          <dt className="label">{label}</dt>
+                          <dd className="font-serif text-lg mt-3 leading-tight">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Platform architecture</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-3 matrix">
+                      {[
+                        ["On-premises cluster", "Six laptops connected over a local network; Docker Desktop and WSL 2 provide the runtime environment."],
+                        ["Distributed processing", "Apache Spark and PySpark handle telecom data ingestion, cleaning, validation, and curation."],
+                        ["Object storage", "RustFS provides S3-compatible storage for organized Parquet datasets."],
+                        ["Event streaming", "A Python simulator generates 10 telecom events per second, streamed through Apache Kafka."],
+                        ["Analytics database", "ClickHouse is part of the platform's analytical stack."],
+                        ["Visualization", "Apache Superset is the planned visualization layer; the team is continuing ingestion and schema alignment."],
+                      ].map(([layer, detail], index) => (
+                        <li key={layer} className="p-5">
+                          <span className="index-num">{String(index + 1).padStart(2, "0")}</span>
+                          <h5 className="mt-4 font-serif text-lg leading-tight">{layer}</h5>
+                          <p className="mt-2 text-sm text-muted-foreground text-pretty">{detail}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Batch data pipeline</div>
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 matrix">
+                      {["Raw telecom datasets — 9 source files", "PySpark ingestion, cleaning & validation", "Medallion flow — Raw → Processed → Curated", "Curated Parquet data stored in RustFS"].map((step, index) => (
+                        <li key={step} className="p-5">
+                          <span className="index-num">{String(index + 1).padStart(2, "0")}</span>
+                          <div className="mt-4 text-sm leading-snug">{step}</div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Streaming anomaly scenarios</div>
+                    <ul className="grid sm:grid-cols-2 matrix">
+                      {[
+                        "Resource utilization spikes",
+                        "Throughput degradation",
+                        "Radio signal quality issues",
+                        "Unusual energy consumption",
+                      ].map((scenario, index) => (
+                        <li key={scenario} className="p-5">
+                          <span className="index-num">{String(index + 1).padStart(2, "0")}</span>
+                          <p className="mt-3 text-sm text-muted-foreground text-pretty">{scenario}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <section>
+                    <div className="label pb-3 rule-b">Technology stack</div>
+                    <div className="flex flex-wrap gap-1.5 pt-4">
+                      {["Apache Spark", "PySpark", "RustFS", "Apache Kafka", "ClickHouse", "Docker Desktop", "WSL 2", "Python", "Parquet", "Apache Superset — planned"].map((tool) => (
+                        <span key={tool} className="chip">{tool}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section className="border-l-2 pl-6 sm:pl-8" style={{ borderColor: "hsl(var(--primary))" }}>
+                    <h4 className="font-serif text-3xl leading-tight">Distributed systems, on real hardware</h4>
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground text-pretty">
+                      Building across six physical machines surfaced practical distributed-systems challenges: Kafka advertised listeners, cross-node networking, Spark driver/executor communication, S3A connectivity, and resource-related executor failures. Resolving them strengthened the team's experience with infrastructure configuration, data reliability, and troubleshooting. The remaining ingestion work, streaming-schema alignment, and visualization layer are still in progress.
+                    </p>
+                  </section>
+
+                  <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
+                    <a
+                      href="https://github.com/MohammedAhmed-01/Telco_Pulse_V1"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-solid sheen"
+                    >
+                      <Github className="w-3.5 h-3.5" /> View on GitHub
+                    </a>
+                    <button onClick={() => setActiveProject(null)} className="btn-ghost">
+                      Close
+                    </button>
+                  </div>
+                </div>
+              ) : activeData.num === "02" ? (
                 /* US Stocks Big Data Platform case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
@@ -735,7 +861,7 @@ const Projects = () => {
                     </button>
                   </div>
                 </div>
-              ) : activeData.num === "05" ? (
+              ) : activeData.num === "06" ? (
                 /* Egypt Used Car Market case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
@@ -916,7 +1042,7 @@ const Projects = () => {
                     </button>
                   </div>
                 </div>
-              ) : activeData.num === "04" ? (
+              ) : activeData.num === "05" ? (
                 /* ViraLens case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>
@@ -1167,7 +1293,7 @@ const Projects = () => {
                     </button>
                   </div>
                 </div>
-              ) : activeData.num === "03" ? (
+              ) : activeData.num === "04" ? (
                 /* Egypt Real Estate 2026 case study */
                 <div className="p-6 sm:p-12 space-y-14">
                   <header>

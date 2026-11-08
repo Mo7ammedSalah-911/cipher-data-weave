@@ -469,62 +469,70 @@ export const projectFigures: Record<string, FigureConfig> = {
   "01": {
     kind: "stream",
     fig: "Fig. 01",
+    caption: "Curated telecom records across the six-node cluster",
+    meta: "6 nodes",
+    value: "31.9",
+    unit: "M rows",
+  },
+  "02": {
+    kind: "stream",
+    fig: "Fig. 02",
     caption: "Ingestion throughput across the Kafka → Spark stream",
     meta: "20 GB",
     value: "20",
     unit: "GB",
   },
-  "02": {
+  "03": {
     kind: "gauge",
-    fig: "Fig. 02",
+    fig: "Fig. 03",
     caption: "Prescription interaction severity mix across the graph",
     meta: "Neo4j",
     value: "3,656",
     unit: "nodes",
   },
-  "03": {
+  "04": {
     kind: "bars",
-    fig: "Fig. 03",
+    fig: "Fig. 04",
     caption: "Median price per m² by district — 39,713 listings",
     meta: "39,713 rows",
     value: "39.7",
     unit: "K",
   },
-  "04": {
+  "05": {
     kind: "heatmap",
-    fig: "Fig. 04",
+    fig: "Fig. 05",
     caption: "Weekly case intensity by country — 13 chart types",
     meta: "395K rows",
     value: "395",
     unit: "K",
   },
-  "05": {
+  "06": {
     kind: "histogram",
-    fig: "Fig. 05",
+    fig: "Fig. 06",
     caption: "Listing price distribution — 27 governorates",
     meta: "15,850 listings",
     value: "15.8",
     unit: "K",
   },
-  "06": {
+  "07": {
     kind: "scatter",
-    fig: "Fig. 06",
+    fig: "Fig. 07",
     caption: "Tenure against churn probability — driver ranking",
     meta: "EDA",
     value: "0",
     unit: "nulls",
   },
-  "07": {
+  "08": {
     kind: "multiples",
-    fig: "Fig. 07",
+    fig: "Fig. 08",
     caption: "Operational KPI trends — DAX measures per page",
     meta: "Power BI",
     value: "6",
     unit: "pages",
   },
-  "08": {
+  "09": {
     kind: "hbars",
-    fig: "Fig. 08",
+    fig: "Fig. 09",
     caption: "Feature importance — regression model ranking",
     meta: "ML",
     value: "R²",

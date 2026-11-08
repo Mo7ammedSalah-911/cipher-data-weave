@@ -1,9 +1,23 @@
 import { motion } from "framer-motion";
 import { Section, SectionHeading } from "./Editorial";
 
-const experiences = [
+export const experiences = [
   {
     num: "01",
+    title: "Business Intelligence & Data Analysis Trainee",
+    company: 'eYouth · Internship · "Link" Program',
+    location: "Cairo, Egypt · Remote",
+    period: "Oct 2026 – Nov 2026 · 2 mos",
+    stage: "Business Intelligence",
+    highlights: [
+      "Developed hands-on expertise in Power BI, Excel, Power Pivot, Pivot Tables, and DAX through applied project-based training",
+      "Executed end-to-end idempotent data workflows, including data cleaning, NULL handling, Star Schema modeling with strict 1:N cardinality, and metric validation on real-world datasets",
+      "Engineered interactive Power BI dashboards and non-additive KPI measures, choosing chart types to support accurate decision-making",
+      "Translated analytical findings into actionable business recommendations through data storytelling and stakeholder reporting",
+    ],
+  },
+  {
+    num: "02",
     title: "Data Analyst — iCareer",
     company: "Digitera Program · Data Analysis Track (iCareer × EraaSoft)",
     location: "Cairo, Egypt · Remote",
@@ -18,7 +32,7 @@ const experiences = [
     ],
   },
   {
-    num: "02",
+    num: "03",
     title: "Data Analysis Using AI — Internship",
     company: "Orange Digital Center (ODC) Egypt, in collaboration with Instant",
     location: "Dokki, Giza, Egypt · On-site",
@@ -32,7 +46,7 @@ const experiences = [
     ],
   },
   {
-    num: "03",
+    num: "04",
     title: "Big Data Engineer — NTI / Huawei Egypt",
     company: "National Telecommunication Institute (NTI) / Huawei Egypt",
     location: "Cairo, Egypt",
@@ -49,7 +63,7 @@ const experiences = [
     ],
   },
   {
-    num: "04",
+    num: "05",
     title: "Advanced Data Analytics — Summer Training",
     company: "MCIT Initiative — NTI & ITIDA",
     location: "Cairo, Egypt",
@@ -63,7 +77,7 @@ const experiences = [
     ],
   },
   {
-    num: "05",
+    num: "06",
     title: "Data Engineering Track",
     company: "Digital Egypt Pioneers Initiative (DEPI)",
     location: "Cairo, Egypt",
@@ -77,7 +91,7 @@ const experiences = [
     ],
   },
   {
-    num: "06",
+    num: "07",
     title: "IBM Data Engineering Professional Certificate",
     company: "Coursera — IBM",
     location: "Online",
@@ -91,7 +105,7 @@ const experiences = [
     ],
   },
   {
-    num: "07",
+    num: "08",
     title: "Business Intelligence — Summer Training",
     company: "Information Technology Institute (ITI)",
     location: "Cairo, Egypt",
