@@ -17,7 +17,8 @@ export type FigureKind =
   | "heatmap"
   | "histogram"
   | "multiples"
-  | "gauge";
+  | "gauge"
+  | "cluster";
 
 export type FigureConfig = {
   kind: FigureKind;
@@ -132,6 +133,95 @@ const Stream = ({ seed, id }: { seed: number; id: string }) => {
           <stop offset="100%" stopColor={copper} stopOpacity="0" />
         </linearGradient>
       </defs>
+    </g>
+  );
+};
+
+const Cluster = ({ reduce }: { reduce: boolean }) => {
+  const hub = { x: 160, y: 80 };
+  const nodes = [
+    { x: 62, y: 38 },
+    { x: 160, y: 32 },
+    { x: 258, y: 38 },
+    { x: 62, y: 122 },
+    { x: 160, y: 128 },
+    { x: 258, y: 122 },
+  ];
+
+  return (
+    <g>
+      {nodes.map((node, index) => (
+        <g key={`link-${index}`}>
+          <motion.line
+            x1={hub.x}
+            y1={hub.y}
+            x2={node.x}
+            y2={node.y}
+            stroke={index % 2 === 0 ? teal : hair}
+            strokeWidth="1.2"
+            initial={reduce ? false : { pathLength: 0, opacity: 0.35 }}
+            whileInView={{ pathLength: 1, opacity: 0.85 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: reduce ? 0 : index * 0.08, ease }}
+          />
+          {!reduce && (
+            <circle r="2.2" fill={index % 2 === 0 ? copper : teal}>
+              <animateMotion
+                dur={`${2.8 + index * 0.25}s`}
+                begin={`${index * 0.18}s`}
+                repeatCount="indefinite"
+                path={`M ${hub.x} ${hub.y} L ${node.x} ${node.y}`}
+              />
+            </circle>
+          )}
+        </g>
+      ))}
+
+      {nodes.map((node, index) => (
+        <motion.g
+          key={`node-${index}`}
+          initial={reduce ? false : { opacity: 0, scale: 0.75 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: reduce ? 0 : 0.18 + index * 0.07, ease }}
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
+        >
+          <rect
+            x={node.x - 16}
+            y={node.y - 9}
+            width="32"
+            height="19"
+            rx="2"
+            fill="var(--surface-2)"
+            stroke={index === 0 ? copper : hair}
+            strokeWidth="1.2"
+          />
+          <line
+            x1={node.x - 19}
+            y1={node.y + 12}
+            x2={node.x + 19}
+            y2={node.y + 12}
+            stroke={index === 0 ? copper : teal}
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <circle cx={node.x} cy={node.y} r="1.4" fill={index === 0 ? copper : teal} />
+        </motion.g>
+      ))}
+
+      <motion.g
+        initial={reduce ? false : { opacity: 0, scale: 0.7 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: reduce ? 0 : 0.25, ease }}
+        style={{ transformBox: "fill-box", transformOrigin: "center" }}
+      >
+        <circle cx={hub.x} cy={hub.y} r="17" fill="var(--background)" stroke={copper} strokeWidth="1.4" />
+        <circle cx={hub.x} cy={hub.y} r="12" fill="var(--surface-2)" stroke={hair} strokeWidth="1" />
+        <circle cx={hub.x - 4} cy={hub.y} r="1.5" fill={teal} />
+        <circle cx={hub.x} cy={hub.y} r="1.5" fill={copper} />
+        <circle cx={hub.x + 4} cy={hub.y} r="1.5" fill={teal} />
+      </motion.g>
     </g>
   );
 };
@@ -430,6 +520,8 @@ const ProjectFigure = ({ config }: { config: FigureConfig }) => {
         return <Multiples seed={seed} />;
       case "gauge":
         return <Gauge segments={[38, 27, 21, 14]} />;
+      case "cluster":
+        return <Cluster reduce={Boolean(reduce)} />;
     }
   };
 
@@ -467,12 +559,12 @@ const ProjectFigure = ({ config }: { config: FigureConfig }) => {
 
 export const projectFigures: Record<string, FigureConfig> = {
   "01": {
-    kind: "stream",
+    kind: "cluster",
     fig: "Fig. 01",
-    caption: "Curated telecom records across the six-node cluster",
-    meta: "6 nodes",
-    value: "31.9",
-    unit: "M rows",
+    caption: "Six laptop nodes connected through an on-premises cluster",
+    meta: "Local LAN",
+    value: "6",
+    unit: "nodes",
   },
   "02": {
     kind: "stream",
