@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 import { Section, SectionHeading, Reveal } from "./Editorial";
 
 const capabilities = [
-  { num: "01", title: "Data Pipelines", description: "ETL/ELT design & implementation", tag: "Ingestion" },
-  { num: "02", title: "Orchestration", description: "Airflow, Spark & Kafka", tag: "Processing" },
-  { num: "03", title: "Analytics", description: "Power BI & Tableau dashboards", tag: "Visualization" },
+  { num: "01", title: "Data Engineering", description: "Python, SQL, Spark & Kafka pipelines", tag: "ETL / ELT" },
+  { num: "02", title: "Data Platforms", description: "Airflow, Snowflake & Databricks", tag: "Scale" },
+  { num: "03", title: "Analytics & BI", description: "Power BI, Tableau, DAX & Power Query", tag: "Decisions" },
 ];
 
 const lifecycle = [
@@ -25,7 +25,7 @@ const About = () => {
         note="Profile"
         title={
           <>
-            System <span className="italic-accent">overview</span>
+            From raw data to <span className="italic-accent">decisions</span>
           </>
         }
       />
@@ -35,23 +35,25 @@ const About = () => {
         <div className="lg:col-span-7">
           <Reveal>
             <p className="font-serif text-2xl sm:text-3xl leading-[1.25] text-pretty">
-              I'm a <span className="italic-accent">Data Engineer &amp; Data Analyst</span> specializing in
-              designing end-to-end data solutions — from scalable ETL/ELT pipelines and data models
-              to the analytics that make them useful.
+              I'm a <span className="italic-accent">Data &amp; Analytics Engineer</span> focused on turning
+              raw data into reliable pipelines, meaningful insights, and practical business intelligence.
             </p>
           </Reveal>
 
           <Reveal delay={0.08}>
             <div className="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-6 text-[15px] leading-relaxed text-muted-foreground">
               <p className="text-pretty">
-                Trained through the <span className="text-foreground">Digital Egypt Pioneers Initiative (DEPI)</span>, the{" "}
-                <span className="text-foreground">Information Technology Institute (ITI)</span>, and the{" "}
-                <span className="text-foreground">IBM Data Engineering Professional Certificate</span>.
+                My work spans the full data lifecycle: collecting, cleaning, and transforming data into
+                analytical models, workflows, and interactive dashboards. I use{" "}
+                <span className="text-foreground">Python, SQL, Spark, Kafka, and Airflow</span> to build
+                dependable ETL/ELT solutions.
               </p>
               <p className="text-pretty">
-                I focus on reliable data architectures, rigorous data quality, and turning complex
-                datasets into business-driven insights with measurable impact — built primarily in{" "}
-                <span className="text-foreground">Python</span> and <span className="text-foreground">SQL</span>.
+                For analytics and BI, I work with{" "}
+                <span className="text-foreground">Power BI, Tableau, DAX, and Power Query</span> to shape
+                complex datasets into useful dashboards, KPIs, and recommendations. I’m developing my
+                expertise through <span className="text-foreground">DEPI, ITI, NTI, and Huawei</span>, alongside
+                the IBM Data Engineering Professional Certificate.
               </p>
             </div>
           </Reveal>
