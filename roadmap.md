@@ -1,2 +1,2 @@
-- [ ] Add the eYouth Business Intelligence & Data Analysis Trainee role to Experience.
-- [ ] Add TelcoPulse to Projects with an accurate case study based on the uploaded notes.
+- [x] Add the eYouth Business Intelligence & Data Analysis Trainee role to Experience.
+- [x] Add TelcoPulse to Projects with an accurate case study based on the uploaded notes.
