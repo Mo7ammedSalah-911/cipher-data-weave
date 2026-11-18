@@ -95,8 +95,10 @@ const Hero = () => {
 
             <motion.div {...rise(0.32)} className="mt-10 grid sm:grid-cols-12 gap-6 items-start">
               <p className="sm:col-span-7 text-base sm:text-lg leading-relaxed text-muted-foreground max-w-xl text-pretty">
-                Building scalable data pipelines &amp; delivering data-driven insights — from ingestion
-                and modelling to the dashboards decisions actually get made on.
+                Data &amp; Analytics Engineer specializing in scalable ETL/ELT pipelines, real-time data
+                streaming, and business intelligence. I transform raw data into trusted models,
+                actionable insights, and decision-ready dashboards using Python, SQL, Apache Spark,
+                Kafka, and Power BI.
               </p>
               <div className="sm:col-span-5 sm:pt-1">
                 <div className="label mb-2">Based in</div>
