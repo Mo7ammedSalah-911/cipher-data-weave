@@ -24,7 +24,7 @@ const socials = [
   { href: "mailto:mohammedsalahemam01@gmail.com", icon: Mail, label: "Email" },
   { href: "tel:+201121074460", icon: Phone, label: "Phone" },
   { href: "https://www.linkedin.com/in/mohammed-01-salah", icon: Linkedin, label: "LinkedIn" },
-  { href: "https://github.com/MohammedAhmed-01", icon: Github, label: "GitHub" },
+  { href: "https://github.com/Mo7ammedSalah-911", icon: Github, label: "GitHub" },
 ];
 
 const Hero = () => {

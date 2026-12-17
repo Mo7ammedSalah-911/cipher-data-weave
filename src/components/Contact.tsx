@@ -39,8 +39,8 @@ const channels = [
   {
     num: "05",
     label: "GitHub",
-    value: "MohammedAhmed-01",
-    href: "https://github.com/MohammedAhmed-01",
+    value: "Mo7ammedSalah-911",
+    href: "https://github.com/Mo7ammedSalah-911",
     icon: Github,
     external: true,
   },

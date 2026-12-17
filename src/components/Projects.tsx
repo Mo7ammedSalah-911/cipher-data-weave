@@ -21,7 +21,7 @@ const projects: Project[] = [
     description:
       "Built a distributed telecom analytics platform on six physical laptops connected over a local network. The project curates 31.9 million records with PySpark and RustFS, and streams simulated telecom events through Kafka for rule-based anomaly monitoring across LTE/NR infrastructure.",
     tags: ["Apache Spark", "PySpark", "RustFS", "Kafka", "ClickHouse", "Docker", "Parquet", "On-premises"],
-    github: "https://github.com/MohammedAhmed-01/Telco_Pulse_V1",
+    github: "https://github.com/Mo7ammedSalah-911/Telco_Pulse_V1",
     type: "Distributed Analytics",
     hasDetails: true,
   },
@@ -31,7 +31,7 @@ const projects: Project[] = [
     description:
       "Built an end-to-end US Stocks Big Data Platform connecting event streaming, distributed processing, a MinIO Parquet data lake, SparkSQL analytics, a PostgreSQL serving layer, Power BI dashboards, Airflow orchestration, ML forward-return modeling, and a RAG/GenAI layer — all running in a Dockerized multi-service environment.",
     tags: ["Kafka", "Spark", "MinIO", "PostgreSQL", "Airflow", "Power BI", "ML", "GenAI"],
-    github: "https://github.com/MohammedAhmed-01/Real-Time_US-Stocks_Data_Pipeline",
+    github: "https://github.com/Mo7ammedSalah-911/Real-Time_US-Stocks_Data_Pipeline",
     type: "Big Data Platform",
     hasDetails: true,
   },
@@ -51,7 +51,7 @@ const projects: Project[] = [
     description:
       "Analyzed 39,713 property listings end to end — engineered price per sqm, amenity count, and furnishing indicators, trained Random Forest, XGBoost, and Logistic Regression pipelines, applied TF-IDF, LDA, and sentiment analysis to listing text, and modeled a star-schema Power BI dataset with DAX time intelligence plus Tableau geospatial and rental-yield views.",
     tags: ["Python", "SQL", "Power BI", "Tableau", "XGBoost", "NLP", "Star Schema"],
-    github: "https://github.com/MohammedAhmed-01/Egypt_Real_Estate_Data_Analysis_2026/tree/main",
+    github: "https://github.com/Mo7ammedSalah-911/Egypt_Real_Estate_Data_Analysis_2026/tree/main",
     type: "Analytics + ML",
     hasDetails: true,
   },
@@ -61,7 +61,7 @@ const projects: Project[] = [
     description:
       "Built an end-to-end COVID-19 analytics pipeline on 395K+ rows from Our World in Data — context-aware missing-value handling, per-capita and rate feature engineering, four analysis notebooks, and a modular Plotly Dash dashboard covering 13 chart types with 8+ interactive components, plus Power BI and Streamlit variants.",
     tags: ["Python", "Pandas", "Plotly Dash", "Power BI", "Streamlit", "Time Series", "Feature Engineering"],
-    github: "https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis",
+    github: "https://github.com/Mo7ammedSalah-911/Global-COVID-19-Pandemic-Analysis",
     type: "Data Analytics",
     hasDetails: true,
   },
@@ -71,7 +71,7 @@ const projects: Project[] = [
     description:
       "Built an end-to-end market intelligence pipeline on 15,850 Egyptian used-car listings across 27 governorates and 45+ brands — scraped, cleaned to zero nulls, engineered into warehouse-ready data, loaded into Snowflake, and surfaced through SQL analytics, a Power BI dashboard, and a deployed Streamlit app covering pricing, geographic, inventory, and consumer-market insights.",
     tags: ["Python", "Pandas", "SQL", "Snowflake", "Power BI", "Streamlit", "ETL"],
-    github: "https://github.com/MohammedAhmed-01/Used_Car_Egypt_ODC",
+    github: "https://github.com/Mo7ammedSalah-911/Used_Car_Egypt_ODC",
     type: "Market Intelligence",
     hasDetails: true,
   },
@@ -81,7 +81,7 @@ const projects: Project[] = [
     description:
       "Built a complete data pipeline for telecom churn analysis — ingested raw customer data, cleaned and transformed it using Python & Pandas, engineered predictive features, and delivered statistical insights to identify key churn drivers.",
     tags: ["Python", "Pandas", "Scikit-learn", "ETL", "EDA"],
-    github: "https://github.com/MohammedAhmed-01/Customer-Churn-Analysis-Telecom-Industry",
+    github: "https://github.com/Mo7ammedSalah-911/Customer-Churn-Analysis-Telecom-Industry",
     type: "ETL Pipeline",
   },
   {
@@ -90,7 +90,7 @@ const projects: Project[] = [
     description:
       "Designed an interactive Power BI dashboard analyzing hospital operations and financials. Transformed raw healthcare data using Power Query, built DAX measures for KPIs, and delivered actionable insights on patient flow and departmental performance.",
     tags: ["Power BI", "DAX", "Power Query", "KPI Design", "Data Modeling"],
-    github: "https://github.com/MohammedAhmed-01/Hospital-Healthcare-Analytics-Dashboard",
+    github: "https://github.com/Mo7ammedSalah-911/Hospital-Healthcare-Analytics-Dashboard",
     type: "BI Dashboard",
   },
   {
@@ -99,7 +99,7 @@ const projects: Project[] = [
     description:
       "Built a data pipeline for used car price prediction — cleaned and transformed raw listings data, engineered features from structured datasets, and trained regression models to deliver pricing insights.",
     tags: ["Python", "Pandas", "Scikit-learn", "Data Cleaning", "SQL"],
-    github: "https://github.com/MohammedAhmed-01/Used-Car-Price-Prediction-Machine-Learning-Regression-Project",
+    github: "https://github.com/Mo7ammedSalah-911/Used-Car-Price-Prediction-Machine-Learning-Regression-Project",
     type: "ML Pipeline",
   },
 ];
@@ -592,7 +592,7 @@ const Projects = () => {
       <Reveal delay={0.1}>
         <div className="pt-8 flex justify-end">
           <a
-            href="https://github.com/MohammedAhmed-01"
+            href="https://github.com/Mo7ammedSalah-911"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-ghost"
@@ -733,7 +733,7 @@ const Projects = () => {
 
                   <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
                     <a
-                      href="https://github.com/MohammedAhmed-01/Telco_Pulse_V1"
+                      href="https://github.com/Mo7ammedSalah-911/Telco_Pulse_V1"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-solid sheen"
@@ -849,7 +849,7 @@ const Projects = () => {
 
                   <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
                     <a
-                      href="https://github.com/MohammedAhmed-01/Real-Time_US-Stocks_Data_Pipeline"
+                      href="https://github.com/Mo7ammedSalah-911/Real-Time_US-Stocks_Data_Pipeline"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-solid sheen"
@@ -1030,7 +1030,7 @@ const Projects = () => {
                       <ArrowUpRight className="w-3.5 h-3.5" /> Open Live App
                     </a>
                     <a
-                      href="https://github.com/MohammedAhmed-01/Used_Car_Egypt_ODC"
+                      href="https://github.com/Mo7ammedSalah-911/Used_Car_Egypt_ODC"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-ghost"
@@ -1281,7 +1281,7 @@ const Projects = () => {
 
                   <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
                     <a
-                      href="https://github.com/MohammedAhmed-01/Global-COVID-19-Pandemic-Analysis"
+                      href="https://github.com/Mo7ammedSalah-911/Global-COVID-19-Pandemic-Analysis"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-solid sheen"
@@ -1496,7 +1496,7 @@ const Projects = () => {
 
                   <div className="flex flex-col sm:flex-row gap-3 rule-t pt-8">
                     <a
-                      href="https://github.com/MohammedAhmed-01/Egypt_Real_Estate_Data_Analysis_2026/tree/main"
+                      href="https://github.com/Mo7ammedSalah-911/Egypt_Real_Estate_Data_Analysis_2026/tree/main"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-solid sheen"

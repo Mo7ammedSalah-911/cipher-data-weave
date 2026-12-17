@@ -6,7 +6,7 @@ const CV_PATH = "/Mohammed_Salah_Data_Engineer.pdf";
 const links = [
   { label: "WhatsApp", href: "https://wa.me/201121074460", icon: MessageCircle },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/mohammed-01-salah", icon: Linkedin },
-  { label: "GitHub", href: "https://github.com/MohammedAhmed-01", icon: Github },
+  { label: "GitHub", href: "https://github.com/Mo7ammedSalah-911", icon: Github },
   { label: "Email", href: "mailto:mohammedsalahemam01@gmail.com", icon: Mail },
   { label: "Download CV", href: CV_PATH, icon: Download, download: true },
 ];
